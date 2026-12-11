@@ -176,8 +176,8 @@ export default defineConfig({
 ## 🙋🏻‍♂️ About Me
 
 **Jonathan Arturo López de la Garza**  
-Senior Frontend Engineer — React | TypeScript | React Query | Web3  
-🧠 Always learning | 🎯 Focused on clean UX | 💻 Lives in Saltillo, MX
+Senior Frontend Engineer (9+ years) — React | TypeScript | React Query | Web3  
+Former startup CTO · Solidity since 2017 · English C2 · Saltillo, MX (remote)
 
 - 💼 [LinkedIn](https://www.linkedin.com/in/jonathanlgarza/)
 - 🧠 [GitHub](https://github.com/JonaLGarza)

@@ -12,7 +12,7 @@
         "light_mode": "light",
         "lab": "Web3 Lab"
     },
-    "description": "I'm Jonathan Arturo López de la Garza, a senior frontend engineer with 8+ years building scalable web and mobile products with React, TypeScript, Next.js and NestJS. I own features end to end — architecture, data fetching with React Query, design systems with atomic design and Storybook, and data-driven iteration through A/B testing. I've been building on blockchain since my hackathon days, and I'm passionate about open, self-custodial platforms that put users in control. Founder of JG Charcutería and Nos Imperii.",
+    "description": "Senior frontend engineer with 9+ years shipping user-facing products in React and TypeScript, from enterprise monorepos to startup MVPs. Former startup CTO: I led teams to six hackathon awards, worked directly with clients to turn their feedback into product decisions, and built early blockchain products with Solidity smart contracts. Today I build enterprise React/Next.js apps for Waste Management and explore the Solana ecosystem — this site includes a live Phantom wallet integration built with @solana/web3.js and React Query.",
     "download_resume": "Download Resume",
     "go_home": "Go to Homepage",
     "projects": {
@@ -21,7 +21,7 @@
         "items": [
             {
                 "title": "Solana Wallet Lab",
-                "description": "Live demo in this portfolio: connects to Phantom, reads SOL balance and recent transactions, signs messages, and streams Solana network stats with React Query.",
+                "description": "Phantom wallet integration with @solana/web3.js and React Query: connect, balance, recent transactions, message signing and live network stats.",
                 "tags": [
                     "React",
                     "TypeScript",
@@ -32,17 +32,66 @@
                 "link": "https://jonalgarza.github.io/porfolio/lab"
             },
             {
-                "title": "Signal Processor UI",
-                "description": "Enterprise-grade signal analysis interface built with React, Tailwind, and Three.js.",
+                "title": "Smart-contract real-estate platform",
+                "description": "Teisense: Django platform with Solidity smart-contract components for property workflows. The project reported 115%+ ROI within three months.",
                 "tags": [
-                    "React",
-                    "Three.js",
-                    "Tailwind"
+                    "Solidity",
+                    "Django",
+                    "Python",
+                    "Blockchain"
                 ]
             },
             {
-                "title": "Client Web App",
-                "description": "Custom ordering platform for Jonathan's charcuterie business using Vite + Tailwind.",
+                "title": "Waste Management web platform",
+                "description": "AMALGA / Codal: enterprise React and Next.js apps in a pnpm/Turborepo monorepo with shared UI packages, Sanity CMS and location-based features.",
+                "tags": [
+                    "Next.js",
+                    "TypeScript",
+                    "Turborepo",
+                    "Sanity"
+                ]
+            },
+            {
+                "title": "AI Market Forecasting Platform",
+                "description": "Modular forecasting app: Next.js/TypeScript front end, FastAPI backend, provider abstraction, WebSocket streaming and automated tests.",
+                "tags": [
+                    "Next.js",
+                    "TypeScript",
+                    "FastAPI",
+                    "WebSockets"
+                ]
+            },
+            {
+                "title": "Atomic component system",
+                "description": "ArteDigital: reusable React/Storybook design system with Jest tests that cut code duplication by 45% across six applications.",
+                "tags": [
+                    "React",
+                    "Storybook",
+                    "Jest",
+                    "Design systems"
+                ]
+            },
+            {
+                "title": "High-volume PWA revamp",
+                "description": "Hexaware: redesigned UI, UX and component architecture with React, TypeScript and Storybook, contributing to a 53% increase in user retention.",
+                "tags": [
+                    "React",
+                    "TypeScript",
+                    "PWA"
+                ]
+            },
+            {
+                "title": "Supplier-chain ERP",
+                "description": "Nos Imperii: negotiated, designed and delivered a custom ERP that centralized client requirements and supplier operations end to end.",
+                "tags": [
+                    "React",
+                    "Full stack",
+                    "Leadership"
+                ]
+            },
+            {
+                "title": "Charcuterie ordering app",
+                "description": "Custom ordering platform for my charcuterie business, JG Charcutería.",
                 "tags": [
                     "Vite",
                     "Tailwind",
@@ -62,86 +111,103 @@
     },
     "skills": {
         "heading": "Skills",
-        "items": [
-            "React",
-            "TypeScript",
-            "React Query",
-            "Solana web3.js",
-            "Next.js",
-            "Redux",
-            "Tailwind",
-            "Storybook",
-            "NestJS",
-            "Node.js",
-            ".NET Core",
-            "Django"
+        "groups": [
+            {
+                "name": "Frontend",
+                "items": [
+                    "React",
+                    "TypeScript",
+                    "React Query",
+                    "Next.js",
+                    "Redux Toolkit",
+                    "Zustand",
+                    "Tailwind CSS",
+                    "Storybook",
+                    "WCAG"
+                ]
+            },
+            {
+                "name": "Web3",
+                "items": [
+                    "Solana web3.js",
+                    "Phantom wallet provider",
+                    "Message signing",
+                    "Solidity",
+                    "Smart contracts"
+                ]
+            },
+            {
+                "name": "Architecture & quality",
+                "items": [
+                    "pnpm / Turborepo",
+                    "Design systems",
+                    "Atomic Design",
+                    "Jest",
+                    "Vitest",
+                    "React Testing Library",
+                    "GitHub Actions",
+                    "Docker"
+                ]
+            },
+            {
+                "name": "Backend",
+                "items": [
+                    "Node.js",
+                    "NestJS",
+                    "Express",
+                    "Python",
+                    "Django",
+                    "FastAPI",
+                    ".NET Core",
+                    "PostgreSQL",
+                    "MongoDB"
+                ]
+            },
+            {
+                "name": "Leadership",
+                "items": [
+                    "Technical ownership",
+                    "Client discovery",
+                    "Code review",
+                    "Team coordination",
+                    "AI-assisted development"
+                ]
+            }
         ]
     },
     "projects_section": {
-        "heading": "Projects",
+        "heading": "Selected work",
         "items": [
             {
                 "title": "Solana Wallet Lab",
-                "description": "Live demo in this portfolio: connects to Phantom, reads SOL balance and recent transactions, signs messages, and streams Solana network stats with React Query.",
+                "description": "Live Phantom integration on this site: wallet connect, SOL balance, recent transactions, message signing and network stats.",
                 "badges": [
-                    "React",
-                    "TypeScript",
                     "React Query",
                     "Solana web3.js",
                     "Phantom"
                 ]
             },
             {
-                "title": "Build-Runant Raat-prodön",
-                "description": "Minimalist advertisement platform for one-off user friendly websites.",
+                "title": "Smart-contract real-estate platform",
+                "description": "Teisense (2017): Django platform with Solidity components for property workflows; the project reported 115%+ ROI within three months.",
                 "badges": [
-                    "Frontend",
-                    "UX"
+                    "Solidity",
+                    "Django",
+                    "Python"
                 ]
             },
             {
-                "title": "Rentals Admin Dashboard",
-                "description": "Internal booking and analytics panel for house rentals in Saltillo.",
-                "badges": [
-                    "Next.js",
-                    "Redux",
-                    "Docker",
-                    "Firebase"
-                ]
-            },
-            {
-                "title": "Component Library",
-                "description": "Atomic-oriented front-end component library initiative with CSS variable-first approach.",
+                "title": "High-volume PWA revamp",
+                "description": "Hexaware: rebuilt UI, UX and component architecture with React, TypeScript and Storybook — user retention up 53%.",
                 "badges": [
                     "React",
-                    "Storybook",
-                    "Tailwind",
-                    "Docker"
+                    "TypeScript",
+                    "Storybook"
                 ]
             }
         ]
     },
-    "timeline_heading": "Timeline",
-    "timeline1": {
-        "year": "2020 – Present",
-        "title": "Senior Frontend Developer – ArteDigital",
-        "description": "Developed and deployed 6+ scalable apps with advanced A/B testing, Storybook integration, and atomic design."
-    },
-    "timeline2": {
-        "year": "2018 – 2020",
-        "title": "Full Stack Developer – Hexaware",
-        "description": "Built reusable boilerplates and improved UI/UX across several React and .NET applications."
-    },
-    "timeline3": {
-        "year": "2017 – 2018",
-        "title": "Full Stack Developer – Nos Imperii, Teisense, Calisis",
-        "description": "Built ERP systems, OEE dashboards and early blockchain apps; won 6+ hackathons for innovation."
-    },
-    "timeline4": {
-        "year": "2015 – 2017",
-        "title": "UTC – Associate Degree in IT Engineering",
-        "description": "Completed technical degree with a focus on full stack development and systems design."
-    },
+    "timeline_heading": "Experience",
     "tagline": "Senior Frontend Engineer • React • TypeScript • Web3",
     "web3lab": {
         "heading": "Web3 Lab",
@@ -173,5 +239,103 @@
             "sign_message": "Hello from Jonathan's portfolio 👋",
             "signature": "Signature"
         }
+    },
+    "location": "Saltillo, Mexico · Remote",
+    "english": "English C2 (certified)",
+    "fit": {
+        "heading": "What I bring",
+        "items": [
+            {
+                "title": "Own features end to end",
+                "body": "From requirements to production: six apps built from scratch at ArteDigital, today shipping features across a pnpm/Turborepo monorepo for Waste Management. React, TypeScript, React Query, Next.js."
+            },
+            {
+                "title": "Launch new chains and products",
+                "body": "Built a real-estate platform with Django and Solidity smart contracts back in 2017, delivered 8+ client products as CTO, and integrated Phantom + Solana in the Web3 Lab on this site."
+            },
+            {
+                "title": "Close to users and developers",
+                "body": "Primary technical counterpart for clients as CTO; turned A/B testing data into product decisions; the PWA revamp at Hexaware lifted user retention by 53%."
+            },
+            {
+                "title": "Raise the bar for the team",
+                "body": "Led a startup engineering team, built shared foundations (a component system that cut duplication by 45%, a boilerplate that saved 3+ weeks per project) and practice careful code review."
+            }
+        ]
+    },
+    "experience": [
+        {
+            "year": "2025 – Present",
+            "title": "Senior Full-Stack Developer",
+            "company": "AMALGA Group / Codal · Client: Waste Management",
+            "type": "work",
+            "bullets": [
+                "Build and maintain enterprise React and Next.js apps in TypeScript across a pnpm/Turborepo monorepo with shared UI packages and Sanity CMS.",
+                "Own feature implementation and troubleshooting; collaborate with international product, engineering and QA teams.",
+                "Ship design-system components and tokens plus location-based features that combine maps, APIs and facility data."
+            ]
+        },
+        {
+            "year": "2020 – 2025",
+            "title": "Senior Front-End Developer",
+            "company": "ArteDigital · San Diego, CA (remote)",
+            "type": "work",
+            "bullets": [
+                "Designed and delivered six production applications from scratch, including SSO and cross-domain security.",
+                "Built a React/Storybook atomic component system with Jest tests, reducing code duplication by 45%.",
+                "Built A/B testing endpoints for anonymous and signed-up users to drive product-funnel decisions; migrated an Adobe AEM site to Next.js + Sanity."
+            ]
+        },
+        {
+            "year": "2018 – 2020",
+            "title": "Full-Stack Developer",
+            "company": "Hexaware Technologies",
+            "type": "work",
+            "bullets": [
+                "Revamped a high-volume PWA with React, TypeScript and Storybook, contributing to a 53% increase in user retention.",
+                "Created a reusable React/Redux foundation that cut new-project setup by 3+ weeks."
+            ]
+        },
+        {
+            "year": "2017 – 2021",
+            "title": "Chief Technology Officer",
+            "company": "Nos Imperii (startup)",
+            "type": "lead",
+            "bullets": [
+                "Led the technology team and served as the primary technical counterpart for clients.",
+                "Teams won two national, three state-level and one international hackathon award.",
+                "Delivered 8+ client products across React, Angular, Flutter and React Native, plus a custom supplier-chain ERP."
+            ]
+        },
+        {
+            "year": "2017",
+            "title": "Full-Stack Developer",
+            "company": "Teisense",
+            "type": "work",
+            "bullets": [
+                "Built a real-estate platform with Django and Solidity smart contracts; the project reported 115%+ ROI within three months."
+            ]
+        },
+        {
+            "year": "2017",
+            "title": "Full-Stack Developer",
+            "company": "Calisis",
+            "type": "work",
+            "bullets": [
+                "Built a real-time OEE production dashboard with ASP.NET, WPF and WebSockets."
+            ]
+        },
+        {
+            "year": "2015 – 2017",
+            "title": "Associate Degree in IT Engineering",
+            "company": "Universidad Tecnológica de Coahuila",
+            "type": "edu",
+            "bullets": []
+        }
+    ],
+    "contact": {
+        "heading": "Get in Touch",
+        "body": "Open to senior frontend and Web3 roles. Happy to talk about wallets, design systems or anything React.",
+        "resume": "Resume"
     }
 }

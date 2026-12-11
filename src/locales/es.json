@@ -12,7 +12,7 @@
         "light_mode": "claro",
         "lab": "Laboratorio Web3"
     },
-    "description": "Soy Jonathan Arturo López de la Garza, ingeniero frontend senior con más de 8 años construyendo productos web y móviles escalables con React, TypeScript, Next.js y NestJS. Me hago cargo de features de principio a fin: arquitectura, data fetching con React Query, sistemas de diseño con atomic design y Storybook, e iteración basada en datos con pruebas A/B. Construyo sobre blockchain desde mis tiempos de hackatones y me apasionan las plataformas abiertas y de autocustodia que ponen al usuario en control. Fundador de JG Charcutería y Nos Imperii.",
+    "description": "Ingeniero frontend senior con más de 9 años lanzando productos para usuarios con React y TypeScript, desde monorepos empresariales hasta MVPs de startups. Ex-CTO de startup: lideré equipos que ganaron seis premios en hackatones, trabajé directamente con clientes para convertir su feedback en decisiones de producto y construí productos blockchain tempranos con smart contracts en Solidity. Hoy desarrollo apps empresariales en React/Next.js para Waste Management y exploro el ecosistema de Solana: este sitio incluye una integración en vivo con la wallet Phantom hecha con @solana/web3.js y React Query.",
     "download_resume": "Descargar Currículum",
     "go_home": "Ir al inicio",
     "projects": {
@@ -21,7 +21,7 @@
         "items": [
             {
                 "title": "Solana Wallet Lab",
-                "description": "Demo en vivo dentro de este portafolio: se conecta a Phantom, lee el balance de SOL y transacciones recientes, firma mensajes y muestra estadísticas de la red Solana con React Query.",
+                "description": "Integración con la wallet Phantom usando @solana/web3.js y React Query: conexión, balance, transacciones recientes, firma de mensajes y estadísticas de red en vivo.",
                 "tags": [
                     "React",
                     "TypeScript",
@@ -32,17 +32,66 @@
                 "link": "https://jonalgarza.github.io/porfolio/lab"
             },
             {
-                "title": "Interfaz de Procesamiento de Señales",
-                "description": "Interfaz de análisis de señales de nivel empresarial construida con React, Tailwind y Three.js.",
+                "title": "Plataforma inmobiliaria con smart contracts",
+                "description": "Teisense: plataforma en Django con componentes de smart contracts en Solidity para flujos inmobiliarios. El proyecto reportó un ROI de más de 115% en tres meses.",
                 "tags": [
-                    "React",
-                    "Three.js",
-                    "Tailwind"
+                    "Solidity",
+                    "Django",
+                    "Python",
+                    "Blockchain"
                 ]
             },
             {
-                "title": "Aplicación Web para Clientes",
-                "description": "Plataforma personalizada de pedidos para el negocio de charcutería de Jonathan usando Vite + Tailwind.",
+                "title": "Plataforma web de Waste Management",
+                "description": "AMALGA / Codal: apps empresariales en React y Next.js dentro de un monorepo pnpm/Turborepo con paquetes de UI compartidos, Sanity CMS y funciones basadas en ubicación.",
+                "tags": [
+                    "Next.js",
+                    "TypeScript",
+                    "Turborepo",
+                    "Sanity"
+                ]
+            },
+            {
+                "title": "Plataforma de pronóstico de mercado con IA",
+                "description": "App modular de pronósticos: front end en Next.js/TypeScript, backend en FastAPI, abstracción de proveedores, streaming por WebSocket y pruebas automatizadas.",
+                "tags": [
+                    "Next.js",
+                    "TypeScript",
+                    "FastAPI",
+                    "WebSockets"
+                ]
+            },
+            {
+                "title": "Sistema de componentes atómico",
+                "description": "ArteDigital: sistema de diseño reutilizable en React/Storybook con pruebas en Jest que redujo la duplicación de código un 45% en seis aplicaciones.",
+                "tags": [
+                    "React",
+                    "Storybook",
+                    "Jest",
+                    "Sistemas de diseño"
+                ]
+            },
+            {
+                "title": "Rediseño de PWA de alto volumen",
+                "description": "Hexaware: rediseño de UI, UX y arquitectura de componentes con React, TypeScript y Storybook, contribuyendo a un aumento del 53% en la retención de usuarios.",
+                "tags": [
+                    "React",
+                    "TypeScript",
+                    "PWA"
+                ]
+            },
+            {
+                "title": "ERP para cadena de proveedores",
+                "description": "Nos Imperii: negocié, diseñé y entregué un ERP a la medida que centralizó los requerimientos del cliente y la operación con proveedores de punta a punta.",
+                "tags": [
+                    "React",
+                    "Full stack",
+                    "Liderazgo"
+                ]
+            },
+            {
+                "title": "App de pedidos de charcutería",
+                "description": "Plataforma de pedidos a la medida para mi negocio de charcutería, JG Charcutería.",
                 "tags": [
                     "Vite",
                     "Tailwind",
@@ -62,86 +111,103 @@
     },
     "skills": {
         "heading": "Habilidades",
-        "items": [
-            "React",
-            "TypeScript",
-            "React Query",
-            "Solana web3.js",
-            "Next.js",
-            "Redux",
-            "Tailwind",
-            "Storybook",
-            "NestJS",
-            "Node.js",
-            ".NET Core",
-            "Django"
+        "groups": [
+            {
+                "name": "Frontend",
+                "items": [
+                    "React",
+                    "TypeScript",
+                    "React Query",
+                    "Next.js",
+                    "Redux Toolkit",
+                    "Zustand",
+                    "Tailwind CSS",
+                    "Storybook",
+                    "WCAG"
+                ]
+            },
+            {
+                "name": "Web3",
+                "items": [
+                    "Solana web3.js",
+                    "Proveedor de wallet Phantom",
+                    "Firma de mensajes",
+                    "Solidity",
+                    "Smart contracts"
+                ]
+            },
+            {
+                "name": "Arquitectura y calidad",
+                "items": [
+                    "pnpm / Turborepo",
+                    "Sistemas de diseño",
+                    "Atomic Design",
+                    "Jest",
+                    "Vitest",
+                    "React Testing Library",
+                    "GitHub Actions",
+                    "Docker"
+                ]
+            },
+            {
+                "name": "Backend",
+                "items": [
+                    "Node.js",
+                    "NestJS",
+                    "Express",
+                    "Python",
+                    "Django",
+                    "FastAPI",
+                    ".NET Core",
+                    "PostgreSQL",
+                    "MongoDB"
+                ]
+            },
+            {
+                "name": "Liderazgo",
+                "items": [
+                    "Ownership técnico",
+                    "Descubrimiento con clientes",
+                    "Code review",
+                    "Coordinación de equipos",
+                    "Desarrollo asistido por IA"
+                ]
+            }
         ]
     },
     "projects_section": {
-        "heading": "Proyectos",
+        "heading": "Trabajo destacado",
         "items": [
             {
                 "title": "Solana Wallet Lab",
-                "description": "Demo en vivo dentro de este portafolio: se conecta a Phantom, lee el balance de SOL y transacciones recientes, firma mensajes y muestra estadísticas de la red Solana con React Query.",
+                "description": "Integración en vivo con Phantom en este sitio: conexión de wallet, balance de SOL, transacciones recientes, firma de mensajes y estadísticas de red.",
                 "badges": [
-                    "React",
-                    "TypeScript",
                     "React Query",
                     "Solana web3.js",
                     "Phantom"
                 ]
             },
             {
-                "title": "Build-Runant Raat-prodön",
-                "description": "Plataforma publicitaria minimalista para sitios web amigables de un solo uso.",
+                "title": "Plataforma inmobiliaria con smart contracts",
+                "description": "Teisense (2017): plataforma en Django con componentes en Solidity para flujos inmobiliarios; el proyecto reportó un ROI de más de 115% en tres meses.",
                 "badges": [
-                    "Frontend",
-                    "UX"
+                    "Solidity",
+                    "Django",
+                    "Python"
                 ]
             },
             {
-                "title": "Panel de Administración de Rentas",
-                "description": "Panel interno de reservas y análisis para alquileres en Saltillo.",
-                "badges": [
-                    "Next.js",
-                    "Redux",
-                    "Docker",
-                    "Firebase"
-                ]
-            },
-            {
-                "title": "Biblioteca de Componentes",
-                "description": "Iniciativa de biblioteca de componentes front-end orientada a átomos con enfoque en variables CSS.",
+                "title": "Rediseño de PWA de alto volumen",
+                "description": "Hexaware: reconstruí UI, UX y arquitectura de componentes con React, TypeScript y Storybook; la retención de usuarios subió un 53%.",
                 "badges": [
                     "React",
-                    "Storybook",
-                    "Tailwind",
-                    "Docker"
+                    "TypeScript",
+                    "Storybook"
                 ]
             }
         ]
     },
-    "timeline_heading": "Línea de tiempo",
-    "timeline1": {
-        "year": "2020 – Presente",
-        "title": "Desarrollador Frontend Senior – ArteDigital",
-        "description": "Desarrollé y lancé más de 6 aplicaciones escalables con pruebas A/B, integración de Storybook y diseño atómico."
-    },
-    "timeline2": {
-        "year": "2018 – 2020",
-        "title": "Desarrollador Full Stack – Hexaware",
-        "description": "Construí plantillas reutilizables y mejoré UI/UX en múltiples aplicaciones React y .NET."
-    },
-    "timeline3": {
-        "year": "2017 – 2018",
-        "title": "Desarrollador Full Stack – Nos Imperii, Teisense, Calisis",
-        "description": "Creé ERPs, tableros OEE y aplicaciones blockchain tempranas; gané más de 6 hackatones por innovación."
-    },
-    "timeline4": {
-        "year": "2015 – 2017",
-        "title": "UTC – Técnico en Ingeniería en TI",
-        "description": "Finalicé el grado técnico con enfoque en desarrollo full stack y diseño de sistemas."
-    },
+    "timeline_heading": "Experiencia",
     "tagline": "Ingeniero Frontend Senior • React • TypeScript • Web3",
     "web3lab": {
         "heading": "Laboratorio Web3",
@@ -173,5 +239,103 @@
             "sign_message": "Hola desde el portafolio de Jonathan 👋",
             "signature": "Firma"
         }
+    },
+    "location": "Saltillo, México · Remoto",
+    "english": "Inglés C2 (certificado)",
+    "fit": {
+        "heading": "Lo que aporto",
+        "items": [
+            {
+                "title": "Features de principio a fin",
+                "body": "De los requerimientos a producción: seis apps desde cero en ArteDigital y hoy features en un monorepo pnpm/Turborepo para Waste Management. React, TypeScript, React Query, Next.js."
+            },
+            {
+                "title": "Nuevas cadenas y productos",
+                "body": "Construí una plataforma inmobiliaria con Django y smart contracts en Solidity en 2017, entregué más de 8 productos como CTO e integré Phantom + Solana en el Laboratorio Web3 de este sitio."
+            },
+            {
+                "title": "Cerca de usuarios y desarrolladores",
+                "body": "Contraparte técnica principal de los clientes como CTO; convertí datos de pruebas A/B en decisiones de producto; el rediseño de la PWA en Hexaware aumentó la retención un 53%."
+            },
+            {
+                "title": "Subir el nivel del equipo",
+                "body": "Lideré un equipo de ingeniería en una startup, construí bases compartidas (un sistema de componentes que redujo la duplicación un 45% y un boilerplate que ahorró más de 3 semanas por proyecto) y practico code review cuidadoso."
+            }
+        ]
+    },
+    "experience": [
+        {
+            "year": "2025 – Presente",
+            "title": "Desarrollador Full-Stack Senior",
+            "company": "AMALGA Group / Codal · Cliente: Waste Management",
+            "type": "work",
+            "bullets": [
+                "Desarrollo y mantengo apps empresariales en React y Next.js con TypeScript en un monorepo pnpm/Turborepo con paquetes de UI compartidos y Sanity CMS.",
+                "Me hago cargo de la implementación y troubleshooting de features; colaboro con equipos internacionales de producto, ingeniería y QA.",
+                "Entrego componentes y tokens del sistema de diseño, además de funciones basadas en ubicación que combinan mapas, APIs y datos de instalaciones."
+            ]
+        },
+        {
+            "year": "2020 – 2025",
+            "title": "Desarrollador Front-End Senior",
+            "company": "ArteDigital · San Diego, CA (remoto)",
+            "type": "work",
+            "bullets": [
+                "Diseñé y entregué seis aplicaciones en producción desde cero, incluyendo SSO y seguridad cross-domain.",
+                "Construí un sistema de componentes atómico en React/Storybook con pruebas en Jest, reduciendo la duplicación de código un 45%.",
+                "Desarrollé endpoints de pruebas A/B para usuarios anónimos y registrados para guiar decisiones de embudo; migré un sitio de Adobe AEM a Next.js + Sanity."
+            ]
+        },
+        {
+            "year": "2018 – 2020",
+            "title": "Desarrollador Full-Stack",
+            "company": "Hexaware Technologies",
+            "type": "work",
+            "bullets": [
+                "Rediseñé una PWA de alto volumen con React, TypeScript y Storybook, contribuyendo a un aumento del 53% en la retención de usuarios.",
+                "Creé una base reutilizable en React/Redux que redujo más de 3 semanas el arranque de nuevos proyectos."
+            ]
+        },
+        {
+            "year": "2017 – 2021",
+            "title": "Chief Technology Officer",
+            "company": "Nos Imperii (startup)",
+            "type": "lead",
+            "bullets": [
+                "Lideré el equipo de tecnología y fui la contraparte técnica principal de los clientes.",
+                "Los equipos ganaron dos premios nacionales, tres estatales y uno internacional en hackatones.",
+                "Entregué más de 8 productos para clientes con React, Angular, Flutter y React Native, además de un ERP a la medida para la cadena de proveedores."
+            ]
+        },
+        {
+            "year": "2017",
+            "title": "Desarrollador Full-Stack",
+            "company": "Teisense",
+            "type": "work",
+            "bullets": [
+                "Construí una plataforma inmobiliaria con Django y smart contracts en Solidity; el proyecto reportó un ROI de más de 115% en tres meses."
+            ]
+        },
+        {
+            "year": "2017",
+            "title": "Desarrollador Full-Stack",
+            "company": "Calisis",
+            "type": "work",
+            "bullets": [
+                "Construí un tablero OEE de producción en tiempo real con ASP.NET, WPF y WebSockets."
+            ]
+        },
+        {
+            "year": "2015 – 2017",
+            "title": "Técnico Superior Universitario en Ingeniería en TI",
+            "company": "Universidad Tecnológica de Coahuila",
+            "type": "edu",
+            "bullets": []
+        }
+    ],
+    "contact": {
+        "heading": "Contacto",
+        "body": "Abierto a roles senior de frontend y Web3. Con gusto platico de wallets, sistemas de diseño o cualquier cosa de React.",
+        "resume": "Currículum"
     }
 }

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar";
-import { Mail, MapPin, Phone, Github, Linkedin } from "lucide-react";
+import { Mail, MapPin, Phone, Github, Linkedin, Languages } from "lucide-react";
 import { SectionHeading } from "../../atoms/SectionHeading.tsx/SectionHeading";
 import { useTranslation } from "react-i18next";
 
@@ -55,10 +55,13 @@ export default function ResumeHeader() {
         transition={{ duration: 0.6, delay: 0.4 }}
       >
         <p className="flex items-center justify-center md:justify-end gap-2">
-          <MapPin className="w-4 h-4" /> Saltillo, Coahuila
+          <MapPin className="w-4 h-4" /> {t("location")}
         </p>
         <p className="flex items-center justify-center md:justify-end gap-2">
-          <Phone className="w-4 h-4" /> +52 (844) 879 81 24
+          <Phone className="w-4 h-4" /> +52 (844) 246 76 68
+        </p>
+        <p className="flex items-center justify-center md:justify-end gap-2">
+          <Languages className="w-4 h-4" /> {t("english")}
         </p>
         <p className="flex items-center justify-center md:justify-end gap-2">
           <Mail className="w-4 h-4" /> jonathanlgarza@outlook.com
@@ -68,6 +71,7 @@ export default function ResumeHeader() {
           <a
             href="https://www.linkedin.com/in/jonathanlgarza/"
             target="_blank"
+            rel="noopener noreferrer"
             className="underline"
           >
             LinkedIn
@@ -78,6 +82,7 @@ export default function ResumeHeader() {
           <a
             href="https://github.com/JonaLGarza"
             target="_blank"
+            rel="noopener noreferrer"
             className="underline"
           >
             GitHub
