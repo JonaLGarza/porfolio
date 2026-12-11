@@ -2,7 +2,7 @@ name: Deploy static content to GitHub Pages
 
 on:
   push:
-    branches: ['main'] # or your preferred branch
+    branches: ['main']
   workflow_dispatch:
 
 permissions:
@@ -12,13 +12,11 @@ permissions:
 
 concurrency:
   group: 'pages'
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Build and upload in one job...
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -44,6 +42,15 @@ jobs:
         with:
           path: './dist'
 
+  # ...and deploy in another, so the artifact is finalized before deploy-pages
+  # looks it up, and re-running only "deploy" never uploads a duplicate.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
