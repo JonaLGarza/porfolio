@@ -23,22 +23,38 @@ This project showcases UI craftsmanship, robust code organization, and progressi
 
 ## 🪙 Web3 Lab (`/porfolio/lab`)
 
-Three small, real integrations with the **Phantom** wallet:
+Four small, real integrations with the **Phantom** wallet:
 
-1. **Solana mainnet** — injected-provider lifecycle (`usePhantom`: eager trusted reconnect, connect/disconnect, account changes), SOL balance, recent signatures, message signing, and live network stats polled with React Query.
-2. **Multi-chain** — one `ChainAdapter` interface (`src/lib/chains`) with a Solana adapter (`@solana/web3.js`) and EVM adapters for Ethereum, Base and Polygon (`ethers.js`). Phantom's EIP-1193 provider handles accounts, `wallet_switchEthereumChain` and `personal_sign`; signatures are verified locally with `verifyMessage`. Adding a chain = adding an adapter.
-3. **Devnet transfer** — builds a System Program transfer, signs it with `signTransaction`, submits and confirms it on **devnet** only (the devnet blockhash makes it invalid on mainnet). Form validation with zod + react-hook-form, staged progress UI, optimistic balance update with rollback.
+1. **Solana mainnet**: injected-provider lifecycle (`usePhantom`: eager trusted reconnect, connect/disconnect, account changes), SOL balance, recent signatures, message signing, and live network stats polled with React Query.
+2. **Perp markets**: live [Hyperliquid](https://hyperliquid.xyz) perpetuals, the venue behind Phantom Perps. One `metaAndAssetCtxs` request polled every 5s and narrowed with `select`; 24h of 15-minute candles with `keepPreviousData` while switching markets; hand-rolled SVG chart with crosshair, tooltip and a screen-reader table.
+3. **Multi-chain**: one `ChainAdapter` interface (`src/lib/chains`) and seven networks: Solana (`@solana/web3.js`), Bitcoin (Esplora API plus a hand-written BIP-173/BIP-350 bech32/bech32m validator for SegWit and Taproot) and Ethereum, Base, Polygon, BNB Chain and HyperEVM (`ethers.js`). Phantom's EVM provider handles accounts, `wallet_switchEthereumChain` and `personal_sign` with local `verifyMessage`; its Bitcoin provider exposes payment and ordinals accounts and BIP-322 signing. Adding a chain = adding an adapter.
+4. **Devnet transfer**: builds a System Program transfer, signs it with `signTransaction`, submits and confirms it on **devnet** only (the devnet blockhash makes it invalid on mainnet). Form validation with zod + react-hook-form, staged progress UI, optimistic balance update with rollback.
 
-`@solana/web3.js` and `ethers` are lazy-loaded in separate chunks. Override RPCs with `VITE_SOLANA_RPC`, `VITE_SOLANA_DEVNET_RPC`, `VITE_ETHEREUM_RPC`, `VITE_BASE_RPC`, `VITE_POLYGON_RPC`.
+Override endpoints with `VITE_SOLANA_RPC`, `VITE_SOLANA_DEVNET_RPC`, `VITE_ETHEREUM_RPC`, `VITE_BASE_RPC`, `VITE_POLYGON_RPC`, `VITE_BNB_RPC`, `VITE_HYPEREVM_RPC`, `VITE_BITCOIN_API`, `VITE_HYPERLIQUID_INFO`.
+
+## ⚡ Performance
+
+The app chunk that changes on every deploy went from **179.6 KB to 47.2 KB gzip (−74%)**:
+
+| Chunk (gzip) | Before | After |
+| --- | --- | --- |
+| App code (`index`, changes every deploy) | 179.6 KB | 47.2 KB |
+| React + React Router (`react-vendor`, long-cached) | (in app chunk) | 85.6 KB |
+| i18next (`i18n`, long-cached) | (in app chunk) | 17.5 KB |
+| framer-motion engine (`motionFeatures`, loaded after first render) | (in app chunk) | 19.3 KB |
+
+- **LazyMotion + `m` components**: framer-motion was the largest dependency (~100 KB gzip), bigger than React DOM. Components now render with the tiny `m` and the animation engine loads asynchronously.
+- **Vendor chunks** (`manualChunks`): React and i18n rarely change, so returning visitors keep them cached across deploys.
+- **Route- and section-level splitting**: `@solana/web3.js` loads only on `/lab`; `ethers` only with the multi-chain section.
 
 ## ✅ Testing
 
 ```bash
-yarn test            # Vitest + Testing Library (jsdom), 24 tests
+yarn test            # Vitest + Testing Library (jsdom), 48 tests
 yarn test:coverage   # with v8 coverage
 ```
 
-Covers the chain registry and address validation, transfer schema and transaction building (decoded instruction data), the `usePhantom` / `useEvmWallet` hooks against fake Phantom providers, and the transfer form. CI runs lint, tests and build on every PR.
+Covers the chain registry and address validation (including the official BIP-173/BIP-350 Bitcoin vectors), Hyperliquid market transforms and formatting, transfer schema and transaction building (decoded instruction data), the `usePhantom` / `useEvmWallet` / `useBitcoinWallet` hooks against fake Phantom providers, and the transfer form. CI runs lint, tests and build on every PR.
 
 ---
 
@@ -53,7 +69,8 @@ Covers the chain registry and address validation, transfer schema and transactio
 | **React Router DOM**  | Routing with layout & nested routes                             |
 | **React Query**       | Server-state caching, polling and mutations                      |
 | **@solana/web3.js**   | Solana RPC access, transaction building and devnet transfers      |
-| **ethers.js**         | EVM chains (Ethereum, Base, Polygon), signing and verification   |
+| **ethers.js**         | EVM chains (Ethereum, Base, Polygon, BNB Chain, HyperEVM)        |
+| **Hyperliquid API**   | Live perp market data (prices, funding, open interest, candles)  |
 | **Vitest + RTL**      | Unit and component tests                                         |
 | **Zod**               | Form validation with TypeScript inference                        |
 | **React Hook Form**   | Lightweight form library with great performance                  |
@@ -181,6 +198,8 @@ export default defineConfig({
 - [ ] 3D experience using Three.js
 - [x] Internationalization (i18n, EN/ES)
 - [x] Multi-chain support (ethers.js)
+- [x] Bitcoin, BNB Chain and HyperEVM
+- [x] Live perp markets
 - [ ] SPL token balances
 - [ ] PDF resume export with Puppeteer
 

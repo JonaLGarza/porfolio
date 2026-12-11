@@ -3,9 +3,10 @@ import { CheckCircle2, PenLine, Wallet, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Button from "../../atoms/Button";
 import { useEvmWallet } from "../../../hooks/useEvmWallet";
+import { useBitcoinWallet } from "../../../hooks/useBitcoinWallet";
 import { useChainBalance, useChainHeights } from "../../../hooks/useMultiChain";
 import { evmChains, getEvmChainByNumericId } from "../../../lib/chains";
-import { shortenAddress } from "../../../lib/solana";
+import { shortenAddress, toHex } from "../../../lib/solana";
 import { card } from "./card";
 
 const nf = new Intl.NumberFormat();
@@ -141,11 +142,94 @@ function EvmWallet() {
   );
 }
 
+function BitcoinWallet() {
+  const { t } = useTranslation();
+  const { accounts, payment, status, error, connect, signMessage } = useBitcoinWallet();
+  const balance = useChainBalance("bitcoin", payment?.address ?? null);
+  const [signature, setSignature] = useState<string | null>(null);
+  const [signError, setSignError] = useState<string | null>(null);
+
+  if (status === "unavailable") {
+    return (
+      <div className={card}>
+        <h3 className="font-semibold mb-2">{t("web3lab.bitcoin.title")}</h3>
+        <p className="text-sm text-muted-foreground">{t("web3lab.wallet.not_installed")}</p>
+      </div>
+    );
+  }
+
+  if (!accounts.length) {
+    return (
+      <div className={card}>
+        <h3 className="font-semibold mb-2">{t("web3lab.bitcoin.title")}</h3>
+        <p className="text-sm text-muted-foreground mb-4">{t("web3lab.bitcoin.connect_hint")}</p>
+        <Button onClick={connect} disabled={status === "connecting"}>
+          <Wallet className="size-4" />
+          {status === "connecting" ? t("web3lab.wallet.connecting") : t("web3lab.bitcoin.connect")}
+        </Button>
+        {error && <p className="text-xs text-red-500 mt-3">{error}</p>}
+      </div>
+    );
+  }
+
+  const onSign = async () => {
+    if (!payment) return;
+    setSignError(null);
+    try {
+      setSignature(toHex(await signMessage(payment.address, t("web3lab.wallet.sign_message"))));
+    } catch (e) {
+      setSignError(e instanceof Error ? e.message : String(e));
+    }
+  };
+
+  return (
+    <div className={card}>
+      <h3 className="font-semibold mb-4">{t("web3lab.bitcoin.title")}</h3>
+      <div className="space-y-3 text-sm">
+        {accounts.map((a) => (
+          <div key={a.address} className="flex justify-between gap-4">
+            <span className="text-muted-foreground">
+              {t(`web3lab.bitcoin.purpose.${a.purpose}`)}{" "}
+              <span className="text-xs">({a.addressType === "p2tr" ? "Taproot" : a.addressType === "p2wpkh" ? "Native SegWit" : a.addressType})</span>
+            </span>
+            <a
+              className="font-mono underline"
+              href={`https://mempool.space/address/${a.address}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {shortenAddress(a.address, 6)}
+            </a>
+          </div>
+        ))}
+        <div className="flex justify-between">
+          <span className="text-muted-foreground">{t("web3lab.wallet.balance")}</span>
+          <span className="font-mono tabular-nums">
+            {!payment ? "—" : balance.isPending ? "…" : balance.isError ? "—" : `${balance.data?.toFixed(8)} BTC`}
+          </span>
+        </div>
+        <div className="pt-2 border-t border-muted">
+          <Button variant="secondary" size="sm" onClick={onSign} disabled={!payment}>
+            <PenLine className="size-4" /> {t("web3lab.bitcoin.sign")}
+          </Button>
+          {signature && (
+            <p className="mt-2 text-xs font-mono break-all text-muted-foreground">
+              BIP-322: {signature.slice(0, 48)}…
+            </p>
+          )}
+          {signError && <p className="mt-2 text-xs text-red-500">{signError}</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function MultiChainPanel() {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <ChainHeights />
       <EvmWallet />
+      <BitcoinWallet />
     </div>
   );
 }

@@ -1,5 +1,5 @@
-export type ChainId = "solana" | "ethereum" | "base" | "polygon";
-export type ChainFamily = "solana" | "evm";
+export type ChainId = "solana" | "bitcoin" | "ethereum" | "base" | "polygon" | "bnb" | "hyperevm";
+export type ChainFamily = "solana" | "bitcoin" | "evm";
 
 export interface ChainInfo {
   id: ChainId;
@@ -21,7 +21,7 @@ export interface ChainInfo {
 export interface ChainAdapter {
   info: ChainInfo;
   getLatestHeight(): Promise<number>;
-  /** Balance in whole native units (SOL, ETH, POL). */
+  /** Balance in whole native units (SOL, BTC, ETH, POL, BNB, HYPE). */
   getBalance(address: string): Promise<number>;
   isValidAddress(address: string): boolean;
 }
