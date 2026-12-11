@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Activity, ExternalLink, Layers, LogOut, PenLine, Timer, Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Button from "../../atoms/Button";
@@ -16,6 +16,7 @@ import { lazy, Suspense } from "react";
 // ethers.js only loads with the multi-chain section.
 const MultiChainPanel = lazy(() => import("./MultiChainPanel"));
 import DevnetTransferPanel from "./DevnetTransferPanel";
+import MarketsPanel from "./MarketsPanel";
 const nf = new Intl.NumberFormat();
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
@@ -197,15 +198,18 @@ export default function Web3Lab() {
   const phantom = usePhantom();
   return (
     <section className="py-10 px-4 max-w-4xl mx-auto">
-      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+      <m.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <h2 className="text-3xl font-bold mb-2">{t("web3lab.heading")}</h2>
         <p className="text-muted-foreground mb-8">{t("web3lab.intro")}</p>
-      </motion.div>
+      </m.div>
       <Section title={t("web3lab.sections.solana")} intro={t("web3lab.sections.solana_intro")}>
         <div className="grid gap-6 md:grid-cols-2">
           <NetworkPanel />
           <WalletPanel phantom={phantom} />
         </div>
+      </Section>
+      <Section title={t("web3lab.sections.markets")} intro={t("web3lab.sections.markets_intro")}>
+        <MarketsPanel />
       </Section>
       <Section title={t("web3lab.sections.multichain")} intro={t("web3lab.sections.multichain_intro")}>
         <Suspense fallback={<p className="text-sm text-muted-foreground">{t("web3lab.loading")}</p>}>

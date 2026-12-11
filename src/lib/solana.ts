@@ -36,9 +36,25 @@ export interface Eip1193Provider {
   removeListener(event: string, handler: (...args: never[]) => void): void;
 }
 
+export interface BtcAccount {
+  address: string;
+  addressType: "p2tr" | "p2wpkh" | "p2sh" | "p2pkh";
+  publicKey: string;
+  purpose: "payment" | "ordinals";
+}
+
+/** Provider Phantom injects at window.phantom.bitcoin */
+export interface PhantomBitcoinProvider {
+  isPhantom?: boolean;
+  requestAccounts(): Promise<BtcAccount[]>;
+  signMessage(address: string, message: Uint8Array): Promise<{ signature: Uint8Array; signedMessage: Uint8Array }>;
+  on(event: "accountsChanged", handler: (accounts: BtcAccount[]) => void): void;
+  removeListener(event: "accountsChanged", handler: (accounts: BtcAccount[]) => void): void;
+}
+
 declare global {
   interface Window {
-    phantom?: { solana?: PhantomProvider; ethereum?: Eip1193Provider };
+    phantom?: { solana?: PhantomProvider; ethereum?: Eip1193Provider; bitcoin?: PhantomBitcoinProvider };
   }
 }
 
@@ -57,5 +73,11 @@ export const toHex = (bytes: Uint8Array) =>
 export function getPhantomEvmProvider(): Eip1193Provider | undefined {
   if (typeof window === "undefined") return undefined;
   const provider = window.phantom?.ethereum;
+  return provider?.isPhantom ? provider : undefined;
+}
+
+export function getPhantomBitcoinProvider(): PhantomBitcoinProvider | undefined {
+  if (typeof window === "undefined") return undefined;
+  const provider = window.phantom?.bitcoin;
   return provider?.isPhantom ? provider : undefined;
 }

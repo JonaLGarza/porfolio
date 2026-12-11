@@ -57,3 +57,23 @@ export function fakeEvmProvider(opts: { accounts?: string[]; chainId?: string } 
   });
   return { ...events, isPhantom: true, request };
 }
+
+export function fakeBitcoinProvider() {
+  const events = emitter();
+  const accounts = [
+    { address: "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4", addressType: "p2wpkh", publicKey: "", purpose: "payment" },
+    {
+      address: "bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0",
+      addressType: "p2tr",
+      publicKey: "",
+      purpose: "ordinals",
+    },
+  ];
+  return {
+    ...events,
+    isPhantom: true,
+    accounts,
+    requestAccounts: vi.fn(async () => accounts),
+    signMessage: vi.fn(async () => ({ signature: new Uint8Array([1, 2]), signedMessage: new Uint8Array() })),
+  };
+}

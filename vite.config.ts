@@ -6,6 +6,17 @@ import { visualizer } from 'rollup-plugin-visualizer'
 
 export default defineConfig(() => ({
   base: '/porfolio/',
+  build: {
+    rollupOptions: {
+      output: {
+        // Rarely-changing vendors get their own long-cached chunk.
+        manualChunks: {
+          "react-vendor": ["react", "react-dom", "react-dom/client", "react-router-dom"],
+          i18n: ["i18next", "react-i18next", "i18next-browser-languagedetector"],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

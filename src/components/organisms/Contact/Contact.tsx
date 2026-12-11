@@ -1,5 +1,5 @@
 import { Mail, Github, Linkedin, FileUser } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import Button from "../../atoms/Button";
 import { useTranslation } from "react-i18next";
 
@@ -7,25 +7,25 @@ const Contact = () => {
   const { t } = useTranslation();
   return (
     <section id="contact" className="py-20 px-4 md:py-32 max-w-3xl mx-auto text-center">
-      <motion.h2
+      <m.h2
         className="text-3xl font-bold mb-6"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         {t("contact.heading")}
-      </motion.h2>
+      </m.h2>
 
-      <motion.p
+      <m.p
         className="text-muted-foreground mb-8 text-lg"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2, duration: 0.5 }}
       >
         {t("contact.body")}
-      </motion.p>
+      </m.p>
 
-      <motion.div
+      <m.div
         className="flex flex-wrap justify-center gap-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -51,7 +51,7 @@ const Contact = () => {
             <FileUser className="mr-2 size-4" /> {t("contact.resume")}
           </a>
         </Button>
-      </motion.div>
+      </m.div>
     </section>
   );
 };

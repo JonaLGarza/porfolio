@@ -34,6 +34,26 @@ export const evmChains: ChainInfo[] = [
     rpcUrl: env.VITE_POLYGON_RPC ?? "https://polygon-bor-rpc.publicnode.com",
     explorerAddress: (a) => `https://polygonscan.com/address/${a}`,
   },
+  {
+    id: "bnb",
+    name: "BNB Chain",
+    family: "evm",
+    symbol: "BNB",
+    heightLabel: "block",
+    evmChainId: 56,
+    rpcUrl: env.VITE_BNB_RPC ?? "https://bsc-rpc.publicnode.com",
+    explorerAddress: (a) => `https://bscscan.com/address/${a}`,
+  },
+  {
+    id: "hyperevm",
+    name: "HyperEVM",
+    family: "evm",
+    symbol: "HYPE",
+    heightLabel: "block",
+    evmChainId: 999,
+    rpcUrl: env.VITE_HYPEREVM_RPC ?? "https://hyperliquid-rpc.publicnode.com",
+    explorerAddress: (a) => `https://hyperevmscan.io/address/${a}`,
+  },
 ];
 
 export function createEvmAdapter(info: ChainInfo): ChainAdapter {

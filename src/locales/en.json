@@ -20,17 +20,30 @@
         "search_placeholder": "Search project by keyword",
         "items": [
             {
-                "title": "Multi-chain Wallet Lab",
-                "description": "Phantom integration across Solana, Ethereum, Base and Polygon behind one ChainAdapter interface: wallet connect, balances, network switching, sign-and-verify, and real SOL transfers on devnet with optimistic UI. Tested with Vitest.",
+                "title": "Phantom Web3 Lab",
+                "description": "Phantom integration across 7 networks behind one ChainAdapter interface — Solana, Bitcoin (hand-written bech32/bech32m validation), Ethereum, Base, Polygon, BNB Chain and HyperEVM — plus live Hyperliquid perp markets with a custom SVG chart, and real SOL transfers on devnet with optimistic UI. Tested with Vitest.",
                 "tags": [
                     "React",
                     "TypeScript",
                     "React Query",
                     "Solana web3.js",
                     "ethers.js",
+                    "Bitcoin",
+                    "Hyperliquid",
                     "Vitest"
                 ],
                 "link": "https://jonalgarza.github.io/porfolio/lab"
+            },
+            {
+                "title": "Bundle diet: −74% app code per deploy",
+                "description": "Cut this site's changing app chunk from 179.6 KB to 47.2 KB gzip: LazyMotion defers framer-motion's engine, React and i18n move to long-cached vendor chunks, and Web3 libraries load only on the routes that use them.",
+                "tags": [
+                    "Vite",
+                    "Performance",
+                    "framer-motion",
+                    "Code splitting"
+                ],
+                "link": "https://github.com/JonaLGarza/porfolio#-performance"
             },
             {
                 "title": "Smart-contract real-estate platform",
@@ -132,8 +145,10 @@
                 "items": [
                     "Solana web3.js",
                     "ethers.js",
-                    "Phantom (Solana + EVM)",
+                    "Phantom (Solana, EVM, Bitcoin)",
                     "Multi-chain adapters",
+                    "Bitcoin (SegWit, Taproot)",
+                    "Perp market data",
                     "Transaction signing",
                     "Solidity"
                 ]
@@ -141,6 +156,7 @@
             {
                 "name": "Architecture & quality",
                 "items": [
+                    "Bundle optimization",
                     "pnpm / Turborepo",
                     "Design systems",
                     "Atomic Design",
@@ -182,12 +198,13 @@
         "heading": "Selected work",
         "items": [
             {
-                "title": "Multi-chain Wallet Lab",
-                "description": "Live Phantom integration on this site: Solana + EVM chains behind one adapter interface, and devnet SOL transfers with optimistic UI.",
+                "title": "Phantom Web3 Lab",
+                "description": "Live Phantom integration: 7 networks behind one adapter interface, Hyperliquid perp markets, and devnet SOL transfers with optimistic UI.",
                 "badges": [
                     "React Query",
                     "Solana web3.js",
-                    "ethers.js"
+                    "ethers.js",
+                    "Bitcoin"
                 ]
             },
             {
@@ -216,7 +233,7 @@
         "heading": "Web3 Lab",
         "intro": "Small, real integrations with the Phantom wallet across Solana and EVM chains, built with React Query. Mainnet is read-only; transfers only ever run on Solana devnet with test SOL.",
         "loading": "Loading…",
-        "stack": "Built with React, TypeScript, @tanstack/react-query, @solana/web3.js, ethers.js and zod, with tests in Vitest + Testing Library.",
+        "stack": "Built with React, TypeScript, @tanstack/react-query, @solana/web3.js, ethers.js, zod and the Hyperliquid and Esplora APIs, with tests in Vitest + Testing Library.",
         "view_source": "View source",
         "network": {
             "title": "Solana mainnet",
@@ -245,10 +262,12 @@
         "sections": {
             "solana": "1 · Solana mainnet",
             "solana_intro": "Live network stats and your Phantom wallet: balance, recent transactions and message signing.",
-            "multichain": "2 · Multi-chain",
-            "multichain_intro": "One ChainAdapter interface, four networks. Solana via @solana/web3.js; Ethereum, Base and Polygon via ethers.js and Phantom's EVM provider.",
-            "devnet": "3 · Send SOL on devnet",
-            "devnet_intro": "Build, sign and confirm a real transaction with optimistic UI and rollback — on devnet, with free test SOL."
+            "multichain": "3 · Multi-chain",
+            "multichain_intro": "One ChainAdapter interface, seven networks: Solana (@solana/web3.js), Bitcoin (Esplora API + a hand-written bech32/bech32m validator) and Ethereum, Base, Polygon, BNB Chain and HyperEVM (ethers.js via Phantom's EVM provider).",
+            "devnet": "4 · Send SOL on devnet",
+            "devnet_intro": "Build, sign and confirm a real transaction with optimistic UI and rollback — on devnet, with free test SOL.",
+            "markets": "2 · Perp markets",
+            "markets_intro": "Live Hyperliquid perpetuals — the venue behind Phantom Perps: mark price, 24h change, funding, open interest and volume, polled every 5s with React Query."
         },
         "multichain": {
             "heights": "Latest block per chain",
@@ -288,6 +307,27 @@
                 "invalid_amount": "Enter an amount greater than 0",
                 "insufficient_or_over_cap": "Max {{max}} SOL and within your devnet balance"
             }
+        },
+        "markets": {
+            "title": "Perpetuals · Hyperliquid",
+            "market": "Market",
+            "price": "Mark price",
+            "funding": "Funding (APR)",
+            "funding_hint": "Hourly funding rate × 24 × 365. Positive: longs pay shorts.",
+            "oi": "Open interest",
+            "volume": "24h volume",
+            "chart_label": "{{coin}} mark price, last 24 hours, 15-minute candles",
+            "source": "Data: Hyperliquid public info API. Read-only, not financial advice."
+        },
+        "bitcoin": {
+            "title": "Phantom · Bitcoin",
+            "connect_hint": "Connect Phantom's Bitcoin accounts to see the payment and ordinals addresses and sign a BIP-322 message.",
+            "connect": "Connect Bitcoin",
+            "sign": "Sign message (BIP-322)",
+            "purpose": {
+                "payment": "Payment",
+                "ordinals": "Ordinals"
+            }
         }
     },
     "location": "Saltillo, Mexico · Remote",
@@ -301,7 +341,7 @@
             },
             {
                 "title": "Launch new chains and products",
-                "body": "Built a real-estate platform with Django and Solidity smart contracts back in 2017, delivered 8+ client products as CTO, and on this site support Solana, Ethereum, Base and Polygon behind a single chain-adapter interface."
+                "body": "Built a real-estate platform with Django and Solidity smart contracts back in 2017, delivered 8+ client products as CTO, and on this site support 7 networks — including Bitcoin and HyperEVM — behind a single chain-adapter interface."
             },
             {
                 "title": "Close to users and developers",

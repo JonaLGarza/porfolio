@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "../../ui/card";
 import { useState } from "react";
@@ -29,20 +29,20 @@ export default function ProjectsSection() {
 
   return (
     <section className="py-20 px-4 md:py-32 max-w-6xl mx-auto text-center">
-      <motion.h2
+      <m.h2
         className="text-3xl font-bold mb-12"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
         {t("projects.heading")}
-      </motion.h2>
+      </m.h2>
 
       <ProjectFilter query={query} onQueryChange={setQuery} placeholder={t("projects.search_placeholder")} />
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((project, i) => (
-          <motion.div
+          <m.div
             key={project.title}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -80,7 +80,7 @@ export default function ProjectsSection() {
                 </ul>
               </CardContent>
             </Card>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>

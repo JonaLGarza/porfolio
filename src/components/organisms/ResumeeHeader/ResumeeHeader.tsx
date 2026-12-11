@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar";
 import { Mail, MapPin, Phone, Github, Linkedin, Languages } from "lucide-react";
 import { SectionHeading } from "../../atoms/SectionHeading.tsx/SectionHeading";
@@ -9,27 +9,27 @@ export default function ResumeHeader() {
   return (
     <section className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-5xl mx-auto py-12 px-4 relative">
       {/* Background Glow */}
-      <motion.div
+      <m.div
         className="absolute inset-0 z-0 pointer-events-none"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
         <div className="absolute top-29 left-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 bg-purple-500/50 rounded-full blur-xs animate-pulse sm:top-15 sm:left-2 sm:translate-x-0 sm:translate-y-0" />
-      </motion.div>
+      </m.div>
 
       {/* Section Heading */}
-      <motion.div
+      <m.div
         className="absolute top-0 left-0 w-full text-center md:text-left px-4"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <SectionHeading title={t("resumeoverview")} className="mb-6 text-primary" />
-      </motion.div>
+      </m.div>
 
       {/* Avatar + Name */}
-      <motion.div
+      <m.div
         className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start sm:gap-4 w-full py-5"
         initial={{ opacity: 0, x: 40 }}
         animate={{ opacity: 1, x: 0 }}
@@ -45,10 +45,10 @@ export default function ResumeHeader() {
             {t("tagline")}
           </p>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Contact Info */}
-      <motion.div
+      <m.div
         className="relative z-10 text-sm text-muted-foreground space-y-2 text-center md:text-right w-full md:w-auto border-t md:border-t-0 md:border-l border-muted pt-6 md:pt-0 md:pl-6"
         initial={{ opacity: 0, x: -40 }}
         animate={{ opacity: 1, x: 0 }}
@@ -88,7 +88,7 @@ export default function ResumeHeader() {
             GitHub
           </a>
         </p>
-      </motion.div>
+      </m.div>
     </section>
   );
 }

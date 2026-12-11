@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { AlertTriangle, Home, RefreshCw, Bug } from "lucide-react";
 
 function FallbackMessage({
@@ -23,14 +23,14 @@ function FallbackMessage({
   return (
     <div className="relative flex flex-col items-center justify-center py-20 px-6 text-center text-muted-foreground overflow-hidden">
       {/* Animated background shape */}
-      <motion.div
+      <m.div
         className="absolute w-[500px] h-[500px] bg-purple-500/10 rounded-full -z-10 blur-3xl"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.2 }}
       />
 
-      <motion.div
+      <m.div
         className="p-10 bg-background border border-muted rounded-lg shadow-lg"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -59,7 +59,7 @@ function FallbackMessage({
             <Bug size={16} /> Report Issue
           </button>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

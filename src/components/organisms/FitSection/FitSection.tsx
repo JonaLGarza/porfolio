@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Boxes, Rocket, MessagesSquare, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -21,7 +21,7 @@ export default function FitSection() {
           items.map((item, i) => {
             const Icon = icons[i % icons.length];
             return (
-              <motion.div
+              <m.div
                 key={item.title}
                 className="border border-muted rounded-lg p-5 bg-background shadow-sm"
                 initial={{ opacity: 0, y: 12 }}
@@ -33,7 +33,7 @@ export default function FitSection() {
                   <h3 className="font-semibold">{item.title}</h3>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.body}</p>
-              </motion.div>
+              </m.div>
             );
           })}
       </div>
