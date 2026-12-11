@@ -2,8 +2,10 @@ import { motion } from "framer-motion";
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar";
 import { Mail, MapPin, Phone, Github, Linkedin } from "lucide-react";
 import { SectionHeading } from "../../atoms/SectionHeading.tsx/SectionHeading";
+import { useTranslation } from "react-i18next";
 
 export default function ResumeHeader() {
+  const { t } = useTranslation();
   return (
     <section className="flex flex-col md:flex-row items-center justify-between gap-6 max-w-5xl mx-auto py-12 px-4 relative">
       {/* Background Glow */}
@@ -23,7 +25,7 @@ export default function ResumeHeader() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.2 }}
       >
-        <SectionHeading title="Resume Overview" className="mb-6 text-primary" />
+        <SectionHeading title={t("resumeoverview")} className="mb-6 text-primary" />
       </motion.div>
 
       {/* Avatar + Name */}
@@ -40,7 +42,7 @@ export default function ResumeHeader() {
         <div className="text-center sm:text-left pt-5">
           <h1 className="text-2xl font-bold">Jonathan Arturo López de la Garza</h1>
           <p className="text-sm text-muted-foreground">
-            Senior Frontend Engineer • React Expert • DevOps Enthusiast
+            {t("tagline")}
           </p>
         </div>
       </motion.div>

@@ -1,92 +1,177 @@
 {
     "welcome": "Bienvenido a mi portafolio",
     "resumeoverview": "Resumen del curriculum",
-    "language":"Lenguaje",
+    "language": "Lenguaje",
     "header": {
-        "builtwith":"Hecho con React + Vite",
+        "builtwith": "Hecho con React + Vite",
         "home": "Inicio",
         "projects": "Proyectos",
         "contact": "Contacto",
         "toggle_theme": "Cambiar a modo {{theme}}",
         "dark_mode": "oscuro",
-        "light_mode": "claro"
+        "light_mode": "claro",
+        "lab": "Laboratorio Web3"
     },
-    "description":"Soy Jonathan Arturo López de la Garza, un ingeniero de software senior apasionado, creativo y orientado a resultados, con más de 8 años de experiencia diseñando y construyendo aplicaciones web y móviles escalables utilizando React, Next.js, NestJS y stacks modernos con TypeScript. Experto en atomic design, interfaces impulsadas por Storybook y arquitectura de APIs. Fundador de múltiples emprendimientos, incluidos JG Charcutería y Nos imperii. Apasionado por el clean code, la experiencia de usuario fluida y llevar la innovación del front-end.",
-    "download_resume":"Descargar Currículum",
+    "description": "Soy Jonathan Arturo López de la Garza, ingeniero frontend senior con más de 8 años construyendo productos web y móviles escalables con React, TypeScript, Next.js y NestJS. Me hago cargo de features de principio a fin: arquitectura, data fetching con React Query, sistemas de diseño con atomic design y Storybook, e iteración basada en datos con pruebas A/B. Construyo sobre blockchain desde mis tiempos de hackatones y me apasionan las plataformas abiertas y de autocustodia que ponen al usuario en control. Fundador de JG Charcutería y Nos Imperii.",
+    "download_resume": "Descargar Currículum",
     "go_home": "Ir al inicio",
     "projects": {
         "heading": "Proyectos destacados",
         "search_placeholder": "Buscar proyecto por palabra clave",
         "items": [
             {
-            "title": "Interfaz de Procesamiento de Señales",
-            "description": "Interfaz de análisis de señales de nivel empresarial construida con React, Tailwind y Three.js.",
-            "tags": ["React", "Three.js", "Tailwind"]
+                "title": "Solana Wallet Lab",
+                "description": "Demo en vivo dentro de este portafolio: se conecta a Phantom, lee el balance de SOL y transacciones recientes, firma mensajes y muestra estadísticas de la red Solana con React Query.",
+                "tags": [
+                    "React",
+                    "TypeScript",
+                    "React Query",
+                    "Solana web3.js",
+                    "Phantom"
+                ],
+                "link": "https://jonalgarza.github.io/porfolio/lab"
             },
             {
-            "title": "Aplicación Web para Clientes",
-            "description": "Plataforma personalizada de pedidos para el negocio de charcutería de Jonathan usando Vite + Tailwind.",
-            "tags": ["Vite", "Tailwind", "Storybook"]
+                "title": "Interfaz de Procesamiento de Señales",
+                "description": "Interfaz de análisis de señales de nivel empresarial construida con React, Tailwind y Three.js.",
+                "tags": [
+                    "React",
+                    "Three.js",
+                    "Tailwind"
+                ]
             },
             {
-            "title": "Panel de Administración de Rentas",
-            "description": "Panel interno de reservas y análisis para alquileres en Saltillo.",
-            "tags": ["Next.js", "Gráficas", "Firebase"]
+                "title": "Aplicación Web para Clientes",
+                "description": "Plataforma personalizada de pedidos para el negocio de charcutería de Jonathan usando Vite + Tailwind.",
+                "tags": [
+                    "Vite",
+                    "Tailwind",
+                    "Storybook"
+                ]
+            },
+            {
+                "title": "Panel de Administración de Rentas",
+                "description": "Panel interno de reservas y análisis para alquileres en Saltillo.",
+                "tags": [
+                    "Next.js",
+                    "Gráficas",
+                    "Firebase"
+                ]
             }
         ]
     },
     "skills": {
         "heading": "Habilidades",
         "items": [
-            "Frontend",
-            "Redux",
+            "React",
             "TypeScript",
+            "React Query",
+            "Solana web3.js",
+            "Next.js",
+            "Redux",
             "Tailwind",
             "Storybook",
             "NestJS",
-            "Django",
-            ".NET Core"
+            "Node.js",
+            ".NET Core",
+            "Django"
         ]
     },
     "projects_section": {
         "heading": "Proyectos",
         "items": [
             {
+                "title": "Solana Wallet Lab",
+                "description": "Demo en vivo dentro de este portafolio: se conecta a Phantom, lee el balance de SOL y transacciones recientes, firma mensajes y muestra estadísticas de la red Solana con React Query.",
+                "badges": [
+                    "React",
+                    "TypeScript",
+                    "React Query",
+                    "Solana web3.js",
+                    "Phantom"
+                ]
+            },
+            {
                 "title": "Build-Runant Raat-prodön",
                 "description": "Plataforma publicitaria minimalista para sitios web amigables de un solo uso.",
-                "badges": ["Frontend", "UX"]
+                "badges": [
+                    "Frontend",
+                    "UX"
+                ]
             },
             {
                 "title": "Panel de Administración de Rentas",
                 "description": "Panel interno de reservas y análisis para alquileres en Saltillo.",
-                "badges": ["Next.js", "Redux", "Docker", "Firebase"]
+                "badges": [
+                    "Next.js",
+                    "Redux",
+                    "Docker",
+                    "Firebase"
+                ]
             },
             {
                 "title": "Biblioteca de Componentes",
                 "description": "Iniciativa de biblioteca de componentes front-end orientada a átomos con enfoque en variables CSS.",
-                "badges": ["React", "Storybook", "Tailwind", "Docker"]
+                "badges": [
+                    "React",
+                    "Storybook",
+                    "Tailwind",
+                    "Docker"
+                ]
             }
         ]
     },
     "timeline_heading": "Línea de tiempo",
     "timeline1": {
-      "year": "2020 – Presente",
-      "title": "Desarrollador Frontend Senior – ArteDigital",
-      "description": "Desarrollé y lancé más de 6 aplicaciones escalables con pruebas A/B, integración de Storybook y diseño atómico."
+        "year": "2020 – Presente",
+        "title": "Desarrollador Frontend Senior – ArteDigital",
+        "description": "Desarrollé y lancé más de 6 aplicaciones escalables con pruebas A/B, integración de Storybook y diseño atómico."
     },
     "timeline2": {
-      "year": "2018 – 2020",
-      "title": "Desarrollador Full Stack – Hexaware",
-      "description": "Construí plantillas reutilizables y mejoré UI/UX en múltiples aplicaciones React y .NET."
+        "year": "2018 – 2020",
+        "title": "Desarrollador Full Stack – Hexaware",
+        "description": "Construí plantillas reutilizables y mejoré UI/UX en múltiples aplicaciones React y .NET."
     },
     "timeline3": {
-      "year": "2017 – 2018",
-      "title": "Desarrollador Full Stack – Nos Imperii, Teisense, Calisis",
-      "description": "Creé ERPs, tableros OEE y aplicaciones blockchain, ganando más de 6 hackatones por innovación."
+        "year": "2017 – 2018",
+        "title": "Desarrollador Full Stack – Nos Imperii, Teisense, Calisis",
+        "description": "Creé ERPs, tableros OEE y aplicaciones blockchain tempranas; gané más de 6 hackatones por innovación."
     },
     "timeline4": {
-      "year": "2015 – 2017",
-      "title": "UTC – Técnico en Ingeniería en TI",
-      "description": "Finalicé el grado técnico con enfoque en desarrollo full stack y diseño de sistemas."
+        "year": "2015 – 2017",
+        "title": "UTC – Técnico en Ingeniería en TI",
+        "description": "Finalicé el grado técnico con enfoque en desarrollo full stack y diseño de sistemas."
+    },
+    "tagline": "Ingeniero Frontend Senior • React • TypeScript • Web3",
+    "web3lab": {
+        "heading": "Laboratorio Web3",
+        "intro": "Una integración real y pequeña con la wallet Phantom y Solana mainnet. Las estadísticas de red se consultan con React Query; conecta tu wallet para ver balance, transacciones recientes y firma de mensajes. Solo lectura: aquí no se mueven fondos.",
+        "loading": "Cargando…",
+        "stack": "Hecho con React, TypeScript, @tanstack/react-query y @solana/web3.js.",
+        "view_source": "Ver código",
+        "network": {
+            "title": "Solana mainnet",
+            "slot": "Slot",
+            "epoch": "Época",
+            "progress": "Progreso de época",
+            "error": "RPC no disponible",
+            "error_hint": "El RPC público tiene límite de peticiones; se reintentará en breve."
+        },
+        "wallet": {
+            "title": "Wallet Phantom",
+            "not_installed": "No se detectó Phantom en este navegador.",
+            "install": "Obtener Phantom",
+            "connect_hint": "Conéctate para ver tu balance y actividad reciente. Solo se usa tu dirección pública.",
+            "connect": "Conectar Phantom",
+            "connecting": "Conectando…",
+            "disconnect": "Desconectar",
+            "address": "Dirección",
+            "balance": "Balance",
+            "recent_tx": "Transacciones recientes",
+            "no_tx": "Aún no hay transacciones.",
+            "sign": "Firmar un mensaje",
+            "sign_message": "Hola desde el portafolio de Jonathan 👋",
+            "signature": "Firma"
+        }
     }
 }

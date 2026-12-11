@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react";
-import { SiReact, SiTypescript, SiNestjs, SiDocker, SiTailwindcss, SiStorybook, SiGithub, SiJirasoftware, SiAmazonwebservices, SiVuedotjs, SiAngular, SiDotnet, SiChromatic } from "react-icons/si";
+import { SiReact, SiTypescript, SiNestjs, SiDocker, SiTailwindcss, SiStorybook, SiGithub, SiJirasoftware, SiAmazonwebservices, SiVuedotjs, SiAngular, SiDotnet, SiChromatic, SiReactquery, SiSolana } from "react-icons/si";
 
 const icons = [
   { icon: SiReact, label: "React" },
+  { icon: SiTypescript, label: "TypeScript" },
+  { icon: SiReactquery, label: "React Query" },
+  { icon: SiSolana, label: "Solana" },
   { icon: SiVuedotjs, label: "Vue.js" },
   { icon: SiAngular, label: "Angular" },
   { icon: SiStorybook, label: "Storybook" },
   { icon: SiTailwindcss, label: "Tailwind" },
-  { icon: SiTypescript, label: "TypeScript" },
   { icon: SiAmazonwebservices, label: "AWS" },
   { icon: SiDotnet, label: ".NET" },
   { icon: SiChromatic, label: "Chromatic" },

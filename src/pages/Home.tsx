@@ -10,7 +10,7 @@ export default function HomePage() {
         <title>Jonathan Lopez – Senior Frontend Engineer</title>
         <meta
           name="description"
-          content="Portfolio of Jonathan Arturo López de la Garza, Senior Frontend Engineer specialized in React, TypeScript, and enterprise-grade UI."
+          content="Portfolio of Jonathan Arturo López de la Garza, Senior Frontend Engineer specialized in React, TypeScript, React Query and Web3 (Solana, Phantom)."
         />
       </Helmet>
       <main>

@@ -13,11 +13,11 @@ interface IProjects {
 }
   
 export default function ProjectsSection() {
-  const { t } = useTranslation("projects");
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
 
   // Get projects from translations and ensure it's an array
-  const projects = t("items", { returnObjects: true }) as IProjects[];
+  const projects = t("projects.items", { returnObjects: true }) as IProjects[];
 
   // Only filter if projects is an array
   const filtered = Array.isArray(projects) 
@@ -35,10 +35,10 @@ export default function ProjectsSection() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        {t("heading")}
+        {t("projects.heading")}
       </motion.h2>
 
-      <ProjectFilter query={query} onQueryChange={setQuery} placeholder={t("search_placeholder")} />
+      <ProjectFilter query={query} onQueryChange={setQuery} placeholder={t("projects.search_placeholder")} />
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((project, i) => (
