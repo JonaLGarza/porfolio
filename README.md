@@ -1,5 +1,7 @@
 # Jonathan's Portfolio — React + TypeScript + Vite
 
+[![CI](https://github.com/JonaLGarza/porfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/JonaLGarza/porfolio/actions/workflows/ci.yml)
+
 A fully responsive, developer-focused portfolio built using scalable architecture, atomic design, and best-in-class tooling.  
 This project showcases UI craftsmanship, robust code organization, and progressive enhancement using the modern React ecosystem.
 
@@ -21,14 +23,22 @@ This project showcases UI craftsmanship, robust code organization, and progressi
 
 ## 🪙 Web3 Lab (`/porfolio/lab`)
 
-A small, real integration with the **Phantom** wallet and **Solana mainnet**:
+Three small, real integrations with the **Phantom** wallet:
 
-- Detects the Phantom injected provider, connects / disconnects, eager-reconnects trusted sites and follows account changes (`usePhantom`)
-- Reads SOL balance and recent transaction signatures with **@solana/web3.js**
-- Message signing modelled as a React Query mutation
-- Live network stats (slot, epoch, TPS) polled with **@tanstack/react-query** using a query-key factory (`useSolanaQueries`)
-- `@solana/web3.js` is lazy-loaded in its own chunk, so it never touches the home page bundle
-- Read-only: nothing moves funds. Set `VITE_SOLANA_RPC` to use a private RPC instead of the rate-limited public endpoint
+1. **Solana mainnet** — injected-provider lifecycle (`usePhantom`: eager trusted reconnect, connect/disconnect, account changes), SOL balance, recent signatures, message signing, and live network stats polled with React Query.
+2. **Multi-chain** — one `ChainAdapter` interface (`src/lib/chains`) with a Solana adapter (`@solana/web3.js`) and EVM adapters for Ethereum, Base and Polygon (`ethers.js`). Phantom's EIP-1193 provider handles accounts, `wallet_switchEthereumChain` and `personal_sign`; signatures are verified locally with `verifyMessage`. Adding a chain = adding an adapter.
+3. **Devnet transfer** — builds a System Program transfer, signs it with `signTransaction`, submits and confirms it on **devnet** only (the devnet blockhash makes it invalid on mainnet). Form validation with zod + react-hook-form, staged progress UI, optimistic balance update with rollback.
+
+`@solana/web3.js` and `ethers` are lazy-loaded in separate chunks. Override RPCs with `VITE_SOLANA_RPC`, `VITE_SOLANA_DEVNET_RPC`, `VITE_ETHEREUM_RPC`, `VITE_BASE_RPC`, `VITE_POLYGON_RPC`.
+
+## ✅ Testing
+
+```bash
+yarn test            # Vitest + Testing Library (jsdom), 24 tests
+yarn test:coverage   # with v8 coverage
+```
+
+Covers the chain registry and address validation, transfer schema and transaction building (decoded instruction data), the `usePhantom` / `useEvmWallet` hooks against fake Phantom providers, and the transfer form. CI runs lint, tests and build on every PR.
 
 ---
 
@@ -42,7 +52,9 @@ A small, real integration with the **Phantom** wallet and **Solana mainnet**:
 | **Tailwind CSS**      | Utility-first styling                                            |
 | **React Router DOM**  | Routing with layout & nested routes                             |
 | **React Query**       | Server-state caching, polling and mutations                      |
-| **@solana/web3.js**   | Solana RPC access (balance, signatures, network stats)           |
+| **@solana/web3.js**   | Solana RPC access, transaction building and devnet transfers      |
+| **ethers.js**         | EVM chains (Ethereum, Base, Polygon), signing and verification   |
+| **Vitest + RTL**      | Unit and component tests                                         |
 | **Zod**               | Form validation with TypeScript inference                        |
 | **React Hook Form**   | Lightweight form library with great performance                  |
 | **Framer Motion**     | Animations & transitions                                         |
@@ -164,11 +176,12 @@ export default defineConfig({
 
 ## 🧪 Future Plans
 
-- [ ] Vitest + React Testing Library for integration testing
+- [x] Vitest + React Testing Library
 - [ ] Playwright for E2E tests
 - [ ] 3D experience using Three.js
 - [x] Internationalization (i18n, EN/ES)
-- [ ] Token balances (SPL) and multi-chain support (ethers.js)
+- [x] Multi-chain support (ethers.js)
+- [ ] SPL token balances
 - [ ] PDF resume export with Puppeteer
 
 ---
