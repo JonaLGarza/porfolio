@@ -7,11 +7,12 @@ interface ButtonProps {
   size?: "default" | "sm" | "lg" | "icon";
   onClick?: () => void;
   className?: string;
+  disabled?: boolean;
 }
 
-export default function Button({ children, variant = "default", asChild = false, size = "default", onClick, className }: ButtonProps) {
+export default function Button({ children, variant = "default", asChild = false, size = "default", onClick, className, disabled }: ButtonProps) {
   return (
-    <ShadButton variant={variant} asChild={asChild} size={size} onClick={onClick} className={className}>
+    <ShadButton variant={variant} asChild={asChild} size={size} onClick={onClick} className={className} disabled={disabled}>
       {children}
     </ShadButton>
   );

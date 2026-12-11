@@ -13,7 +13,7 @@ export default defineConfig(() => ({
       projects: ['tsconfig.app.json'],
     }),
     visualizer({
-      open: true, // opens the browser after build
+      open: false,
       filename: 'bundle-stats.html',
       template: 'treemap', // 'treemap', 'sunburst', or 'network'
       gzipSize: true,

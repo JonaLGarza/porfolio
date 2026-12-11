@@ -50,6 +50,7 @@ export default function Header({ menuOpen, toggleMenu }: HeaderProps) {
       <nav className="hidden sm:flex space-x-4 text-muted-foreground text-sm">
         <NavLink
           to="/porfolio"
+          end
           className={({ isActive }) => (isActive ? "text-primary font-semibold" : "")}
         >
           {t('header.home')}
@@ -59,6 +60,12 @@ export default function Header({ menuOpen, toggleMenu }: HeaderProps) {
           className={({ isActive }) => (isActive ? "text-primary font-semibold" : "")}
         >
           {t('header.projects')}
+        </NavLink>
+        <NavLink
+          to="/porfolio/lab"
+          className={({ isActive }) => (isActive ? "text-primary font-semibold" : "")}
+        >
+          {t('header.lab')}
         </NavLink>
         <NavLink
           to="/porfolio/contact"

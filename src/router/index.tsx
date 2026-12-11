@@ -6,6 +6,7 @@ import { LazyWrapper } from "../components/atoms/LazyWrapper/LazyWrapper";
 const HomePage = lazy(() => import("../pages/Home"));
 const ProjectsPage = lazy(() => import("../pages/Projects"));
 const ContactPage = lazy(() => import("../pages/Contact"));
+const Web3LabPage = lazy(() => import("../pages/Web3Lab"));
 const FallbackMessage = lazy(() => import("../components/molecules/FallBackMessage/FallBackMessage"));
 
 export const router = createBrowserRouter([
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <HomePage /> },
           { path: "projects", element: <ProjectsPage /> },
+          { path: "lab", element: <Web3LabPage /> },
           { path: "contact", element: <ContactPage /> },
         ],
       },

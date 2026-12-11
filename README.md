@@ -19,6 +19,19 @@ This project showcases UI craftsmanship, robust code organization, and progressi
 
 ---
 
+## 🪙 Web3 Lab (`/porfolio/lab`)
+
+A small, real integration with the **Phantom** wallet and **Solana mainnet**:
+
+- Detects the Phantom injected provider, connects / disconnects, eager-reconnects trusted sites and follows account changes (`usePhantom`)
+- Reads SOL balance and recent transaction signatures with **@solana/web3.js**
+- Message signing modelled as a React Query mutation
+- Live network stats (slot, epoch, TPS) polled with **@tanstack/react-query** using a query-key factory (`useSolanaQueries`)
+- `@solana/web3.js` is lazy-loaded in its own chunk, so it never touches the home page bundle
+- Read-only: nothing moves funds. Set `VITE_SOLANA_RPC` to use a private RPC instead of the rate-limited public endpoint
+
+---
+
 ## 🚀 Tech Stack
 
 | Tool                  | Purpose                                                          |
@@ -28,6 +41,8 @@ This project showcases UI craftsmanship, robust code organization, and progressi
 | **Vite**              | Fast bundler with HMR                                            |
 | **Tailwind CSS**      | Utility-first styling                                            |
 | **React Router DOM**  | Routing with layout & nested routes                             |
+| **React Query**       | Server-state caching, polling and mutations                      |
+| **@solana/web3.js**   | Solana RPC access (balance, signatures, network stats)           |
 | **Zod**               | Form validation with TypeScript inference                        |
 | **React Hook Form**   | Lightweight form library with great performance                  |
 | **Framer Motion**     | Animations & transitions                                         |
@@ -152,7 +167,8 @@ export default defineConfig({
 - [ ] Vitest + React Testing Library for integration testing
 - [ ] Playwright for E2E tests
 - [ ] 3D experience using Three.js
-- [ ] Internationalization (i18n)
+- [x] Internationalization (i18n, EN/ES)
+- [ ] Token balances (SPL) and multi-chain support (ethers.js)
 - [ ] PDF resume export with Puppeteer
 
 ---
@@ -160,8 +176,8 @@ export default defineConfig({
 ## 🙋🏻‍♂️ About Me
 
 **Jonathan Arturo López de la Garza**  
-Senior Frontend Engineer — React | TypeScript | DevOps Curious  
-🧠 Always learning | 🎯 Focused on clean UX | 💻 Lives in Saltillo, MX
+Senior Frontend Engineer (9+ years) — React | TypeScript | React Query | Web3  
+Former startup CTO · Solidity since 2017 · English C2 · Saltillo, MX (remote)
 
 - 💼 [LinkedIn](https://www.linkedin.com/in/jonathanlgarza/)
 - 🧠 [GitHub](https://github.com/JonaLGarza)

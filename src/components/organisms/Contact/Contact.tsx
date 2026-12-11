@@ -1,8 +1,10 @@
 import { Mail, Github, Linkedin, FileUser } from "lucide-react";
 import { motion } from "framer-motion";
 import Button from "../../atoms/Button";
+import { useTranslation } from "react-i18next";
 
 const Contact = () => {
+  const { t } = useTranslation();
   return (
     <section id="contact" className="py-20 px-4 md:py-32 max-w-3xl mx-auto text-center">
       <motion.h2
@@ -11,7 +13,7 @@ const Contact = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        Get in Touch
+        {t("contact.heading")}
       </motion.h2>
 
       <motion.p
@@ -20,7 +22,7 @@ const Contact = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2, duration: 0.5 }}
       >
-        I'm always open to discussing new opportunities, collaborations, or side projects.
+        {t("contact.body")}
       </motion.p>
 
       <motion.div
@@ -45,8 +47,8 @@ const Contact = () => {
           </a>
         </Button>
         <Button asChild>
-          <a href="/jonathanlopezresumee.pdf" download>
-            <FileUser className="mr-2 size-4" /> Resumee
+          <a href="/porfolio/jonathanlopezresumee.pdf" download>
+            <FileUser className="mr-2 size-4" /> {t("contact.resume")}
           </a>
         </Button>
       </motion.div>

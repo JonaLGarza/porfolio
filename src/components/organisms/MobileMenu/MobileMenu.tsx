@@ -3,6 +3,7 @@ import { Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { RefObject } from "react";
 import Button from "../../atoms/Button";
+import { useTranslation } from "react-i18next";
 
 type MobileMenuProps = {
   menuOpen: boolean;
@@ -12,6 +13,13 @@ type MobileMenuProps = {
 
 export default function MobileMenu({ menuOpen, menuRef, closeMenu }: MobileMenuProps) {
   const { resolvedTheme, setTheme } = useTheme();
+  const { t } = useTranslation();
+  const links = [
+    { to: "/porfolio", label: t("header.home") },
+    { to: "/porfolio/projects", label: t("header.projects") },
+    { to: "/porfolio/lab", label: t("header.lab") },
+    { to: "/porfolio/contact", label: t("header.contact") },
+  ];
 
   const handleToggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -38,10 +46,12 @@ export default function MobileMenu({ menuOpen, menuRef, closeMenu }: MobileMenuP
         </div>
 
         <nav className="flex flex-col gap-4">
-          {["Home", "Projects", "Contact"].map((label, index) => (
+          {links.map(({ to, label }, index) => (
             <NavLink
-              key={label}
-              to={`${label.toLowerCase() === "home" ? "/porfolio/" : "/porfolio/" + label.toLowerCase()}`}
+              key={to}
+              to={to}
+              end={to === "/porfolio"}
+              onClick={closeMenu}
               className={({ isActive }) =>
                 `transition-opacity transform duration-500 ease-out delay-${index * 100} ${isActive ? "text-primary font-semibold" : "opacity-80 hover:opacity-100"}`
               }
