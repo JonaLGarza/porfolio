@@ -20,14 +20,15 @@
         "search_placeholder": "Buscar proyecto por palabra clave",
         "items": [
             {
-                "title": "Solana Wallet Lab",
-                "description": "Integración con la wallet Phantom usando @solana/web3.js y React Query: conexión, balance, transacciones recientes, firma de mensajes y estadísticas de red en vivo.",
+                "title": "Multi-chain Wallet Lab",
+                "description": "Integración con Phantom en Solana, Ethereum, Base y Polygon detrás de una sola interfaz ChainAdapter: conexión de wallet, balances, cambio de red, firma y verificación, y transferencias reales de SOL en devnet con UI optimista. Probado con Vitest.",
                 "tags": [
                     "React",
                     "TypeScript",
                     "React Query",
                     "Solana web3.js",
-                    "Phantom"
+                    "ethers.js",
+                    "Vitest"
                 ],
                 "link": "https://jonalgarza.github.io/porfolio/lab"
             },
@@ -130,10 +131,11 @@
                 "name": "Web3",
                 "items": [
                     "Solana web3.js",
-                    "Proveedor de wallet Phantom",
-                    "Firma de mensajes",
-                    "Solidity",
-                    "Smart contracts"
+                    "ethers.js",
+                    "Phantom (Solana + EVM)",
+                    "Multi-chain adapters",
+                    "Transaction signing",
+                    "Solidity"
                 ]
             },
             {
@@ -145,6 +147,7 @@
                     "Jest",
                     "Vitest",
                     "React Testing Library",
+                    "Zod",
                     "GitHub Actions",
                     "Docker"
                 ]
@@ -179,12 +182,12 @@
         "heading": "Trabajo destacado",
         "items": [
             {
-                "title": "Solana Wallet Lab",
-                "description": "Integración en vivo con Phantom en este sitio: conexión de wallet, balance de SOL, transacciones recientes, firma de mensajes y estadísticas de red.",
+                "title": "Multi-chain Wallet Lab",
+                "description": "Integración en vivo con Phantom en este sitio: Solana y cadenas EVM detrás de una interfaz de adaptadores, y transferencias de SOL en devnet con UI optimista.",
                 "badges": [
                     "React Query",
                     "Solana web3.js",
-                    "Phantom"
+                    "ethers.js"
                 ]
             },
             {
@@ -211,9 +214,9 @@
     "tagline": "Ingeniero Frontend Senior • React • TypeScript • Web3",
     "web3lab": {
         "heading": "Laboratorio Web3",
-        "intro": "Una integración real y pequeña con la wallet Phantom y Solana mainnet. Las estadísticas de red se consultan con React Query; conecta tu wallet para ver balance, transacciones recientes y firma de mensajes. Solo lectura: aquí no se mueven fondos.",
+        "intro": "Integraciones pequeñas y reales con la wallet Phantom en Solana y cadenas EVM, hechas con React Query. Mainnet es solo lectura; las transferencias solo corren en Solana devnet con SOL de prueba.",
         "loading": "Cargando…",
-        "stack": "Hecho con React, TypeScript, @tanstack/react-query y @solana/web3.js.",
+        "stack": "Hecho con React, TypeScript, @tanstack/react-query, @solana/web3.js, ethers.js y zod, con pruebas en Vitest + Testing Library.",
         "view_source": "Ver código",
         "network": {
             "title": "Solana mainnet",
@@ -238,6 +241,53 @@
             "sign": "Firmar un mensaje",
             "sign_message": "Hola desde el portafolio de Jonathan 👋",
             "signature": "Firma"
+        },
+        "sections": {
+            "solana": "1 · Solana mainnet",
+            "solana_intro": "Estadísticas de red en vivo y tu wallet Phantom: balance, transacciones recientes y firma de mensajes.",
+            "multichain": "2 · Multi-chain",
+            "multichain_intro": "Una interfaz ChainAdapter, cuatro redes. Solana con @solana/web3.js; Ethereum, Base y Polygon con ethers.js y el proveedor EVM de Phantom.",
+            "devnet": "3 · Enviar SOL en devnet",
+            "devnet_intro": "Construye, firma y confirma una transacción real con UI optimista y rollback, en devnet y con SOL de prueba gratuito."
+        },
+        "multichain": {
+            "heights": "Último bloque por cadena",
+            "slot": "slot",
+            "block": "bloque",
+            "evm_wallet": "Phantom · EVM",
+            "connect_hint": "Conecta la cuenta de Ethereum de Phantom para cambiar de red y verificar una firma.",
+            "connect": "Conectar cuenta EVM",
+            "network": "Red",
+            "switch": "Cambiar de red",
+            "sign_verify": "Firmar y verificar",
+            "verified": "Firma verificada",
+            "not_verified": "La firma no coincide"
+        },
+        "devnet": {
+            "title": "Transferencia en devnet",
+            "hint": "En Phantom activa Configuración → Configuración de desarrollador → Modo Testnet y elige Solana Devnet. Esta página solo envía a devnet.",
+            "connect_first": "Conecta Phantom en la sección 1 para enviar SOL de prueba en devnet.",
+            "balance": "Balance en devnet",
+            "airdrop": "Pedir 1 SOL de prueba",
+            "airdropping": "Solicitando…",
+            "airdrop_error": "El faucet público tiene límite de peticiones. Intenta más tarde o usa faucet.solana.com.",
+            "recipient": "Dirección destino",
+            "amount": "Monto (SOL)",
+            "send": "Enviar",
+            "progress": "Progreso de la transacción",
+            "view_tx": "Ver en Solana Explorer",
+            "stage": {
+                "idle": "Enviar",
+                "signing": "Firma en Phantom",
+                "sending": "Enviando",
+                "confirming": "Confirmando",
+                "confirmed": "Confirmada"
+            },
+            "errors": {
+                "invalid_address": "No es una dirección de Solana válida",
+                "invalid_amount": "Ingresa un monto mayor a 0",
+                "insufficient_or_over_cap": "Máximo {{max}} SOL y dentro de tu balance en devnet"
+            }
         }
     },
     "location": "Saltillo, México · Remoto",
@@ -251,7 +301,7 @@
             },
             {
                 "title": "Nuevas cadenas y productos",
-                "body": "Construí una plataforma inmobiliaria con Django y smart contracts en Solidity en 2017, entregué más de 8 productos como CTO e integré Phantom + Solana en el Laboratorio Web3 de este sitio."
+                "body": "Construí una plataforma inmobiliaria con Django y smart contracts en Solidity en 2017, entregué más de 8 productos como CTO y en este sitio soporto Solana, Ethereum, Base y Polygon detrás de una sola interfaz de adaptadores."
             },
             {
                 "title": "Cerca de usuarios y desarrolladores",

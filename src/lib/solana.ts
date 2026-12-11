@@ -1,13 +1,18 @@
-import { Connection, clusterApiUrl, type PublicKey } from "@solana/web3.js";
+import { Connection, clusterApiUrl, type PublicKey, type Transaction } from "@solana/web3.js";
 
 /**
  * RPC endpoint. Override with VITE_SOLANA_RPC (e.g. a Helius/Triton URL) for
  * higher rate limits; defaults to the public mainnet-beta endpoint.
  */
 export const SOLANA_RPC =
-  (import.meta.env.VITE_SOLANA_RPC as string | undefined) ?? clusterApiUrl("mainnet-beta");
+  (import.meta.env.VITE_SOLANA_RPC as string | undefined) ?? "https://solana-rpc.publicnode.com";
 
 export const connection = new Connection(SOLANA_RPC, "confirmed");
+
+/** Devnet is the only cluster this site ever sends transactions to. */
+export const DEVNET_RPC =
+  (import.meta.env.VITE_SOLANA_DEVNET_RPC as string | undefined) ?? clusterApiUrl("devnet");
+export const devnetConnection = new Connection(DEVNET_RPC, "confirmed");
 
 /** Minimal typing for the provider Phantom injects at window.phantom.solana */
 export interface PhantomProvider {
@@ -16,15 +21,24 @@ export interface PhantomProvider {
   isConnected: boolean;
   connect(opts?: { onlyIfTrusted?: boolean }): Promise<{ publicKey: PublicKey }>;
   disconnect(): Promise<void>;
+  signTransaction<T extends Transaction>(transaction: T): Promise<T>;
   signMessage(message: Uint8Array, display?: "utf8" | "hex"): Promise<{ signature: Uint8Array }>;
   on(event: "connect" | "disconnect" | "accountChanged", handler: (arg?: PublicKey | null) => void): void;
   removeListener?(event: string, handler: (...args: unknown[]) => void): void;
   off?(event: string, handler: (...args: unknown[]) => void): void;
 }
 
+/** EIP-1193 provider Phantom injects at window.phantom.ethereum */
+export interface Eip1193Provider {
+  isPhantom?: boolean;
+  request(args: { method: string; params?: unknown[] }): Promise<unknown>;
+  on(event: string, handler: (...args: never[]) => void): void;
+  removeListener(event: string, handler: (...args: never[]) => void): void;
+}
+
 declare global {
   interface Window {
-    phantom?: { solana?: PhantomProvider };
+    phantom?: { solana?: PhantomProvider; ethereum?: Eip1193Provider };
   }
 }
 
@@ -39,3 +53,9 @@ export const shortenAddress = (address: string, chars = 4) =>
 
 export const toHex = (bytes: Uint8Array) =>
   Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+
+export function getPhantomEvmProvider(): Eip1193Provider | undefined {
+  if (typeof window === "undefined") return undefined;
+  const provider = window.phantom?.ethereum;
+  return provider?.isPhantom ? provider : undefined;
+}

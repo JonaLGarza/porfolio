@@ -10,8 +10,12 @@ import {
   useSolBalance,
 } from "../../../hooks/useSolanaQueries";
 import { shortenAddress, toHex } from "../../../lib/solana";
+import { card } from "./card";
+import { lazy, Suspense } from "react";
 
-const card = "border border-muted rounded-lg p-5 bg-background shadow-sm";
+// ethers.js only loads with the multi-chain section.
+const MultiChainPanel = lazy(() => import("./MultiChainPanel"));
+import DevnetTransferPanel from "./DevnetTransferPanel";
 const nf = new Intl.NumberFormat();
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
@@ -65,9 +69,9 @@ function NetworkPanel() {
   );
 }
 
-function WalletPanel() {
+function WalletPanel({ phantom }: { phantom: ReturnType<typeof usePhantom> }) {
   const { t } = useTranslation();
-  const { publicKey, status, error, connect, disconnect, signMessage } = usePhantom();
+  const { publicKey, status, error, connect, disconnect, signMessage } = phantom;
   const balance = useSolBalance(publicKey);
   const signatures = useRecentSignatures(publicKey);
   const sign = useSignMessage(signMessage);
@@ -178,19 +182,42 @@ function WalletPanel() {
   );
 }
 
+function Section({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-12 first:mt-0" aria-label={title}>
+      <h3 className="text-xl font-semibold mb-1">{title}</h3>
+      <p className="text-sm text-muted-foreground mb-5">{intro}</p>
+      {children}
+    </section>
+  );
+}
+
 export default function Web3Lab() {
   const { t } = useTranslation();
+  const phantom = usePhantom();
   return (
     <section className="py-10 px-4 max-w-4xl mx-auto">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <h2 className="text-3xl font-bold mb-2">{t("web3lab.heading")}</h2>
         <p className="text-muted-foreground mb-8">{t("web3lab.intro")}</p>
       </motion.div>
-      <div className="grid gap-6 md:grid-cols-2">
-        <NetworkPanel />
-        <WalletPanel />
-      </div>
-      <p className="text-xs text-muted-foreground mt-6">
+      <Section title={t("web3lab.sections.solana")} intro={t("web3lab.sections.solana_intro")}>
+        <div className="grid gap-6 md:grid-cols-2">
+          <NetworkPanel />
+          <WalletPanel phantom={phantom} />
+        </div>
+      </Section>
+      <Section title={t("web3lab.sections.multichain")} intro={t("web3lab.sections.multichain_intro")}>
+        <Suspense fallback={<p className="text-sm text-muted-foreground">{t("web3lab.loading")}</p>}>
+          <MultiChainPanel />
+        </Suspense>
+      </Section>
+      <Section title={t("web3lab.sections.devnet")} intro={t("web3lab.sections.devnet_intro")}>
+        <div className="max-w-xl">
+          <DevnetTransferPanel phantom={phantom} />
+        </div>
+      </Section>
+      <p className="text-xs text-muted-foreground mt-10">
         {t("web3lab.stack")}{" "}
         <a
           className="underline"
