@@ -59,7 +59,7 @@ The app chunk that changes on every deploy went from **179.6 KB to 38.4 KB gzip 
 yarn test            # Vitest + Testing Library: 84 unit and component tests
 yarn test:coverage   # enforces coverage on src/lib and src/hooks (lines ≥ 95%, branches/functions ≥ 85%)
 yarn build && yarn test:e2e   # Playwright + axe: 67 end-to-end tests on desktop and mobile, against the prerendered build
-npx @lhci/cli autorun          # Lighthouse CI with performance, accessibility, SEO and weight budgets
+npx @lhci/cli autorun          # Lighthouse CI (median of 3 runs): a11y/BP/SEO = 100, perf ≥ 0.85 on CI hardware, CLS, TBT and weight budgets
 ```
 
 Covers the chain registry and address validation (including the official BIP-173/BIP-350 Bitcoin vectors), Hyperliquid market transforms and formatting, transfer schema and transaction building (decoded instruction data), the `usePhantom` / `useEvmWallet` / `useBitcoinWallet` hooks against fake Phantom providers, and the transfer form. CI runs lint, unit tests with coverage thresholds and the build, then end-to-end + axe and Lighthouse CI budgets in parallel, on every PR.

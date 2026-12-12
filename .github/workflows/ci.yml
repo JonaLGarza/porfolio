@@ -35,7 +35,8 @@ jobs:
   e2e:
     name: End-to-end + accessibility (Playwright, axe)
     needs: checks
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.52 does not support ubuntu-latest (26.04) yet.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,7 +60,7 @@ jobs:
   lighthouse:
     name: Lighthouse CI budgets
     needs: checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
