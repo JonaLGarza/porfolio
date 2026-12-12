@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { NAV } from "../Header/Header";
+import { useLocale } from "../../../hooks/useLocale";
 import { LanguageSwitcher } from "../../molecules/LanguageSwitcher/LanguageSwitcher";
 import { ThemeToggle } from "../../molecules/ThemeToggle/ThemeToggle";
 
@@ -14,17 +15,39 @@ type MobileMenuProps = {
 
 export default function MobileMenu({ menuOpen, menuRef, closeMenu }: MobileMenuProps) {
   const { t } = useTranslation();
+  const { lp } = useLocale();
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
+
+    // Keep Tab inside the dialog while it is open.
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !menuRef.current) return;
+      const items = menuRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-  }, [menuOpen]);
+    document.addEventListener("keydown", trap);
+    return () => {
+      document.removeEventListener("keydown", trap);
+      document.body.style.overflow = prev;
+      // Return focus to the control that opened the menu.
+      opener?.focus?.();
+    };
+  }, [menuOpen, menuRef]);
 
   if (!menuOpen) return null;
 
@@ -55,7 +78,7 @@ export default function MobileMenu({ menuOpen, menuRef, closeMenu }: MobileMenuP
           {links.map((item) => (
             <li key={item.to}>
               <NavLink
-                to={item.to}
+                to={lp(item.to)}
                 end={item.to === "/porfolio"}
                 onClick={closeMenu}
                 className={({ isActive }) =>

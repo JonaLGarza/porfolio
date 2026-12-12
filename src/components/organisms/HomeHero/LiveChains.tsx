@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "../../../hooks/useLocale";
 import { useLiveHeights } from "../../../hooks/useLiveHeights";
 
 const nf = new Intl.NumberFormat("en-US");
@@ -29,6 +30,7 @@ function Height({ value }: { value?: number }) {
 
 export default function LiveChains() {
   const { t } = useTranslation();
+  const { lp } = useLocale();
   const { rows, live } = useLiveHeights();
 
   return (
@@ -74,7 +76,7 @@ export default function LiveChains() {
         </tbody>
       </table>
 
-      <Link to="/porfolio/lab" className="mt-4 inline-flex font-medium text-primary underline-offset-4 hover:underline">
+      <Link to={lp("/porfolio/lab")} className="mt-4 inline-flex font-medium text-primary underline-offset-4 hover:underline">
         {t("live.link")}
       </Link>
     </section>

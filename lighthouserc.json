@@ -1,0 +1,108 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "node scripts/serve-dist.mjs dist 4175",
+      "startServerReadyPattern": "serving",
+      "url": [
+        "http://localhost:4175/porfolio/",
+        "http://localhost:4175/porfolio/projects/",
+        "http://localhost:4175/porfolio/lab/",
+        "http://localhost:4175/porfolio/contact/",
+        "http://localhost:4175/porfolio/es/"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--no-sandbox --headless=new",
+        "skipAudits": [
+          "errors-in-console"
+        ]
+      }
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": ".*",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "categories:best-practices": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "categories:seo": [
+              "error",
+              {
+                "minScore": 1
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1
+              }
+            ],
+            "total-blocking-time": [
+              "error",
+              {
+                "maxNumericValue": 450
+              }
+            ]
+          },
+          "aggregationMethod": "median-run"
+        },
+        {
+          "matchingUrlPattern": "^(?!.*/lab/).*$",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.85
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 3000
+              }
+            ],
+            "total-byte-weight": [
+              "error",
+              {
+                "maxNumericValue": 450000
+              }
+            ]
+          },
+          "aggregationMethod": "median-run"
+        },
+        {
+          "matchingUrlPattern": ".*/lab/$",
+          "assertions": {
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.8
+              }
+            ],
+            "total-byte-weight": [
+              "error",
+              {
+                "maxNumericValue": 900000
+              }
+            ]
+          },
+          "aggregationMethod": "median-run"
+        }
+      ]
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci"
+    }
+  }
+}

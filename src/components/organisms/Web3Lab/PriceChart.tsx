@@ -9,11 +9,13 @@ const PAD = 8;
 interface Props {
   points: PricePoint[];
   label: string;
+  /** Instructions for keyboard users, appended to the accessible name. */
+  keyboardHint?: string;
   dimmed?: boolean;
 }
 
 /** Single-series price line with a crosshair + tooltip; table fallback for screen readers. */
-export default function PriceChart({ points, label, dimmed }: Props) {
+export default function PriceChart({ points, label, keyboardHint = "", dimmed }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
 
@@ -37,6 +39,22 @@ export default function PriceChart({ points, label, dimmed }: Props) {
     setHover(Math.round(ratio * (points.length - 1)));
   };
 
+  const onKey = (e: React.KeyboardEvent) => {
+    const last = points.length - 1;
+    const step = e.shiftKey ? 8 : 1;
+    const current = hover ?? last;
+    const next =
+      e.key === "ArrowLeft" ? Math.max(0, current - step)
+      : e.key === "ArrowRight" ? Math.min(last, current + step)
+      : e.key === "Home" ? 0
+      : e.key === "End" ? last
+      : e.key === "Escape" ? null
+      : undefined;
+    if (next === undefined) return;
+    e.preventDefault();
+    setHover(next);
+  };
+
   const hp = hover !== null ? points[hover] : null;
   const leftPct = hover !== null ? (hover / (points.length - 1)) * 100 : 0;
   const topPct = hp ? (geo.y(hp.price) / H) * 100 : 0;
@@ -46,10 +64,17 @@ export default function PriceChart({ points, label, dimmed }: Props) {
     <figure className={`relative transition-opacity ${dimmed ? "opacity-50" : ""}`}>
       <div
         ref={ref}
-        className="relative h-[180px] touch-none"
+        className="relative h-[180px] touch-none rounded-md"
         onPointerMove={onMove}
         onPointerDown={onMove}
         onPointerLeave={() => setHover(null)}
+        tabIndex={0}
+        role="group"
+        aria-roledescription="chart"
+        aria-label={`${label}. ${keyboardHint}`}
+        onKeyDown={onKey}
+        onFocus={() => setHover((h) => h ?? points.length - 1)}
+        onBlur={() => setHover(null)}
       >
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-primary" aria-hidden>
           <defs>
@@ -86,6 +111,7 @@ export default function PriceChart({ points, label, dimmed }: Props) {
         )}
       </div>
       <figcaption className="sr-only">{label}</figcaption>
+      <p className="sr-only" aria-live="polite">{hp ? `${time(hp.t)}, ${formatPrice(hp.price)}` : ""}</p>
       <div className="sr-only">
       <table>
         <caption>{label}</caption>

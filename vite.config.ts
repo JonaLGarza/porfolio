@@ -3,29 +3,31 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import { visualizer } from 'rollup-plugin-visualizer';
-import { staticRoutes } from './build/staticRoutes';
 
-export default defineConfig(() => ({
+export default defineConfig(({ isSsrBuild }) => ({
   base: '/porfolio/',
-  build: {
+  // The SSR bundle is only used at build time to prerender pages; bundle deps into it.
+  ssr: { noExternal: true },
+  build: isSsrBuild
+    ? { rollupOptions: { input: { "entry-server": "src/entry-server.tsx", site: "src/seo/site.ts" } } }
+    : {
     rollupOptions: {
       output: {
         // Rarely-changing vendors get their own long-cached chunk.
         manualChunks: {
           "react-vendor": ["react", "react-dom", "react-dom/client", "react-router-dom"],
-          i18n: ["i18next", "react-i18next", "i18next-browser-languagedetector"],
+          i18n: ["i18next", "react-i18next"],
         },
       },
     },
   },
   plugins: [
     react(),
-    staticRoutes(),
     tailwindcss(),
     tsconfigPaths({
       projects: ['tsconfig.app.json'],
     }),
-    visualizer({
+    !isSsrBuild && visualizer({
       open: false,
       filename: 'bundle-stats.html',
       template: 'treemap', // 'treemap', 'sunburst', or 'network'

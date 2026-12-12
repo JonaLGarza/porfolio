@@ -11,19 +11,73 @@ concurrency:
 
 jobs:
   checks:
+    name: Lint, unit tests (coverage) and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
           cache: 'yarn'
-
       - run: yarn install --frozen-lockfile
       - name: Lint
         run: yarn lint
-      - name: Unit & component tests
-        run: yarn test
-      - name: Build
+      - name: Unit & component tests with coverage thresholds
+        run: yarn test:coverage
+      - name: Build and prerender
         run: yarn build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 3
+
+  e2e:
+    name: End-to-end + accessibility (Playwright, axe)
+    needs: checks
+    runs-on: ubuntu-24.04
+    # Official image: browsers and system deps preinstalled, pinned to the @playwright/test version.
+    container:
+      image: mcr.microsoft.com/playwright:v1.52.0-noble
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g yarn@1.22.22
+      - run: yarn install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: yarn test:e2e
+        env:
+          HOME: /root
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse CI budgets
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Run Lighthouse and assert budgets
+        run: npx -y @lhci/cli@0.15 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci
+          include-hidden-files: true
+          retention-days: 7

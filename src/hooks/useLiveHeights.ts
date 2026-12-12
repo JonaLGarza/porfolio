@@ -21,8 +21,8 @@ export function useLiveHeights() {
     queries: LIVE_CHAINS.map((c) => ({
       queryKey: ["chain", c.id, "height"],
       queryFn: () => read(c.id),
-      refetchInterval: c.id === "bitcoin" ? 60_000 : 6_000,
-      staleTime: 3_000,
+      refetchInterval: c.id === "bitcoin" ? 60_000 : 10_000,
+      staleTime: 5_000,
     })),
     combine: (results) => ({
       rows: results.map((r, i) => ({ ...LIVE_CHAINS[i], height: r.data, isError: r.isError })),

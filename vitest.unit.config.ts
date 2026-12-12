@@ -9,6 +9,5 @@ export default defineConfig({
     environment: "jsdom",
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["src/test/setup.ts"],
-    coverage: { provider: "v8", include: ["src/lib/**", "src/hooks/**", "src/components/organisms/Web3Lab/**"] },
   },
 });

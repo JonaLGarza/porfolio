@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { CheckCircle2, PenLine, Wallet, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import Button from "../../atoms/Button";
+import { Button } from "../../ui/button";
 import { useEvmWallet } from "../../../hooks/useEvmWallet";
 import { useBitcoinWallet } from "../../../hooks/useBitcoinWallet";
 import { useChainBalance, useChainHeights } from "../../../hooks/useMultiChain";
 import { evmChains, getEvmChainByNumericId } from "../../../lib/chains";
-import { shortenAddress, toHex } from "../../../lib/solana";
+import { shortenAddress, toHex } from "../../../lib/phantom";
 import { card } from "./card";
 
 const nf = new Intl.NumberFormat();

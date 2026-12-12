@@ -1,11 +1,15 @@
 import { Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { useTranslation } from "react-i18next";
 
 export function ThemeToggle({ withLabel = false }: { withLabel?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme();
   const { t } = useTranslation();
-  const isDark = resolvedTheme === "dark";
+  // The theme is only known in the browser; render a stable icon until mounted so hydration matches.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const isDark = mounted && resolvedTheme === "dark";
   const label = isDark ? t("header.theme_light") : t("header.theme_dark");
   return (
     <button

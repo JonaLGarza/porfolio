@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { PublicKey } from "@solana/web3.js";
-import { getPhantomProvider } from "../lib/solana";
+import { getPhantomProvider } from "../lib/phantom";
 
 type Status = "unavailable" | "disconnected" | "connecting" | "connected";
 
@@ -9,12 +9,21 @@ type Status = "unavailable" | "disconnected" | "connecting" | "connected";
  * connect / disconnect, and account switching from inside the extension.
  */
 export function usePhantom() {
-  const provider = getPhantomProvider();
+  // Detected after mount: the injected provider does not exist during prerendering.
+  const [provider, setProvider] = useState<ReturnType<typeof getPhantomProvider>>(undefined);
   const [publicKey, setPublicKey] = useState<PublicKey | null>(provider?.publicKey ?? null);
   const [status, setStatus] = useState<Status>(
     !provider ? "unavailable" : provider.isConnected ? "connected" : "disconnected",
   );
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const detected = getPhantomProvider();
+    if (!detected) return;
+    setProvider(detected);
+    setPublicKey(detected.publicKey ?? null);
+    setStatus(detected.isConnected ? "connected" : "disconnected");
+  }, []);
 
   useEffect(() => {
     if (!provider) return;

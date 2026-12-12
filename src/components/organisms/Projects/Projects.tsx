@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ProjectFilter from "../../molecules/Filter/Filter";
+import { useLocale } from "../../../hooks/useLocale";
 
 interface IProjects {
   title: string;
@@ -14,10 +15,11 @@ interface IProjects {
 const SITE_PREFIX = "https://jonalgarza.github.io";
 
 function ProjectTitle({ title, link }: { title: string; link?: string }) {
+  const { lp } = useLocale();
   if (!link) return <>{title}</>;
   if (link.startsWith(SITE_PREFIX + "/porfolio/") && !link.includes("#")) {
     return (
-      <Link to={link.replace(SITE_PREFIX, "").replace(/\/$/, "")} className="underline-offset-4 hover:underline">
+      <Link to={lp(link.replace(SITE_PREFIX, "").replace(/\/$/, ""))} className="underline-offset-4 hover:underline">
         {title}
       </Link>
     );

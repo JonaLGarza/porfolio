@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { getPhantomBitcoinProvider, type BtcAccount } from "../lib/solana";
+import { getPhantomBitcoinProvider, type BtcAccount } from "../lib/phantom";
 
 type Status = "unavailable" | "disconnected" | "connecting" | "connected";
 
@@ -8,10 +8,18 @@ type Status = "unavailable" | "disconnected" | "connecting" | "connected";
  * plus an ordinals account (Taproot), and BIP-322 message signing.
  */
 export function useBitcoinWallet() {
-  const provider = getPhantomBitcoinProvider();
+  // Detected after mount: the injected provider does not exist during prerendering.
+  const [provider, setProvider] = useState<ReturnType<typeof getPhantomBitcoinProvider>>(undefined);
   const [accounts, setAccounts] = useState<BtcAccount[]>([]);
-  const [status, setStatus] = useState<Status>(provider ? "disconnected" : "unavailable");
+  const [status, setStatus] = useState<Status>("unavailable");
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const detected = getPhantomBitcoinProvider();
+    if (!detected) return;
+    setProvider(detected);
+    setStatus("disconnected");
+  }, []);
 
   useEffect(() => {
     if (!provider) return;

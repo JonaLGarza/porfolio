@@ -1,6 +1,11 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { LAMPORTS_PER_SOL, type PublicKey } from "@solana/web3.js";
-import { connection } from "../lib/solana";
+import type { PublicKey } from "@solana/web3.js";
+import { ENDPOINTS } from "../lib/chains/endpoints";
+import { jsonRpc } from "../lib/chains/heights";
+
+// Plain JSON-RPC: reading mainnet needs no @solana/web3.js, which keeps the Lab light.
+const LAMPORTS_PER_SOL = 1_000_000_000;
+const rpc = <T>(method: string, params: unknown[] = []) => jsonRpc<T>(ENDPOINTS.solana, method, params);
 
 export const solanaKeys = {
   all: ["solana"] as const,
@@ -16,23 +21,43 @@ export interface NetworkStats {
   tps: number;
 }
 
+interface EpochInfo {
+  absoluteSlot: number;
+  epoch: number;
+  slotIndex: number;
+  slotsInEpoch: number;
+}
+interface PerfSample {
+  numTransactions: number;
+  samplePeriodSecs: number;
+}
+export interface SignatureInfo {
+  signature: string;
+  err: unknown;
+}
+
+/** Pure: averages TPS over the sampled periods. */
+export function toNetworkStats(epochInfo: EpochInfo, samples: PerfSample[]): NetworkStats {
+  const totalTx = samples.reduce((acc, s) => acc + s.numTransactions, 0);
+  const totalSecs = samples.reduce((acc, s) => acc + s.samplePeriodSecs, 0);
+  return {
+    slot: epochInfo.absoluteSlot,
+    epoch: epochInfo.epoch,
+    epochProgress: epochInfo.slotIndex / epochInfo.slotsInEpoch,
+    tps: totalSecs ? Math.round(totalTx / totalSecs) : 0,
+  };
+}
+
 /** Live network stats, polled every 10s (paused while the tab is hidden). */
 export function useNetworkStats() {
   return useQuery({
     queryKey: solanaKeys.network(),
-    queryFn: async (): Promise<NetworkStats> => {
+    queryFn: async () => {
       const [epochInfo, samples] = await Promise.all([
-        connection.getEpochInfo(),
-        connection.getRecentPerformanceSamples(5),
+        rpc<EpochInfo>("getEpochInfo"),
+        rpc<PerfSample[]>("getRecentPerformanceSamples", [5]),
       ]);
-      const totalTx = samples.reduce((acc, s) => acc + s.numTransactions, 0);
-      const totalSecs = samples.reduce((acc, s) => acc + s.samplePeriodSecs, 0);
-      return {
-        slot: epochInfo.absoluteSlot,
-        epoch: epochInfo.epoch,
-        epochProgress: epochInfo.slotIndex / epochInfo.slotsInEpoch,
-        tps: totalSecs ? Math.round(totalTx / totalSecs) : 0,
-      };
+      return toNetworkStats(epochInfo, samples);
     },
     refetchInterval: 10_000,
     staleTime: 5_000,
@@ -44,7 +69,7 @@ export function useSolBalance(publicKey: PublicKey | null) {
   const address = publicKey?.toBase58() ?? "";
   return useQuery({
     queryKey: solanaKeys.balance(address),
-    queryFn: async () => (await connection.getBalance(publicKey!)) / LAMPORTS_PER_SOL,
+    queryFn: async () => (await rpc<{ value: number }>("getBalance", [address])).value / LAMPORTS_PER_SOL,
     enabled: !!publicKey,
     refetchInterval: 30_000,
   });
@@ -55,7 +80,7 @@ export function useRecentSignatures(publicKey: PublicKey | null, limit = 5) {
   const address = publicKey?.toBase58() ?? "";
   return useQuery({
     queryKey: solanaKeys.signatures(address),
-    queryFn: () => connection.getSignaturesForAddress(publicKey!, { limit }),
+    queryFn: () => rpc<SignatureInfo[]>("getSignaturesForAddress", [address, { limit }]),
     enabled: !!publicKey,
   });
 }

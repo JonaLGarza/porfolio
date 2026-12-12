@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";
-import { devnetConnection, type PhantomProvider } from "../lib/solana";
+import { devnetConnection } from "../lib/solana";
+import type { PhantomProvider } from "../lib/phantom";
 import { buildTransferTransaction, type TransferInput } from "../lib/devnetTransfer";
 
 export type TransferStage = "idle" | "signing" | "sending" | "confirming" | "confirmed";

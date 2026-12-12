@@ -51,6 +51,7 @@ export default function MarketsPanel() {
       <PriceChart
         points={candles.data ?? []}
         label={t("web3lab.markets.chart_label", { coin })}
+        keyboardHint={t("web3lab.markets.chart_keys")}
         dimmed={candles.isPlaceholderData}
       />
       {candles.isError && <p className="text-xs text-red-500 mt-2">{t("web3lab.network.error")}</p>}
