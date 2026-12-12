@@ -29,7 +29,7 @@ describe("DevnetTransferPanel", () => {
 
   it("asks to connect first when there is no wallet", () => {
     render(<DevnetTransferPanel phantom={phantom(null)} />);
-    expect(screen.getByText(/Connect Phantom in section 1/)).toBeInTheDocument();
+    expect(screen.getByText(/Connect Phantom in the Solana mainnet section/)).toBeInTheDocument();
   });
 
   it("prefills the connected address and shows the devnet balance", () => {

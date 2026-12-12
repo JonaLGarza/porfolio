@@ -10,7 +10,7 @@ function Change({ value }: { value: number }) {
   const up = value >= 0;
   const Icon = up ? ArrowUpRight : ArrowDownRight;
   return (
-    <span className={`inline-flex items-center gap-0.5 tabular-nums ${up ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}>
+    <span className={`inline-flex items-center gap-0.5 tabular-nums ${up ? "text-signal" : "text-destructive"}`}>
       <Icon className="size-3" aria-hidden />
       {formatPercent(value)}
     </span>
@@ -30,7 +30,7 @@ export default function MarketsPanel() {
         <h3 className="font-semibold">{t("web3lab.markets.title")}</h3>
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <span
-            className={`h-2 w-2 rounded-full ${markets.isError ? "bg-red-500" : markets.isFetching ? "bg-amber-400 animate-pulse" : "bg-emerald-500"}`}
+            className={`h-2 w-2 rounded-full ${markets.isError ? "bg-red-500" : markets.isFetching ? "bg-amber-400 animate-pulse" : "bg-signal"}`}
           />
           {markets.isError
             ? t("web3lab.network.error")
@@ -44,7 +44,7 @@ export default function MarketsPanel() {
         <div className="flex items-baseline gap-3 mb-3">
           <span className="text-2xl font-semibold font-mono tabular-nums">{formatPrice(selected.price)}</span>
           <Change value={selected.change24h} />
-          <span className="text-xs text-muted-foreground">{coin}-PERP · 24h</span>
+          <span className="text-xs text-muted-foreground">{coin}-PERP, 24h</span>
         </div>
       )}
 
@@ -55,7 +55,7 @@ export default function MarketsPanel() {
       />
       {candles.isError && <p className="text-xs text-red-500 mt-2">{t("web3lab.network.error")}</p>}
 
-      <div className="mt-5 overflow-x-auto">
+      <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label={t("web3lab.markets.title")}>
         <table className="w-full text-sm">
           <thead>
             <tr className="text-xs text-muted-foreground text-left">
@@ -78,7 +78,7 @@ export default function MarketsPanel() {
               markets.data?.map((m) => (
                 <tr
                   key={m.coin}
-                  className={`border-t border-muted cursor-pointer hover:bg-muted/40 ${m.coin === coin ? "bg-muted/50" : ""}`}
+                  className={`border-t border-border cursor-pointer hover:bg-muted/40 ${m.coin === coin ? "bg-muted/50" : ""}`}
                   onClick={() => setCoin(m.coin)}
                 >
                   <td className="py-2">

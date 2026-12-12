@@ -1,6 +1,7 @@
 import { Connection, LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";
 import type { ChainAdapter, ChainInfo } from "./types";
 import { SOLANA_RPC } from "../solana";
+import { solanaSlot } from "./heights";
 
 export const solanaInfo: ChainInfo = {
   id: "solana",
@@ -23,7 +24,7 @@ export function isValidSolanaAddress(address: string): boolean {
 export function createSolanaAdapter(connection = new Connection(solanaInfo.rpcUrl, "confirmed")): ChainAdapter {
   return {
     info: solanaInfo,
-    getLatestHeight: () => connection.getSlot(),
+    getLatestHeight: () => solanaSlot(solanaInfo.rpcUrl),
     getBalance: async (address) => (await connection.getBalance(new PublicKey(address))) / LAMPORTS_PER_SOL,
     isValidAddress: isValidSolanaAddress,
   };

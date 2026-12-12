@@ -108,7 +108,7 @@ export default function DevnetTransferPanel({ phantom }: { phantom: ReturnType<t
               key={s}
               className={`flex-1 rounded px-2 py-1 text-center ${
                 i < activeIndex || transfer.stage === "confirmed"
-                  ? "bg-emerald-500/15 text-emerald-500"
+                  ? "bg-signal/15 text-signal"
                   : i === activeIndex
                     ? "bg-primary/15 text-primary animate-pulse"
                     : "bg-muted text-muted-foreground"

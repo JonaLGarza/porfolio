@@ -51,7 +51,7 @@ export default function PriceChart({ points, label, dimmed }: Props) {
         onPointerDown={onMove}
         onPointerLeave={() => setHover(null)}
       >
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-violet-600 dark:text-violet-400" aria-hidden>
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full text-primary" aria-hidden>
           <defs>
             <linearGradient id="price-fill" x1="0" x2="0" y1="0" y2="1">
               <stop offset="0%" stopColor="currentColor" stopOpacity="0.18" />
@@ -72,11 +72,11 @@ export default function PriceChart({ points, label, dimmed }: Props) {
           <>
             <div className="pointer-events-none absolute inset-y-0 w-px bg-muted-foreground/40" style={{ left: `${leftPct}%` }} />
             <div
-              className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600 ring-2 ring-background dark:bg-violet-400"
+              className="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary ring-2 ring-background"
               style={{ left: `${leftPct}%`, top: `${topPct}%` }}
             />
             <div
-              className="pointer-events-none absolute top-2 rounded-md border border-muted bg-background/95 px-2 py-1 text-xs shadow-sm"
+              className="pointer-events-none absolute top-2 rounded-md border border-border bg-background/95 px-2 py-1 text-xs shadow-sm"
               style={leftPct > 60 ? { right: `${100 - leftPct + 1}%` } : { left: `${leftPct + 1}%` }}
             >
               <div className="text-muted-foreground">{time(hp.t)}</div>
@@ -86,7 +86,8 @@ export default function PriceChart({ points, label, dimmed }: Props) {
         )}
       </div>
       <figcaption className="sr-only">{label}</figcaption>
-      <table className="sr-only">
+      <div className="sr-only">
+      <table>
         <caption>{label}</caption>
         <tbody>
           {points.filter((_, i) => i % 8 === 0).map((p) => (
@@ -97,6 +98,7 @@ export default function PriceChart({ points, label, dimmed }: Props) {
           ))}
         </tbody>
       </table>
+      </div>
     </figure>
   );
 }

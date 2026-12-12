@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import tsconfigPaths from 'vite-tsconfig-paths';
-import { visualizer } from 'rollup-plugin-visualizer'
+import { visualizer } from 'rollup-plugin-visualizer';
+import { staticRoutes } from './build/staticRoutes';
 
 export default defineConfig(() => ({
   base: '/porfolio/',
@@ -19,6 +20,7 @@ export default defineConfig(() => ({
   },
   plugins: [
     react(),
+    staticRoutes(),
     tailwindcss(),
     tsconfigPaths({
       projects: ['tsconfig.app.json'],

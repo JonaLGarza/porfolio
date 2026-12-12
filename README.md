@@ -32,18 +32,24 @@ Four small, real integrations with the **Phantom** wallet:
 
 Override endpoints with `VITE_SOLANA_RPC`, `VITE_SOLANA_DEVNET_RPC`, `VITE_ETHEREUM_RPC`, `VITE_BASE_RPC`, `VITE_POLYGON_RPC`, `VITE_BNB_RPC`, `VITE_HYPEREVM_RPC`, `VITE_BITCOIN_API`, `VITE_HYPERLIQUID_INFO`.
 
+## 🔎 SEO and accessibility
+
+- Each route gets its own static HTML at build time (`build/staticRoutes.ts`) with title, description, canonical, Open Graph and `Person` JSON-LD, so GitHub Pages serves HTTP 200 instead of the SPA 404 fallback. `sitemap.xml` and `robots.txt` are generated from the same route list (`src/seo/site.ts`) that `<Seo>` uses at runtime.
+- axe-core: 0 WCAG 2.2 AA violations on every route; skip link, landmarks, one H1 per page, `lang` synced with the selected language, reduced-motion support.
+- Full audit with before/after scores and limitations: [docs/AUDIT.md](docs/AUDIT.md).
+
 ## ⚡ Performance
 
-The app chunk that changes on every deploy went from **179.6 KB to 47.2 KB gzip (−74%)**:
+The app chunk that changes on every deploy went from **179.6 KB to 38.4 KB gzip (−79%)**, now including the whole home page:
 
 | Chunk (gzip) | Before | After |
 | --- | --- | --- |
-| App code (`index`, changes every deploy) | 179.6 KB | 47.2 KB |
+| App code (`index`, changes every deploy, includes home) | 179.6 KB | 38.4 KB |
 | React + React Router (`react-vendor`, long-cached) | (in app chunk) | 85.6 KB |
 | i18next (`i18n`, long-cached) | (in app chunk) | 17.5 KB |
-| framer-motion engine (`motionFeatures`, loaded after first render) | (in app chunk) | 19.3 KB |
+| framer-motion | (in app chunk) | removed |
 
-- **LazyMotion + `m` components**: framer-motion was the largest dependency (~100 KB gzip), bigger than React DOM. Components now render with the tiny `m` and the animation engine loads asynchronously.
+- **framer-motion removed**: it was the largest dependency (~100 KB gzip, bigger than React DOM) and only drove entrance animations.
 - **Vendor chunks** (`manualChunks`): React and i18n rarely change, so returning visitors keep them cached across deploys.
 - **Route- and section-level splitting**: `@solana/web3.js` loads only on `/lab`; `ethers` only with the multi-chain section.
 

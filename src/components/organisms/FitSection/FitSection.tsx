@@ -1,5 +1,4 @@
-import { m } from "framer-motion";
-import { Boxes, Rocket, MessagesSquare, Users } from "lucide-react";
+import { Boxes, MessagesSquare, Rocket, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 interface FitItem {
@@ -14,26 +13,20 @@ export default function FitSection() {
   const items = t("fit.items", { returnObjects: true }) as FitItem[];
 
   return (
-    <section className="py-10 px-4 max-w-4xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6">{t("fit.heading")}</h2>
-      <div className="grid gap-4 sm:grid-cols-2">
+    <section aria-labelledby="fit-title" className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+      <h2 id="fit-title" className="text-[clamp(1.75rem,3vw,2.25rem)] font-semibold">
+        {t("fit.heading")}
+      </h2>
+      <div className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
         {Array.isArray(items) &&
           items.map((item, i) => {
             const Icon = icons[i % icons.length];
             return (
-              <m.div
-                key={item.title}
-                className="border border-muted rounded-lg p-5 bg-background shadow-sm"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 + i * 0.08, duration: 0.4 }}
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <Icon className="size-4 text-primary" />
-                  <h3 className="font-semibold">{item.title}</h3>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.body}</p>
-              </m.div>
+              <div key={item.title}>
+                <Icon className="size-6 text-primary" aria-hidden />
+                <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
+                <p className="mt-2 max-w-[52ch] text-muted-foreground">{item.body}</p>
+              </div>
             );
           })}
       </div>

@@ -18,10 +18,17 @@ function ChainHeights() {
     <div className={card}>
       <h3 className="font-semibold mb-4">{t("web3lab.multichain.heights")}</h3>
       <table className="w-full text-sm">
+        <thead className="sr-only">
+          <tr>
+            <th scope="col">{t("live.network")}</th>
+            <th scope="col">{t("live.unit")}</th>
+            <th scope="col">{t("live.height")}</th>
+          </tr>
+        </thead>
         <tbody>
           {chains.map(({ info, height, isPending, isError }) => (
-            <tr key={info.id} className="border-b border-muted last:border-0">
-              <td className="py-2 font-medium">{info.name}</td>
+            <tr key={info.id} className="border-b border-border last:border-0">
+              <th scope="row" className="py-2 text-left font-medium">{info.name}</th>
               <td className="py-2 text-xs text-muted-foreground">{t(`web3lab.multichain.${info.heightLabel}`)}</td>
               <td className="py-2 text-right font-mono tabular-nums">
                 {isError ? (
@@ -120,14 +127,14 @@ function EvmWallet() {
         </div>
         {error && <p className="text-xs text-red-500">{error}</p>}
 
-        <div className="pt-2 border-t border-muted">
+        <div className="pt-2 border-t border-border">
           <Button variant="secondary" size="sm" onClick={onSign}>
             <PenLine className="size-4" /> {t("web3lab.multichain.sign_verify")}
           </Button>
           {result && (
             <p className="mt-2 text-xs flex items-center gap-1">
               {result.verified ? (
-                <CheckCircle2 className="size-3 text-emerald-500" />
+                <CheckCircle2 className="size-3 text-signal" />
               ) : (
                 <XCircle className="size-3 text-red-500" />
               )}
@@ -208,7 +215,7 @@ function BitcoinWallet() {
             {!payment ? "—" : balance.isPending ? "…" : balance.isError ? "—" : `${balance.data?.toFixed(8)} BTC`}
           </span>
         </div>
-        <div className="pt-2 border-t border-muted">
+        <div className="pt-2 border-t border-border">
           <Button variant="secondary" size="sm" onClick={onSign} disabled={!payment}>
             <PenLine className="size-4" /> {t("web3lab.bitcoin.sign")}
           </Button>

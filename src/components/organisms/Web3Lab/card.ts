@@ -1,1 +1,1 @@
-export const card = "border border-muted rounded-lg p-5 bg-background shadow-sm";
+export const card = "rounded-xl border border-border bg-card p-5 sm:p-6";
