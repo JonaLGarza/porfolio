@@ -63,6 +63,7 @@ UI Design (82), UX Design (80), Branding (70), Visual Hierarchy (84), Typography
 
 - ~~No full prerender~~ and ~~Spanish shares the English URL~~: resolved in phase 1.
 - **Search Console.** Verifying the property and submitting the sitemap needs the site owner's Google account.
+- **Third-party uptime.** The Lab and the home panel call public RPCs and the Hyperliquid API. When they rate-limit, the browser logs network errors; the UI shows an "unavailable" state. Lighthouse CI skips only the `errors-in-console` audit for that reason, while the e2e suite (third parties blocked) fails on any console error from the app itself.
 - **Live data is client-side.** Block heights, prices and wallet state are fetched in the browser after hydration by design; the prerendered HTML shows their loading state.
 - **GitHub Pages limits.** Cache lifetime is fixed at 10 minutes and custom headers (CSP, long-lived immutable caching) cannot be set.
 - **Both languages ship in the i18n chunk** (17.5 KB gzip). Splitting per language would save about 8 KB.
