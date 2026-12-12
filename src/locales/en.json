@@ -1,23 +1,20 @@
 {
-    "welcome": "Welcome to my portfolio",
-    "resumeoverview": "Resume Overview",
-    "language": "language",
     "header": {
-        "builtwith": "Built with React + Vite",
         "home": "Home",
         "projects": "Projects",
+        "lab": "Web3 Lab",
         "contact": "Contact",
-        "toggle_theme": "Toggle {{theme}} mode",
-        "dark_mode": "dark",
-        "light_mode": "light",
-        "lab": "Web3 Lab"
+        "nav": "Main",
+        "menu": "Menu",
+        "close": "Close",
+        "skip": "Skip to content",
+        "language": "Language",
+        "theme_light": "Use light theme",
+        "theme_dark": "Use dark theme"
     },
-    "description": "Senior frontend engineer with 9+ years shipping user-facing products in React and TypeScript, from enterprise monorepos to startup MVPs. Former startup CTO: I led teams to six hackathon awards, worked directly with clients to turn their feedback into product decisions, and built early blockchain products with Solidity smart contracts. Today I build enterprise React/Next.js apps for Waste Management and explore the Solana ecosystem — this site includes a live Phantom wallet integration built with @solana/web3.js and React Query.",
-    "download_resume": "Download Resume",
-    "go_home": "Go to Homepage",
     "projects": {
-        "heading": "Featured Projects",
-        "search_placeholder": "Search project by keyword",
+        "heading": "Projects",
+        "search_placeholder": "Search projects or technologies",
         "items": [
             {
                 "title": "Phantom Web3 Lab",
@@ -121,7 +118,10 @@
                     "Firebase"
                 ]
             }
-        ]
+        ],
+        "intro": "Web3, design systems, enterprise React and performance work. Search by name or technology.",
+        "results": "{{count}} projects",
+        "empty": "No projects match “{{query}}”. Try a technology like React or Solidity."
     },
     "skills": {
         "heading": "Skills",
@@ -205,7 +205,9 @@
                     "Solana web3.js",
                     "ethers.js",
                     "Bitcoin"
-                ]
+                ],
+                "link": "/porfolio/lab",
+                "linkLabel": "Open the lab"
             },
             {
                 "title": "Smart-contract real-estate platform",
@@ -225,13 +227,14 @@
                     "Storybook"
                 ]
             }
-        ]
+        ],
+        "all": "All projects",
+        "stack": "Stack"
     },
     "timeline_heading": "Experience",
-    "tagline": "Senior Frontend Engineer • React • TypeScript • Web3",
     "web3lab": {
         "heading": "Web3 Lab",
-        "intro": "Small, real integrations with the Phantom wallet across Solana and EVM chains, built with React Query. Mainnet is read-only; transfers only ever run on Solana devnet with test SOL.",
+        "intro": "Small, real integrations with the Phantom wallet across Solana, Bitcoin and five EVM chains, built with React Query. Mainnet is read-only; transfers only ever run on Solana devnet with test SOL.",
         "loading": "Loading…",
         "stack": "Built with React, TypeScript, @tanstack/react-query, @solana/web3.js, ethers.js, zod and the Hyperliquid and Esplora APIs, with tests in Vitest + Testing Library.",
         "view_source": "View source",
@@ -260,20 +263,20 @@
             "signature": "Signature"
         },
         "sections": {
-            "solana": "1 · Solana mainnet",
+            "solana": "Solana mainnet",
             "solana_intro": "Live network stats and your Phantom wallet: balance, recent transactions and message signing.",
-            "multichain": "3 · Multi-chain",
+            "multichain": "Multi-chain",
             "multichain_intro": "One ChainAdapter interface, seven networks: Solana (@solana/web3.js), Bitcoin (Esplora API + a hand-written bech32/bech32m validator) and Ethereum, Base, Polygon, BNB Chain and HyperEVM (ethers.js via Phantom's EVM provider).",
-            "devnet": "4 · Send SOL on devnet",
+            "devnet": "Send SOL on devnet",
             "devnet_intro": "Build, sign and confirm a real transaction with optimistic UI and rollback — on devnet, with free test SOL.",
-            "markets": "2 · Perp markets",
+            "markets": "Perp markets",
             "markets_intro": "Live Hyperliquid perpetuals — the venue behind Phantom Perps: mark price, 24h change, funding, open interest and volume, polled every 5s with React Query."
         },
         "multichain": {
             "heights": "Latest block per chain",
             "slot": "slot",
             "block": "block",
-            "evm_wallet": "Phantom · EVM",
+            "evm_wallet": "Phantom EVM wallet",
             "connect_hint": "Connect Phantom's Ethereum account to switch networks and verify a signature.",
             "connect": "Connect EVM account",
             "network": "Network",
@@ -285,7 +288,7 @@
         "devnet": {
             "title": "Devnet transfer",
             "hint": "In Phantom, turn on Settings → Developer Settings → Testnet Mode and choose Solana Devnet. This page only ever submits to devnet.",
-            "connect_first": "Connect Phantom in section 1 to send test SOL on devnet.",
+            "connect_first": "Connect Phantom in the Solana mainnet section above to send test SOL on devnet.",
             "balance": "Devnet balance",
             "airdrop": "Airdrop 1 test SOL",
             "airdropping": "Requesting…",
@@ -309,7 +312,7 @@
             }
         },
         "markets": {
-            "title": "Perpetuals · Hyperliquid",
+            "title": "Hyperliquid perpetuals",
             "market": "Market",
             "price": "Mark price",
             "funding": "Funding (APR)",
@@ -320,7 +323,7 @@
             "source": "Data: Hyperliquid public info API. Read-only, not financial advice."
         },
         "bitcoin": {
-            "title": "Phantom · Bitcoin",
+            "title": "Phantom Bitcoin wallet",
             "connect_hint": "Connect Phantom's Bitcoin accounts to see the payment and ordinals addresses and sign a BIP-322 message.",
             "connect": "Connect Bitcoin",
             "sign": "Sign message (BIP-322)",
@@ -330,8 +333,6 @@
             }
         }
     },
-    "location": "Saltillo, Mexico · Remote",
-    "english": "English C2 (certified)",
     "fit": {
         "heading": "What I bring",
         "items": [
@@ -357,7 +358,7 @@
         {
             "year": "2025 – Present",
             "title": "Senior Full-Stack Developer",
-            "company": "AMALGA Group / Codal · Client: Waste Management",
+            "company": "AMALGA Group / Codal, for client Waste Management",
             "type": "work",
             "bullets": [
                 "Build and maintain enterprise React and Next.js apps in TypeScript across a pnpm/Turborepo monorepo with shared UI packages and Sanity CMS.",
@@ -368,7 +369,7 @@
         {
             "year": "2020 – 2025",
             "title": "Senior Front-End Developer",
-            "company": "ArteDigital · San Diego, CA (remote)",
+            "company": "ArteDigital, San Diego, CA (remote)",
             "type": "work",
             "bullets": [
                 "Designed and delivered six production applications from scratch, including SSO and cross-domain security.",
@@ -424,8 +425,52 @@
         }
     ],
     "contact": {
-        "heading": "Get in Touch",
-        "body": "Open to senior frontend and Web3 roles. Happy to talk about wallets, design systems or anything React.",
+        "heading": "Let's talk about your team",
+        "body": "I'm looking for a senior frontend or Web3 role on a remote team. Email is the fastest way to reach me.",
+        "email_label": "Email",
+        "copy": "Copy email",
+        "copied": "Copied",
+        "location": "Based in Saltillo, Mexico (UTC−6). Spanish native, English C2.",
+        "other": "Other ways to reach me",
+        "phone": "Phone",
+        "resume_detail": "2 pages, updated December 2026",
         "resume": "Resume"
+    },
+    "hero": {
+        "status": "Open to senior frontend and Web3 roles, remote",
+        "title": "I build fast, trustworthy React interfaces for wallets, markets and enterprise teams.",
+        "lead": "Senior frontend engineer with 9+ years in React and TypeScript. Former startup CTO, now shipping Next.js apps for Waste Management. My work lifted a PWA's retention by 53% and cut duplicated UI code by 45%."
+    },
+    "cta": {
+        "email": "Email me",
+        "email_subject": "Hello Jonathan",
+        "lab": "Open the Web3 Lab",
+        "resume": "Resume (PDF)",
+        "resume_short": "Resume (PDF)"
+    },
+    "live": {
+        "title": "This site is reading 7 blockchains right now",
+        "caption": "Latest block on each network, refreshed every few seconds from public endpoints.",
+        "count": "{{live}} of {{total}} live",
+        "table": "Latest block height per network",
+        "network": "Network",
+        "height": "Latest block",
+        "slot": "slot",
+        "block": "block",
+        "unavailable": "Unavailable",
+        "link": "See everything the lab does",
+        "unit": "Unit"
+    },
+    "footer": {
+        "role": "Senior frontend engineer in Saltillo, Mexico, working remotely.",
+        "site": "Site",
+        "elsewhere": "Elsewhere",
+        "built": "Built with React, TypeScript and Vite.",
+        "source": "Source on GitHub"
+    },
+    "notfound": {
+        "title": "This page doesn't exist",
+        "body": "The link may be old or mistyped. Everything on the site is one click away from the home page.",
+        "home": "Go to the home page"
     }
 }

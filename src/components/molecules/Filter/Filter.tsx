@@ -6,18 +6,15 @@ interface ProjectFilterProps {
   placeholder: string;
 }
 
-const Filter = ({ query, onQueryChange, placeholder }: ProjectFilterProps) => {
-  return (
-    <div className="max-w-md mx-auto mb-10">
-      <Input
-        type="text"
-        placeholder={placeholder}
-        value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
-        className="w-full"
-      />
-    </div>
-  );
-};
+const Filter = ({ query, onQueryChange, placeholder }: ProjectFilterProps) => (
+  <Input
+    type="search"
+    aria-label={placeholder}
+    placeholder={placeholder}
+    value={query}
+    onChange={(e) => onQueryChange(e.target.value)}
+    className="h-11 w-full text-base"
+  />
+);
 
 export default Filter;

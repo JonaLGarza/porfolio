@@ -14,10 +14,20 @@ i18n
     interpolation: {
       escapeValue: false, // React already does escaping
     },
+    supportedLngs: ['en', 'es'],
+    nonExplicitSupportedLngs: true,
+    detection: { order: ['localStorage', 'navigator'], caches: ['localStorage'] },
     resources: {
       en: { translation: en },
       es: { translation: es },
     },
   });
+
+// Keep <html lang> in sync for screen readers, hyphenation and search engines.
+const syncLang = (lng: string) => {
+  if (typeof document !== 'undefined') document.documentElement.lang = lng.startsWith('es') ? 'es' : 'en';
+};
+syncLang(i18n.resolvedLanguage ?? 'en');
+i18n.on('languageChanged', syncLang);
 
 export default i18n;

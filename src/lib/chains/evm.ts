@@ -1,7 +1,8 @@
 import { JsonRpcProvider, formatEther, isAddress } from "ethers";
 import type { ChainAdapter, ChainInfo } from "./types";
+import { evmBlockNumber } from "./heights";
+import { ENDPOINTS } from "./endpoints";
 
-const env = import.meta.env as Record<string, string | undefined>;
 
 export const evmChains: ChainInfo[] = [
   {
@@ -11,7 +12,7 @@ export const evmChains: ChainInfo[] = [
     symbol: "ETH",
     heightLabel: "block",
     evmChainId: 1,
-    rpcUrl: env.VITE_ETHEREUM_RPC ?? "https://ethereum-rpc.publicnode.com",
+    rpcUrl: ENDPOINTS.ethereum,
     explorerAddress: (a) => `https://etherscan.io/address/${a}`,
   },
   {
@@ -21,7 +22,7 @@ export const evmChains: ChainInfo[] = [
     symbol: "ETH",
     heightLabel: "block",
     evmChainId: 8453,
-    rpcUrl: env.VITE_BASE_RPC ?? "https://base-rpc.publicnode.com",
+    rpcUrl: ENDPOINTS.base,
     explorerAddress: (a) => `https://basescan.org/address/${a}`,
   },
   {
@@ -31,7 +32,7 @@ export const evmChains: ChainInfo[] = [
     symbol: "POL",
     heightLabel: "block",
     evmChainId: 137,
-    rpcUrl: env.VITE_POLYGON_RPC ?? "https://polygon-bor-rpc.publicnode.com",
+    rpcUrl: ENDPOINTS.polygon,
     explorerAddress: (a) => `https://polygonscan.com/address/${a}`,
   },
   {
@@ -41,7 +42,7 @@ export const evmChains: ChainInfo[] = [
     symbol: "BNB",
     heightLabel: "block",
     evmChainId: 56,
-    rpcUrl: env.VITE_BNB_RPC ?? "https://bsc-rpc.publicnode.com",
+    rpcUrl: ENDPOINTS.bnb,
     explorerAddress: (a) => `https://bscscan.com/address/${a}`,
   },
   {
@@ -51,7 +52,7 @@ export const evmChains: ChainInfo[] = [
     symbol: "HYPE",
     heightLabel: "block",
     evmChainId: 999,
-    rpcUrl: env.VITE_HYPEREVM_RPC ?? "https://hyperliquid-rpc.publicnode.com",
+    rpcUrl: ENDPOINTS.hyperevm,
     explorerAddress: (a) => `https://hyperevmscan.io/address/${a}`,
   },
 ];
@@ -64,7 +65,7 @@ export function createEvmAdapter(info: ChainInfo): ChainAdapter {
 
   return {
     info,
-    getLatestHeight: () => rpc().getBlockNumber(),
+    getLatestHeight: () => evmBlockNumber(info.rpcUrl),
     getBalance: async (address) => Number(formatEther(await rpc().getBalance(address))),
     isValidAddress: (address) => isAddress(address),
   };

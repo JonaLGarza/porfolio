@@ -1,11 +1,11 @@
+import { ENDPOINTS } from "./chains/endpoints";
 import { Connection, clusterApiUrl, type PublicKey, type Transaction } from "@solana/web3.js";
 
 /**
  * RPC endpoint. Override with VITE_SOLANA_RPC (e.g. a Helius/Triton URL) for
  * higher rate limits; defaults to the public mainnet-beta endpoint.
  */
-export const SOLANA_RPC =
-  (import.meta.env.VITE_SOLANA_RPC as string | undefined) ?? "https://solana-rpc.publicnode.com";
+export const SOLANA_RPC = ENDPOINTS.solana;
 
 export const connection = new Connection(SOLANA_RPC, "confirmed");
 

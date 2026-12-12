@@ -1,4 +1,3 @@
-import { m } from "framer-motion";
 import { Activity, ExternalLink, Layers, LogOut, PenLine, Timer, Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Button from "../../atoms/Button";
@@ -41,7 +40,7 @@ function NetworkPanel() {
         <h3 className="font-semibold">{t("web3lab.network.title")}</h3>
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <span
-            className={`h-2 w-2 rounded-full ${isError ? "bg-red-500" : isFetching ? "bg-amber-400 animate-pulse" : "bg-emerald-500"}`}
+            className={`h-2 w-2 rounded-full ${isError ? "bg-red-500" : isFetching ? "bg-amber-400 animate-pulse" : "bg-signal"}`}
           />
           {isError
             ? t("web3lab.network.error")
@@ -151,7 +150,7 @@ function WalletPanel({ phantom }: { phantom: ReturnType<typeof usePhantom> }) {
                   >
                     {shortenAddress(s.signature, 6)}
                   </a>
-                  <span className={s.err ? "text-red-500" : "text-emerald-500"}>
+                  <span className={s.err ? "text-red-500" : "text-signal"}>
                     {s.err ? "failed" : "ok"}
                   </span>
                 </li>
@@ -162,7 +161,7 @@ function WalletPanel({ phantom }: { phantom: ReturnType<typeof usePhantom> }) {
           )}
         </div>
 
-        <div className="pt-2 border-t border-muted">
+        <div className="pt-2 border-t border-border">
           <Button
             variant="secondary"
             size="sm"
@@ -183,11 +182,11 @@ function WalletPanel({ phantom }: { phantom: ReturnType<typeof usePhantom> }) {
   );
 }
 
-function Section({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
+function Section({ id, title, intro, children }: { id: string; title: string; intro: string; children: React.ReactNode }) {
   return (
-    <section className="mt-12 first:mt-0" aria-label={title}>
-      <h3 className="text-xl font-semibold mb-1">{title}</h3>
-      <p className="text-sm text-muted-foreground mb-5">{intro}</p>
+    <section className="mt-16 first:mt-0" aria-labelledby={id}>
+      <h2 id={id} className="text-[clamp(1.5rem,2.6vw,1.875rem)] font-semibold">{title}</h2>
+      <p className="mt-2 mb-6 max-w-[70ch] text-muted-foreground">{intro}</p>
       {children}
     </section>
   );
@@ -197,34 +196,30 @@ export default function Web3Lab() {
   const { t } = useTranslation();
   const phantom = usePhantom();
   return (
-    <section className="py-10 px-4 max-w-4xl mx-auto">
-      <m.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-        <h2 className="text-3xl font-bold mb-2">{t("web3lab.heading")}</h2>
-        <p className="text-muted-foreground mb-8">{t("web3lab.intro")}</p>
-      </m.div>
-      <Section title={t("web3lab.sections.solana")} intro={t("web3lab.sections.solana_intro")}>
+    <>
+      <Section id="lab-solana" title={t("web3lab.sections.solana")} intro={t("web3lab.sections.solana_intro")}>
         <div className="grid gap-6 md:grid-cols-2">
           <NetworkPanel />
           <WalletPanel phantom={phantom} />
         </div>
       </Section>
-      <Section title={t("web3lab.sections.markets")} intro={t("web3lab.sections.markets_intro")}>
+      <Section id="lab-markets" title={t("web3lab.sections.markets")} intro={t("web3lab.sections.markets_intro")}>
         <MarketsPanel />
       </Section>
-      <Section title={t("web3lab.sections.multichain")} intro={t("web3lab.sections.multichain_intro")}>
+      <Section id="lab-multichain" title={t("web3lab.sections.multichain")} intro={t("web3lab.sections.multichain_intro")}>
         <Suspense fallback={<p className="text-sm text-muted-foreground">{t("web3lab.loading")}</p>}>
           <MultiChainPanel />
         </Suspense>
       </Section>
-      <Section title={t("web3lab.sections.devnet")} intro={t("web3lab.sections.devnet_intro")}>
+      <Section id="lab-devnet" title={t("web3lab.sections.devnet")} intro={t("web3lab.sections.devnet_intro")}>
         <div className="max-w-xl">
           <DevnetTransferPanel phantom={phantom} />
         </div>
       </Section>
-      <p className="text-xs text-muted-foreground mt-10">
+      <p className="mt-16 text-sm text-muted-foreground">
         {t("web3lab.stack")}{" "}
         <a
-          className="underline"
+          className="underline underline-offset-4 hover:text-foreground"
           href="https://github.com/JonaLGarza/porfolio/tree/main/src/components/organisms/Web3Lab"
           target="_blank"
           rel="noopener noreferrer"
@@ -232,6 +227,6 @@ export default function Web3Lab() {
           {t("web3lab.view_source")}
         </a>
       </p>
-    </section>
+    </>
   );
 }

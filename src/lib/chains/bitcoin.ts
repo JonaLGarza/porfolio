@@ -1,7 +1,8 @@
 import type { ChainAdapter, ChainInfo } from "./types";
+import { bitcoinTipHeight } from "./heights";
+import { ENDPOINTS } from "./endpoints";
 
-const env = import.meta.env as Record<string, string | undefined>;
-const API = env.VITE_BITCOIN_API ?? "https://mempool.space/api";
+const API = ENDPOINTS.bitcoin;
 
 export const bitcoinInfo: ChainInfo = {
   id: "bitcoin",
@@ -111,7 +112,7 @@ async function getJson<T>(url: string): Promise<T> {
 export function createBitcoinAdapter(api = API): ChainAdapter {
   return {
     info: bitcoinInfo,
-    getLatestHeight: async () => Number(await (await fetch(`${api}/blocks/tip/height`)).text()),
+    getLatestHeight: () => bitcoinTipHeight(api),
     getBalance: async (address) => balanceFromEsplora(await getJson(`${api}/address/${address}`)),
     isValidAddress: isValidBitcoinAddress,
   };

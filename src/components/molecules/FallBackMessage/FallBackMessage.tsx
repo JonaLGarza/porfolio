@@ -1,66 +1,36 @@
-import { useNavigate } from "react-router-dom";
-import { m } from "framer-motion";
-import { AlertTriangle, Home, RefreshCw, Bug } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 
+/** Shown when a route throws. Plain links keep it working even if the router itself failed. */
 function FallbackMessage({
-  title = "Oops!",
-  message = "Something went wrong."
+  title = "Something went wrong",
+  message = "This page hit an unexpected error. Reload it, or go back to the home page.",
 }: { title?: string; message?: string }) {
-  const navigate = useNavigate();
-
-  const handleReload = () => {
-    window.location.reload();
-  };
-
-  const handleGoHome = () => {
-    navigate("/porfolio");
-  };
-
-  const handleReportIssue = () => {
-    window.open("https://github.com/JonaLGarza/porfolio/issues", "_blank");
-  };
-
   return (
-    <div className="relative flex flex-col items-center justify-center py-20 px-6 text-center text-muted-foreground overflow-hidden">
-      {/* Animated background shape */}
-      <m.div
-        className="absolute w-[500px] h-[500px] bg-purple-500/10 rounded-full -z-10 blur-3xl"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.2 }}
-      />
-
-      <m.div
-        className="p-10 bg-background border border-muted rounded-lg shadow-lg"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.5 }}
-      >
-        <AlertTriangle className="w-14 h-14 text-destructive mb-4 animate-bounce" />
-        <h2 className="text-3xl font-bold mb-3 text-foreground">{title}</h2>
-        <p className="max-w-md mx-auto mb-6 text-muted-foreground text-base">{message}</p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button
-            onClick={handleReload}
-            className="px-5 py-2 text-sm font-medium text-white bg-red-500 rounded-md hover:bg-red-600 transition inline-flex items-center gap-2 cursor-pointer"
-          >
-            <RefreshCw size={16} /> Reload Page
-          </button>
-          <button
-            onClick={handleGoHome}
-            className="px-5 py-2 text-sm font-medium text-white bg-secondary rounded-md hover:bg-primary/80 transition inline-flex items-center gap-2 cursor-pointer"
-          >
-            <Home size={16} /> Go to Homepage
-          </button>
-          <button
-            onClick={handleReportIssue}
-            className="px-5 py-2 text-sm font-medium text-white bg-zinc-600 rounded-md hover:bg-zinc-700 transition inline-flex items-center gap-2 cursor-pointer"
-          >
-            <Bug size={16} /> Report Issue
-          </button>
-        </div>
-      </m.div>
-    </div>
+    <section role="alert" className="mx-auto w-full max-w-3xl px-5 py-20 sm:px-8">
+      <AlertTriangle className="size-8 text-destructive" aria-hidden />
+      <h1 className="mt-4 text-3xl font-semibold tracking-tight">{title}</h1>
+      <p className="mt-3 text-lg text-muted-foreground">{message}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="inline-flex h-11 items-center rounded-lg bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90"
+        >
+          Reload page
+        </button>
+        <a href="/porfolio/" className="inline-flex h-11 items-center rounded-lg border border-input px-4 font-semibold hover:bg-secondary">
+          Go to home page
+        </a>
+        <a
+          href="https://github.com/JonaLGarza/porfolio/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-11 items-center px-2 font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          Report the issue
+        </a>
+      </div>
+    </section>
   );
 }
 

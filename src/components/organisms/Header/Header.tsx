@@ -1,10 +1,9 @@
-import { NavLink } from "react-router-dom";
-import { Moon, Sun, Menu, X } from "lucide-react";
-import { useTheme } from "next-themes";
-import Button from "../../atoms/Button";
-import { FaReact } from "react-icons/fa"; // react-icons for a React logo
+import { Link, NavLink } from "react-router-dom";
+import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Monogram } from "../../atoms/Monogram/Monogram";
 import { LanguageSwitcher } from "../../molecules/LanguageSwitcher/LanguageSwitcher";
+import { ThemeToggle } from "../../molecules/ThemeToggle/ThemeToggle";
 
 type HeaderProps = {
   menuOpen: boolean;
@@ -12,84 +11,56 @@ type HeaderProps = {
   closeMenu: () => void;
 };
 
+export const NAV = [
+  { to: "/porfolio/projects", key: "header.projects" },
+  { to: "/porfolio/lab", key: "header.lab" },
+  { to: "/porfolio/contact", key: "header.contact" },
+] as const;
+
 export default function Header({ menuOpen, toggleMenu }: HeaderProps) {
-  const { resolvedTheme, setTheme } = useTheme();
   const { t } = useTranslation();
-
-  const handleToggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
-
   return (
-    <header className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-10 gap-2 sm:gap-0">
-      <div>
-        <h1 className="text-xl font-bold">Jonathan Lopez</h1>
-        <div className="flex items-center gap-1 text-muted-foreground text-xs mt-1">
-          <FaReact className="text-sky-500 animate-spin-slow" />
-          <span>{t('header.builtwith')}</span>
+    <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-5 sm:px-8">
+        <Link to="/porfolio" className="flex items-center gap-2.5 rounded-md font-semibold tracking-tight">
+          <Monogram className="size-8" />
+          <span className="text-[1.0625rem]">Jonathan López</span>
+        </Link>
+
+        <nav aria-label={t("header.nav")} className="ml-auto hidden md:block">
+          <ul className="flex items-center gap-1">
+            {NAV.map((item) => (
+              <li key={item.to}>
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `inline-flex h-10 items-center rounded-md px-3 text-[0.9375rem] ${
+                      isActive ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"
+                    }`
+                  }
+                >
+                  {t(item.key)}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="ml-auto hidden items-center gap-2 md:ml-0 md:flex">
+          <LanguageSwitcher />
+          <ThemeToggle />
         </div>
-      </div>
 
-      <div className="sm:hidden">
-        <Button
-          variant="ghost"
-          size="icon"
+        <button
+          type="button"
           onClick={toggleMenu}
-          aria-label="Toggle Menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          className="ml-auto inline-flex h-10 items-center gap-2 rounded-md px-3 text-[0.9375rem] font-medium hover:bg-secondary md:hidden"
         >
-          <span
-            className={`transition-transform duration-300 ${
-              menuOpen ? "rotate-90 scale-110" : "rotate-0"
-            }`}
-          >
-            {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-          </span>
-        </Button>
-      </div>
-
-      <nav className="hidden sm:flex space-x-4 text-muted-foreground text-sm">
-        <NavLink
-          to="/porfolio"
-          end
-          className={({ isActive }) => (isActive ? "text-primary font-semibold" : "")}
-        >
-          {t('header.home')}
-        </NavLink>
-        <NavLink
-          to="/porfolio/projects"
-          className={({ isActive }) => (isActive ? "text-primary font-semibold" : "")}
-        >
-          {t('header.projects')}
-        </NavLink>
-        <NavLink
-          to="/porfolio/lab"
-          className={({ isActive }) => (isActive ? "text-primary font-semibold" : "")}
-        >
-          {t('header.lab')}
-        </NavLink>
-        <NavLink
-          to="/porfolio/contact"
-          className={({ isActive }) => (isActive ? "text-primary font-semibold" : "")}
-        >
-          {t('header.contact')}
-        </NavLink>
-      </nav>
-      
-      <div>
-      <div className="hidden sm:block cursor-pointer" onClick={handleToggleTheme}>
-        {t('header.toggle_theme', {
-        theme: t(`header.${resolvedTheme === 'dark' ? 'light_mode' : 'dark_mode'}`)
-        })}
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Toggle Theme"
-          className="cursor-pointer"
-        >
-          {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-        </Button>
-      </div>
-      <LanguageSwitcher />
+          <Menu className="size-5" aria-hidden />
+          {t("header.menu")}
+        </button>
       </div>
     </header>
   );

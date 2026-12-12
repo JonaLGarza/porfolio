@@ -1,9 +1,10 @@
+import { useEffect, useRef, type RefObject } from "react";
 import { NavLink } from "react-router-dom";
-import { Moon, Sun, X } from "lucide-react";
-import { useTheme } from "next-themes";
-import { RefObject } from "react";
-import Button from "../../atoms/Button";
+import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { NAV } from "../Header/Header";
+import { LanguageSwitcher } from "../../molecules/LanguageSwitcher/LanguageSwitcher";
+import { ThemeToggle } from "../../molecules/ThemeToggle/ThemeToggle";
 
 type MobileMenuProps = {
   menuOpen: boolean;
@@ -12,64 +13,65 @@ type MobileMenuProps = {
 };
 
 export default function MobileMenu({ menuOpen, menuRef, closeMenu }: MobileMenuProps) {
-  const { resolvedTheme, setTheme } = useTheme();
   const { t } = useTranslation();
-  const links = [
-    { to: "/porfolio", label: t("header.home") },
-    { to: "/porfolio/projects", label: t("header.projects") },
-    { to: "/porfolio/lab", label: t("header.lab") },
-    { to: "/porfolio/contact", label: t("header.contact") },
-  ];
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-  const handleToggleTheme = () => {
-    setTheme(resolvedTheme === "dark" ? "light" : "dark");
-  };
+  useEffect(() => {
+    if (!menuOpen) return;
+    closeRef.current?.focus();
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [menuOpen]);
 
   if (!menuOpen) return null;
 
+  const links = [{ to: "/porfolio", key: "header.home" }, ...NAV];
+
   return (
-    <>
-      <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300" />
-      <div
-        ref={menuRef}
-        className="fixed inset-0 z-50 bg-background/95 backdrop-blur-md p-8 flex flex-col gap-6 text-lg text-muted-foreground transition-transform duration-500 ease-out animate-fade-in-up"
-      >
-        <div className="flex justify-end">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={closeMenu}
-            aria-label="Close Menu"
-          >
-            <X className="size-4 transition-transform duration-300 hover:rotate-90" />
-          </Button>
-        </div>
-
-        <nav className="flex flex-col gap-4">
-          {links.map(({ to, label }, index) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/porfolio"}
-              onClick={closeMenu}
-              className={({ isActive }) =>
-                `transition-opacity transform duration-500 ease-out delay-${index * 100} ${isActive ? "text-primary font-semibold" : "opacity-80 hover:opacity-100"}`
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={handleToggleTheme}
-          aria-label="Toggle Theme"
+    <div
+      id="mobile-menu"
+      ref={menuRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={t("header.menu")}
+      className="fixed inset-0 z-50 flex flex-col bg-background px-5 pb-8 md:hidden"
+    >
+      <div className="flex h-16 items-center justify-end">
+        <button
+          ref={closeRef}
+          type="button"
+          onClick={closeMenu}
+          className="inline-flex h-10 items-center gap-2 rounded-md px-3 font-medium hover:bg-secondary"
         >
-          {resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
-        </Button>
+          <X className="size-5" aria-hidden />
+          {t("header.close")}
+        </button>
       </div>
-    </>
+      <nav aria-label={t("header.nav")}>
+        <ul className="divide-y divide-border border-y border-border">
+          {links.map((item) => (
+            <li key={item.to}>
+              <NavLink
+                to={item.to}
+                end={item.to === "/porfolio"}
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `block py-4 text-2xl tracking-tight ${isActive ? "font-semibold" : "text-muted-foreground"}`
+                }
+              >
+                {t(item.key)}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="mt-auto flex items-center justify-between gap-4">
+        <LanguageSwitcher />
+        <ThemeToggle withLabel />
+      </div>
+    </div>
   );
 }

@@ -1,15 +1,31 @@
-import i18n from 'i18next';
-import { useTranslation } from 'react-i18next';
-import Button from '../../atoms/Button';
+import { useTranslation } from "react-i18next";
 
+const LANGS = [
+  { code: "en", label: "EN", name: "English" },
+  { code: "es", label: "ES", name: "Español" },
+] as const;
+
+/** Two-option segmented control; the active language is announced as pressed. */
 export function LanguageSwitcher() {
-  const changeLanguage = (lng: string) => i18n.changeLanguage(lng);
-  const { t } = useTranslation();
+  const { i18n, t } = useTranslation();
+  const current = i18n.resolvedLanguage?.startsWith("es") ? "es" : "en";
   return (
-    <div className="space-x-2 flex">
-      <p className='self-center mb-1'>{t('language')}</p>
-      <Button className='cursor-pointer' onClick={() => changeLanguage('en')}>🇺🇸 EN</Button>
-      <Button className='cursor-pointer' onClick={() => changeLanguage('es')}>🇲🇽 ES</Button>
+    <div role="group" aria-label={t("header.language")} className="inline-flex rounded-md border border-border p-0.5">
+      {LANGS.map((l) => (
+        <button
+          key={l.code}
+          type="button"
+          lang={l.code}
+          aria-pressed={current === l.code}
+          aria-label={l.name}
+          onClick={() => i18n.changeLanguage(l.code)}
+          className={`h-9 min-w-10 rounded-[5px] px-2 text-sm font-semibold ${
+            current === l.code ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          {l.label}
+        </button>
+      ))}
     </div>
   );
 }
