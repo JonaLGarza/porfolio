@@ -50,7 +50,8 @@
                 "maxNumericValue": 450
               }
             ]
-          }
+          },
+          "aggregationMethod": "median-run"
         },
         {
           "matchingUrlPattern": "^(?!.*/lab/).*$",
@@ -73,7 +74,8 @@
                 "maxNumericValue": 450000
               }
             ]
-          }
+          },
+          "aggregationMethod": "median-run"
         },
         {
           "matchingUrlPattern": ".*/lab/$",
@@ -90,10 +92,10 @@
                 "maxNumericValue": 900000
               }
             ]
-          }
+          },
+          "aggregationMethod": "median-run"
         }
-      ],
-      "aggregationMethod": "median-run"
+      ]
     },
     "upload": {
       "target": "filesystem",
