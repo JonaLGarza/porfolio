@@ -34,7 +34,7 @@ Override endpoints with `VITE_SOLANA_RPC`, `VITE_SOLANA_DEVNET_RPC`, `VITE_ETHER
 
 ## 🔎 SEO and accessibility
 
-- Each route gets its own static HTML at build time (`build/staticRoutes.ts`) with title, description, canonical, Open Graph and `Person` JSON-LD, so GitHub Pages serves HTTP 200 instead of the SPA 404 fallback. `sitemap.xml` and `robots.txt` are generated from the same route list (`src/seo/site.ts`) that `<Seo>` uses at runtime.
+- **Static prerendering:** `yarn build` renders every page in English and Spanish (`/porfolio/es/...`) with React 19 `prerenderToNodeStream` and the React Router static handler (`src/entry-server.tsx`, `scripts/prerender.mjs`). Each page ships its full content, title, description, canonical, `hreflang` alternates, Open Graph and `Person` JSON-LD, and the client hydrates it. `sitemap.xml` (with language alternates) and `robots.txt` come from the same route list (`src/seo/site.ts`) that `<Seo>` uses at runtime.
 - axe-core: 0 WCAG 2.2 AA violations on every route; skip link, landmarks, one H1 per page, `lang` synced with the selected language, reduced-motion support.
 - Full audit with before/after scores and limitations: [docs/AUDIT.md](docs/AUDIT.md).
 
@@ -56,11 +56,13 @@ The app chunk that changes on every deploy went from **179.6 KB to 38.4 KB gzip 
 ## ✅ Testing
 
 ```bash
-yarn test            # Vitest + Testing Library (jsdom), 48 tests
-yarn test:coverage   # with v8 coverage
+yarn test            # Vitest + Testing Library: 84 unit and component tests
+yarn test:coverage   # enforces coverage on src/lib and src/hooks (lines ≥ 95%, branches/functions ≥ 85%)
+yarn build && yarn test:e2e   # Playwright + axe: 67 end-to-end tests on desktop and mobile, against the prerendered build
+npx @lhci/cli autorun          # Lighthouse CI with performance, accessibility, SEO and weight budgets
 ```
 
-Covers the chain registry and address validation (including the official BIP-173/BIP-350 Bitcoin vectors), Hyperliquid market transforms and formatting, transfer schema and transaction building (decoded instruction data), the `usePhantom` / `useEvmWallet` / `useBitcoinWallet` hooks against fake Phantom providers, and the transfer form. CI runs lint, tests and build on every PR.
+Covers the chain registry and address validation (including the official BIP-173/BIP-350 Bitcoin vectors), Hyperliquid market transforms and formatting, transfer schema and transaction building (decoded instruction data), the `usePhantom` / `useEvmWallet` / `useBitcoinWallet` hooks against fake Phantom providers, and the transfer form. CI runs lint, unit tests with coverage thresholds and the build, then end-to-end + axe and Lighthouse CI budgets in parallel, on every PR.
 
 ---
 

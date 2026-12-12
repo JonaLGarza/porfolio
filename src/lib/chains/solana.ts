@@ -1,7 +1,7 @@
-import { Connection, LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";
 import type { ChainAdapter, ChainInfo } from "./types";
-import { SOLANA_RPC } from "../solana";
-import { solanaSlot } from "./heights";
+import { jsonRpc, solanaSlot } from "./heights";
+import { ENDPOINTS } from "./endpoints";
+import { base58Decode } from "../base58";
 
 export const solanaInfo: ChainInfo = {
   id: "solana",
@@ -9,23 +9,21 @@ export const solanaInfo: ChainInfo = {
   family: "solana",
   symbol: "SOL",
   heightLabel: "slot",
-  rpcUrl: SOLANA_RPC,
+  rpcUrl: ENDPOINTS.solana,
   explorerAddress: (a) => `https://solscan.io/account/${a}`,
 };
 
+/** A Solana address is the base58 encoding of a 32-byte public key. */
 export function isValidSolanaAddress(address: string): boolean {
-  try {
-    return new PublicKey(address).toBase58() === address;
-  } catch {
-    return false;
-  }
+  if (address.length < 32 || address.length > 44) return false;
+  return base58Decode(address)?.length === 32;
 }
 
-export function createSolanaAdapter(connection = new Connection(solanaInfo.rpcUrl, "confirmed")): ChainAdapter {
+export function createSolanaAdapter(rpcUrl = solanaInfo.rpcUrl): ChainAdapter {
   return {
     info: solanaInfo,
-    getLatestHeight: () => solanaSlot(solanaInfo.rpcUrl),
-    getBalance: async (address) => (await connection.getBalance(new PublicKey(address))) / LAMPORTS_PER_SOL,
+    getLatestHeight: () => solanaSlot(rpcUrl),
+    getBalance: async (address) => (await jsonRpc<{ value: number }>(rpcUrl, "getBalance", [address])).value / 1e9,
     isValidAddress: isValidSolanaAddress,
   };
 }

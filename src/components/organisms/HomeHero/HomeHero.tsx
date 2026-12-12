@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import { Download, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "../../../hooks/useLocale";
 import { SITE } from "../../../seo/site";
 import LiveChains from "./LiveChains";
 
 export default function HomeHero() {
   const { t } = useTranslation();
+  const { lp } = useLocale();
   return (
     <section className="mx-auto grid w-full max-w-6xl gap-12 px-5 pt-12 pb-16 sm:px-8 md:pt-20 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
       <div>
@@ -42,7 +44,7 @@ export default function HomeHero() {
             {t("cta.email")}
           </a>
           <Link
-            to="/porfolio/lab"
+            to={lp("/porfolio/lab")}
             className="inline-flex h-12 items-center rounded-lg border border-input px-5 font-semibold hover:bg-secondary"
           >
             {t("cta.lab")}

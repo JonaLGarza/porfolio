@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { shortenAddress, toHex } from "../solana";
+import { shortenAddress, toHex } from "../phantom";
 
 describe("solana helpers", () => {
   it("shortens addresses keeping both ends", () => {

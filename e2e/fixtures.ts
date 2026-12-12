@@ -1,0 +1,30 @@
+import { test as base, expect } from "@playwright/test";
+
+/** Blocks third-party requests (RPCs, market APIs) so tests are fast and deterministic. */
+export const test = base.extend<{ consoleErrors: string[] }>({
+  page: async ({ page }, use) => {
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await use(page);
+  },
+  consoleErrors: async ({ page }, use) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => {
+      // Aborted third-party requests are expected here; anything else is a real error.
+      if (m.type() === "error" && !/Failed to load resource|ERR_FAILED|fetch/i.test(m.text())) errors.push(m.text());
+    });
+    await use(errors);
+  },
+});
+export { expect };
+
+export const PAGES = [
+  { path: "", h1: /trustworthy React interfaces/, lang: "en" },
+  { path: "projects/", h1: /^Projects$/, lang: "en" },
+  { path: "lab/", h1: /^Web3 Lab$/, lang: "en" },
+  { path: "contact/", h1: /talk about your team/, lang: "en" },
+  { path: "es/", h1: /Interfaces en React/, lang: "es" },
+  { path: "es/projects/", h1: /^Proyectos$/, lang: "es" },
+  { path: "es/lab/", h1: /^Laboratorio Web3$/, lang: "es" },
+  { path: "es/contact/", h1: /Hablemos de tu equipo/, lang: "es" },
+];

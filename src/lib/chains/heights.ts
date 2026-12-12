@@ -3,7 +3,7 @@
  * home page's live panel and the Lab adapters. Keeping them out of ethers and
  * @solana/web3.js means the home page streams 7 chains without loading either.
  */
-async function jsonRpc<T>(url: string, method: string, params: unknown[] = []): Promise<T> {
+export async function jsonRpc<T>(url: string, method: string, params: unknown[] = []): Promise<T> {
   const res = await fetch(url, {
     method: "POST",
     headers: { "content-type": "application/json" },

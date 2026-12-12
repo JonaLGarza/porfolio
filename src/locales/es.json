@@ -320,7 +320,8 @@
             "oi": "Open interest",
             "volume": "Volumen 24h",
             "chart_label": "Precio mark de {{coin}}, últimas 24 horas, velas de 15 minutos",
-            "source": "Datos: API pública de Hyperliquid. Solo lectura, no es asesoría financiera."
+            "source": "Datos: API pública de Hyperliquid. Solo lectura, no es asesoría financiera.",
+            "chart_keys": "Usa las flechas izquierda y derecha para leer los precios; Inicio y Fin saltan al principio y al final."
         },
         "bitcoin": {
             "title": "Wallet Bitcoin de Phantom",

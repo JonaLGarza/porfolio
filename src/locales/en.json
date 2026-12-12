@@ -320,7 +320,8 @@
             "oi": "Open interest",
             "volume": "24h volume",
             "chart_label": "{{coin}} mark price, last 24 hours, 15-minute candles",
-            "source": "Data: Hyperliquid public info API. Read-only, not financial advice."
+            "source": "Data: Hyperliquid public info API. Read-only, not financial advice.",
+            "chart_keys": "Use the left and right arrow keys to read prices; Home and End jump to the start and end."
         },
         "bitcoin": {
             "title": "Phantom Bitcoin wallet",

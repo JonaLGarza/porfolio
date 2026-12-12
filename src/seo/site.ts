@@ -15,13 +15,19 @@ export const SITE = {
   sameAs: ["https://github.com/JonaLGarza", "https://www.linkedin.com/in/jonathanlgarza"],
 } as const;
 
-export interface RouteMeta {
-  /** Path relative to the base, "" for home. */
-  path: "" | "projects" | "lab" | "contact";
+import type { Lang } from "../lib/locale";
+
+interface Copy {
   title: string;
   description: string;
-  /** Short summary rendered inside <noscript> for crawlers and no-JS readers. */
+}
+
+export interface RouteMeta extends Copy {
+  /** Path relative to the base, "" for home. */
+  path: "" | "projects" | "lab" | "contact";
+  /** Short plain-text summary of the page. */
   summary: string;
+  es: Copy;
 }
 
 export const ROUTES: RouteMeta[] = [
@@ -32,6 +38,11 @@ export const ROUTES: RouteMeta[] = [
       "Senior frontend engineer with 9+ years in React and TypeScript. Former startup CTO, now building enterprise Next.js apps and a live Phantom wallet lab across 7 blockchains.",
     summary:
       "Jonathan Arturo López de la Garza is a senior frontend engineer based in Saltillo, Mexico, working remotely. 9+ years with React and TypeScript, former startup CTO, currently a senior full-stack developer at AMALGA Group / Codal for Waste Management.",
+    es: {
+      title: "Jonathan López — Ingeniero Frontend Senior (React, TypeScript, Web3)",
+      description:
+        "Ingeniero frontend senior con más de 9 años en React y TypeScript. Ex-CTO de startup; hoy desarrolla apps empresariales en Next.js y un laboratorio en vivo con la wallet Phantom en 7 blockchains.",
+    },
   },
   {
     path: "projects",
@@ -39,6 +50,11 @@ export const ROUTES: RouteMeta[] = [
     description:
       "Selected work: a Phantom Web3 lab across 7 networks, a smart-contract real-estate platform, enterprise Next.js apps for Waste Management, design systems and a PWA revamp that lifted retention 53%.",
     summary: "Projects by Jonathan López: Web3, design systems, enterprise React and Next.js, performance work.",
+    es: {
+      title: "Proyectos — Jonathan López",
+      description:
+        "Trabajo destacado: un laboratorio Web3 con Phantom en 7 redes, una plataforma inmobiliaria con smart contracts, apps en Next.js para Waste Management, sistemas de diseño y una PWA que aumentó la retención un 53%.",
+    },
   },
   {
     path: "lab",
@@ -47,6 +63,11 @@ export const ROUTES: RouteMeta[] = [
       "Live Phantom integrations built with React Query: Solana, Bitcoin and five EVM chains behind one adapter interface, Hyperliquid perp markets, and devnet SOL transfers with optimistic UI.",
     summary:
       "A working Web3 lab: Phantom wallet connections on Solana, Bitcoin, Ethereum, Base, Polygon, BNB Chain and HyperEVM, live Hyperliquid perpetual markets and devnet SOL transfers.",
+    es: {
+      title: "Laboratorio Web3 — wallet Phantom, mercados de perpetuos y 7 cadenas | Jonathan López",
+      description:
+        "Integraciones en vivo con Phantom hechas con React Query: Solana, Bitcoin y cinco cadenas EVM detrás de una interfaz de adaptadores, mercados de perpetuos de Hyperliquid y transferencias de SOL en devnet con UI optimista.",
+    },
   },
   {
     path: "contact",
@@ -54,10 +75,21 @@ export const ROUTES: RouteMeta[] = [
     description:
       "Open to senior frontend and Web3 roles on remote teams. Email jonathanlgarza@outlook.com, or find Jonathan on LinkedIn and GitHub.",
     summary: "Contact Jonathan López by email at jonathanlgarza@outlook.com, on LinkedIn or on GitHub.",
+    es: {
+      title: "Contacto — Jonathan López, Ingeniero Frontend Senior",
+      description:
+        "Disponible para roles senior de frontend y Web3 en equipos remotos. Escribe a jonathanlgarza@outlook.com o encuentra a Jonathan en LinkedIn y GitHub.",
+    },
   },
 ];
 
-export const absoluteUrl = (path: string) => `${SITE.origin}${SITE.base}${path ? `${path}/` : ""}`;
+export const absoluteUrl = (path: string, lang: Lang = "en") =>
+  `${SITE.origin}${SITE.base}${lang === "es" ? "es/" : ""}${path ? `${path}/` : ""}`;
+
+export const metaFor = (path: RouteMeta["path"], lang: Lang): Copy => {
+  const route = ROUTES.find((r) => r.path === path)!;
+  return lang === "es" ? route.es : { title: route.title, description: route.description };
+};
 
 export const personJsonLd = () => ({
   "@context": "https://schema.org",
@@ -72,6 +104,7 @@ export const personJsonLd = () => ({
   worksFor: { "@type": "Organization", name: "AMALGA Group / Codal" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Tecnológica de Coahuila" },
   knowsLanguage: ["es", "en"],
+  description: "Senior frontend engineer specialized in React, TypeScript and Web3.",
   knowsAbout: ["React", "TypeScript", "Next.js", "React Query", "Solana", "Web3", "Design systems"],
   sameAs: SITE.sameAs,
 });

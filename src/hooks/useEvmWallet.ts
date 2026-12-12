@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { BrowserProvider, verifyMessage } from "ethers";
-import { getPhantomEvmProvider } from "../lib/solana";
+import { getPhantomEvmProvider } from "../lib/phantom";
 import { toHexChainId } from "../lib/chains";
 
 type Status = "unavailable" | "disconnected" | "connecting" | "connected";
@@ -10,11 +10,19 @@ type Status = "unavailable" | "disconnected" | "connecting" | "connected";
  * switching and personal_sign, kept in sync with events from the extension.
  */
 export function useEvmWallet() {
-  const provider = getPhantomEvmProvider();
+  // Detected after mount: the injected provider does not exist during prerendering.
+  const [provider, setProvider] = useState<ReturnType<typeof getPhantomEvmProvider>>(undefined);
   const [address, setAddress] = useState<string | null>(null);
   const [chainId, setChainId] = useState<number | null>(null);
-  const [status, setStatus] = useState<Status>(provider ? "disconnected" : "unavailable");
+  const [status, setStatus] = useState<Status>("unavailable");
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const detected = getPhantomEvmProvider();
+    if (!detected) return;
+    setProvider(detected);
+    setStatus("disconnected");
+  }, []);
 
   useEffect(() => {
     if (!provider) return;

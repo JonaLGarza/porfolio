@@ -1,6 +1,6 @@
 import { Activity, ExternalLink, Layers, LogOut, PenLine, Timer, Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import Button from "../../atoms/Button";
+import { Button } from "../../ui/button";
 import { usePhantom } from "../../../hooks/usePhantom";
 import {
   useNetworkStats,
@@ -8,13 +8,14 @@ import {
   useSignMessage,
   useSolBalance,
 } from "../../../hooks/useSolanaQueries";
-import { shortenAddress, toHex } from "../../../lib/solana";
+import { shortenAddress, toHex } from "../../../lib/phantom";
 import { card } from "./card";
 import { lazy, Suspense } from "react";
 
 // ethers.js only loads with the multi-chain section.
 const MultiChainPanel = lazy(() => import("./MultiChainPanel"));
-import DevnetTransferPanel from "./DevnetTransferPanel";
+// @solana/web3.js is only needed to build and send transactions.
+const DevnetTransferPanel = lazy(() => import("./DevnetTransferPanel"));
 import MarketsPanel from "./MarketsPanel";
 const nf = new Intl.NumberFormat();
 
@@ -213,7 +214,9 @@ export default function Web3Lab() {
       </Section>
       <Section id="lab-devnet" title={t("web3lab.sections.devnet")} intro={t("web3lab.sections.devnet_intro")}>
         <div className="max-w-xl">
-          <DevnetTransferPanel phantom={phantom} />
+          <Suspense fallback={<div className="h-80 rounded-xl border border-border" aria-busy="true" />}>
+            <DevnetTransferPanel phantom={phantom} />
+          </Suspense>
         </div>
       </Section>
       <p className="mt-16 text-sm text-muted-foreground">

@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useLocale } from "../../../hooks/useLocale";
 import { Monogram } from "../../atoms/Monogram/Monogram";
 import { LanguageSwitcher } from "../../molecules/LanguageSwitcher/LanguageSwitcher";
 import { ThemeToggle } from "../../molecules/ThemeToggle/ThemeToggle";
@@ -19,10 +20,11 @@ export const NAV = [
 
 export default function Header({ menuOpen, toggleMenu }: HeaderProps) {
   const { t } = useTranslation();
+  const { lp } = useLocale();
   return (
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-5 sm:px-8">
-        <Link to="/porfolio" className="flex items-center gap-2.5 rounded-md font-semibold tracking-tight">
+        <Link to={lp("/porfolio")} className="flex items-center gap-2.5 rounded-md font-semibold tracking-tight">
           <Monogram className="size-8" />
           <span className="text-[1.0625rem]">Jonathan López</span>
         </Link>
@@ -32,7 +34,7 @@ export default function Header({ menuOpen, toggleMenu }: HeaderProps) {
             {NAV.map((item) => (
               <li key={item.to}>
                 <NavLink
-                  to={item.to}
+                  to={lp(item.to)}
                   className={({ isActive }) =>
                     `inline-flex h-10 items-center rounded-md px-3 text-[0.9375rem] ${
                       isActive ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground"

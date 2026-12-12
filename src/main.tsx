@@ -14,7 +14,8 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 2, refetchOnWindowFocus: false } },
 });
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const container = document.getElementById("root")!;
+const app = (
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <HelmetProvider>
@@ -25,5 +26,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         </ThemeProvider>
       </HelmetProvider>
     </QueryClientProvider>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+// Prerendered pages hydrate; the 404 fallback (any unknown URL) renders fresh.
+if (container.dataset.ssr === "page") ReactDOM.hydrateRoot(container, app);
+else ReactDOM.createRoot(container).render(app);
