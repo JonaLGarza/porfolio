@@ -35,21 +35,22 @@ jobs:
   e2e:
     name: End-to-end + accessibility (Playwright, axe)
     needs: checks
-    # Pinned: Playwright 1.52 does not support ubuntu-latest (26.04) yet.
     runs-on: ubuntu-24.04
+    # Official image: browsers and system deps preinstalled, pinned to the @playwright/test version.
+    container:
+      image: mcr.microsoft.com/playwright:v1.52.0-noble
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 'lts/*'
-          cache: 'yarn'
+      - run: npm install -g yarn@1.22.22
       - run: yarn install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist
-      - run: npx playwright install --with-deps chromium
       - run: yarn test:e2e
+        env:
+          HOME: /root
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -61,6 +62,7 @@ jobs:
     name: Lighthouse CI budgets
     needs: checks
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
