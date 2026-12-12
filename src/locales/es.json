@@ -141,6 +141,22 @@
                 ]
             },
             {
+                "name": "Backend",
+                "items": [
+                    "Node.js",
+                    "NestJS",
+                    "Express",
+                    "Python",
+                    "Django",
+                    "REST APIs",
+                    "WebSockets",
+                    "FastAPI",
+                    ".NET Core",
+                    "PostgreSQL",
+                    "MongoDB"
+                ]
+            },
+            {
                 "name": "Web3",
                 "items": [
                     "Solana web3.js",
@@ -166,20 +182,6 @@
                     "Zod",
                     "GitHub Actions",
                     "Docker"
-                ]
-            },
-            {
-                "name": "Backend",
-                "items": [
-                    "Node.js",
-                    "NestJS",
-                    "Express",
-                    "Python",
-                    "Django",
-                    "FastAPI",
-                    ".NET Core",
-                    "PostgreSQL",
-                    "MongoDB"
                 ]
             },
             {
@@ -339,7 +341,7 @@
         "items": [
             {
                 "title": "Features de principio a fin",
-                "body": "De los requerimientos a producción: seis apps desde cero en ArteDigital y hoy features en un monorepo pnpm/Turborepo para Waste Management. React, TypeScript, React Query, Next.js."
+                "body": "De los requerimientos a producción, de la UI a la API: seis apps desde cero en ArteDigital, endpoints de pruebas A/B y SSO, y hoy features en un monorepo pnpm/Turborepo para Waste Management. React, TypeScript, Next.js, NestJS, FastAPI."
             },
             {
                 "title": "Nuevas cadenas y productos",
@@ -427,7 +429,7 @@
     ],
     "contact": {
         "heading": "Hablemos de tu equipo",
-        "body": "Busco un rol senior de frontend o Web3 en un equipo remoto. El correo es la forma más rápida de contactarme.",
+        "body": "Busco un rol senior full-stack o de frontend en un equipo remoto. El correo es la forma más rápida de contactarme.",
         "email_label": "Correo",
         "copy": "Copiar correo",
         "copied": "Copiado",
@@ -438,9 +440,9 @@
         "resume": "Currículum"
     },
     "hero": {
-        "status": "Disponible para roles senior de frontend y Web3, remoto",
-        "title": "Interfaces en React rápidas y confiables para wallets, mercados y equipos empresariales.",
-        "lead": "Ingeniero frontend senior con más de 9 años en React y TypeScript. Ex-CTO de startup; hoy desarrollo apps en Next.js para Waste Management. Mi trabajo aumentó un 53% la retención de una PWA y redujo un 45% el código de UI duplicado."
+        "status": "Disponible para roles senior full-stack y de frontend, remoto",
+        "title": "Construyo productos web rápidos y confiables, de la interfaz a la API.",
+        "lead": "Ingeniero full-stack senior con más de 9 años construyendo frontends en React y TypeScript y backends en Node.js, NestJS, Python y .NET. Ex-CTO de startup; hoy desarrollo apps en Next.js para Waste Management. Mi trabajo aumentó un 53% la retención de una PWA y redujo un 45% el código de UI duplicado."
     },
     "cta": {
         "email": "Escríbeme",
@@ -463,7 +465,7 @@
         "unit": "Unidad"
     },
     "footer": {
-        "role": "Ingeniero frontend senior en Saltillo, México, trabajando de forma remota.",
+        "role": "Ingeniero full-stack senior en Saltillo, México, trabajando de forma remota.",
         "site": "Sitio",
         "elsewhere": "En otros sitios",
         "built": "Hecho con React, TypeScript y Vite.",

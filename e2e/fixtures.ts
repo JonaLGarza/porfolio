@@ -19,11 +19,11 @@ export const test = base.extend<{ consoleErrors: string[] }>({
 export { expect };
 
 export const PAGES = [
-  { path: "", h1: /trustworthy React interfaces/, lang: "en" },
+  { path: "", h1: /trustworthy web products, from interface to API/, lang: "en" },
   { path: "projects/", h1: /^Projects$/, lang: "en" },
   { path: "lab/", h1: /^Web3 Lab$/, lang: "en" },
   { path: "contact/", h1: /talk about your team/, lang: "en" },
-  { path: "es/", h1: /Interfaces en React/, lang: "es" },
+  { path: "es/", h1: /de la interfaz a la API/, lang: "es" },
   { path: "es/projects/", h1: /^Proyectos$/, lang: "es" },
   { path: "es/lab/", h1: /^Laboratorio Web3$/, lang: "es" },
   { path: "es/contact/", h1: /Hablemos de tu equipo/, lang: "es" },

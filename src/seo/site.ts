@@ -8,7 +8,7 @@ export const SITE = {
   base: "/porfolio/",
   name: "Jonathan López",
   fullName: "Jonathan Arturo López de la Garza",
-  jobTitle: "Senior Frontend Engineer",
+  jobTitle: "Senior Full-Stack Engineer",
   email: "jonathanlgarza@outlook.com",
   locale: "en_US",
   ogImage: "og.png",
@@ -33,15 +33,15 @@ export interface RouteMeta extends Copy {
 export const ROUTES: RouteMeta[] = [
   {
     path: "",
-    title: "Jonathan López — Senior Frontend Engineer (React, TypeScript, Web3)",
+    title: "Jonathan López — Senior Full-Stack Engineer (React, TypeScript, Node.js, Web3)",
     description:
-      "Senior frontend engineer with 9+ years in React and TypeScript. Former startup CTO, now building enterprise Next.js apps and a live Phantom wallet lab across 7 blockchains.",
+      "Senior full-stack engineer with 9+ years in React, TypeScript, Node.js and Python. Former startup CTO, now building enterprise Next.js apps and a live Phantom wallet lab across 7 blockchains.",
     summary:
-      "Jonathan Arturo López de la Garza is a senior frontend engineer based in Saltillo, Mexico, working remotely. 9+ years with React and TypeScript, former startup CTO, currently a senior full-stack developer at AMALGA Group / Codal for Waste Management.",
+      "Jonathan Arturo López de la Garza is a senior full-stack engineer based in Saltillo, Mexico, working remotely. 9+ years with React, TypeScript, Node.js and Python, former startup CTO, currently a senior full-stack developer at AMALGA Group / Codal for Waste Management.",
     es: {
-      title: "Jonathan López — Ingeniero Frontend Senior (React, TypeScript, Web3)",
+      title: "Jonathan López — Ingeniero Full-Stack Senior (React, TypeScript, Node.js, Web3)",
       description:
-        "Ingeniero frontend senior con más de 9 años en React y TypeScript. Ex-CTO de startup; hoy desarrolla apps empresariales en Next.js y un laboratorio en vivo con la wallet Phantom en 7 blockchains.",
+        "Ingeniero full-stack senior con más de 9 años en React, TypeScript, Node.js y Python. Ex-CTO de startup; hoy desarrolla apps empresariales en Next.js y un laboratorio en vivo con la wallet Phantom en 7 blockchains.",
     },
   },
   {
@@ -71,14 +71,14 @@ export const ROUTES: RouteMeta[] = [
   },
   {
     path: "contact",
-    title: "Contact — Jonathan López, Senior Frontend Engineer",
+    title: "Contact — Jonathan López, Senior Full-Stack Engineer",
     description:
-      "Open to senior frontend and Web3 roles on remote teams. Email jonathanlgarza@outlook.com, or find Jonathan on LinkedIn and GitHub.",
+      "Open to senior full-stack, frontend and Web3 roles on remote teams. Email jonathanlgarza@outlook.com, or find Jonathan on LinkedIn and GitHub.",
     summary: "Contact Jonathan López by email at jonathanlgarza@outlook.com, on LinkedIn or on GitHub.",
     es: {
-      title: "Contacto — Jonathan López, Ingeniero Frontend Senior",
+      title: "Contacto — Jonathan López, Ingeniero Full-Stack Senior",
       description:
-        "Disponible para roles senior de frontend y Web3 en equipos remotos. Escribe a jonathanlgarza@outlook.com o encuentra a Jonathan en LinkedIn y GitHub.",
+        "Disponible para roles senior full-stack, de frontend y Web3 en equipos remotos. Escribe a jonathanlgarza@outlook.com o encuentra a Jonathan en LinkedIn y GitHub.",
     },
   },
 ];
@@ -104,7 +104,7 @@ export const personJsonLd = () => ({
   worksFor: { "@type": "Organization", name: "AMALGA Group / Codal" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Tecnológica de Coahuila" },
   knowsLanguage: ["es", "en"],
-  description: "Senior frontend engineer specialized in React, TypeScript and Web3.",
-  knowsAbout: ["React", "TypeScript", "Next.js", "React Query", "Solana", "Web3", "Design systems"],
+  description: "Senior full-stack engineer specialized in React, TypeScript, Node.js and Web3.",
+  knowsAbout: ["React", "TypeScript", "Next.js", "React Query", "Node.js", "NestJS", "Python", "FastAPI", "Solana", "Web3", "Design systems"],
   sameAs: SITE.sameAs,
 });
