@@ -37,7 +37,7 @@ export const ROUTES: RouteMeta[] = [
     description:
       "Senior full-stack engineer with 9+ years in React, TypeScript, Node.js and Python. Former startup CTO, now building enterprise Next.js apps and a live Phantom wallet lab across 7 blockchains.",
     summary:
-      "Jonathan Arturo López de la Garza is a senior full-stack engineer based in Saltillo, Mexico, working remotely. 9+ years with React, TypeScript, Node.js and Python, former startup CTO, currently a senior full-stack developer at AMALGA Group / Codal for Waste Management.",
+      "Jonathan Arturo López de la Garza is a senior full-stack engineer based in Saltillo, Mexico, working remotely. 9+ years with React, TypeScript, Node.js and Python, former startup CTO, currently a senior full-stack developer at AMALGA Group / Codal, building the customer platform of a Fortune 500 company.",
     es: {
       title: "Jonathan López — Ingeniero Full-Stack Senior (React, TypeScript, Node.js, Web3)",
       description:
@@ -48,12 +48,12 @@ export const ROUTES: RouteMeta[] = [
     path: "projects",
     title: "Projects — Jonathan López",
     description:
-      "Selected work: a Phantom Web3 lab across 7 networks, a smart-contract real-estate platform, enterprise Next.js apps for Waste Management, design systems and a PWA revamp that lifted retention 53%.",
+      "Selected work: a Phantom Web3 lab across 7 networks, a smart-contract real-estate platform, a Fortune 500 customer platform in Next.js, design systems and a PWA revamp that lifted retention 53%.",
     summary: "Projects by Jonathan López: Web3, design systems, enterprise React and Next.js, performance work.",
     es: {
       title: "Proyectos — Jonathan López",
       description:
-        "Trabajo destacado: un laboratorio Web3 con Phantom en 7 redes, una plataforma inmobiliaria con smart contracts, apps en Next.js para Waste Management, sistemas de diseño y una PWA que aumentó la retención un 53%.",
+        "Trabajo destacado: un laboratorio Web3 con Phantom en 7 redes, una plataforma inmobiliaria con smart contracts, la plataforma de clientes de una empresa Fortune 500 en Next.js, sistemas de diseño y una PWA que aumentó la retención un 53%.",
     },
   },
   {
