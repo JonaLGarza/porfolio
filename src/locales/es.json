@@ -53,13 +53,13 @@
                 ]
             },
             {
-                "title": "Plataforma web de Waste Management",
-                "description": "AMALGA / Codal: apps empresariales en React y Next.js dentro de un monorepo pnpm/Turborepo con paquetes de UI compartidos, Sanity CMS y funciones basadas en ubicación.",
+                "title": "Plataforma de clientes Fortune 500",
+                "description": "AMALGA / Codal: autor principal de la app de contenido y del CMS en una reconstrucción con Next.js 16 y Sanity. Sistema de diseño, flujos de compra, buscador de instalaciones en EE. UU. y Canadá y un mapa nacional, con 243 pull requests mergeados y 402 archivos de pruebas.",
                 "tags": [
                     "Next.js",
                     "TypeScript",
-                    "Turborepo",
-                    "Sanity"
+                    "Sanity",
+                    "MapLibre"
                 ]
             },
             {
@@ -341,7 +341,7 @@
         "items": [
             {
                 "title": "Features de principio a fin",
-                "body": "De los requerimientos a producción, de la UI a la API: seis apps desde cero en ArteDigital, endpoints de pruebas A/B y SSO, y hoy features en un monorepo pnpm/Turborepo para Waste Management. React, TypeScript, Next.js, NestJS, FastAPI."
+                "body": "De los requerimientos a producción, de la UI a la API: seis apps desde cero en ArteDigital, endpoints de pruebas A/B y SSO, y hoy flujos de compra, route handlers y caché en la plataforma de clientes de una empresa Fortune 500. React, TypeScript, Next.js, NestJS, FastAPI."
             },
             {
                 "title": "Nuevas cadenas y productos",
@@ -361,12 +361,13 @@
         {
             "year": "2025 – Presente",
             "title": "Desarrollador Full-Stack Senior",
-            "company": "AMALGA Group / Codal, para el cliente Waste Management",
+            "company": "AMALGA Group / Codal, para una empresa Fortune 500 de servicios ambientales y de residuos",
             "type": "work",
             "bullets": [
-                "Desarrollo y mantengo apps empresariales en React y Next.js con TypeScript en un monorepo pnpm/Turborepo con paquetes de UI compartidos y Sanity CMS.",
-                "Me hago cargo de la implementación y troubleshooting de features; colaboro con equipos internacionales de producto, ingeniería y QA.",
-                "Entrego componentes y tokens del sistema de diseño, además de funciones basadas en ubicación que combinan mapas, APIs y datos de instalaciones."
+                "Autor principal de la app de contenido y del CMS en la reconstrucción del sitio de clientes con Next.js 16, React 19 y Sanity: 243 pull requests mergeados y 882 revisiones de pull requests en 2026.",
+                "Construí el sistema de diseño y el page builder del CMS, y después los flujos de compra residencial, comercial y roll-off: reglas de calendario, outages, precios y payloads de carrito que acepta el sistema de facturación existente.",
+                "Entregué un buscador de instalaciones para EE. UU. y Canadá y un mapa nacional de ubicaciones de servicio (MapLibre, clustering, teclado y lector de pantalla), con route handlers en servidor, caché compartido y deduplicación de requests.",
+                "Corregí la accesibilidad de formularios de cuenta, mapas y controles de compra, localicé en inglés, español y francés para EE. UU. y Canadá, y agregué 402 archivos de pruebas junto al código."
             ]
         },
         {
@@ -442,7 +443,7 @@
     "hero": {
         "status": "Disponible para roles senior full-stack y de frontend, remoto",
         "title": "Construyo productos web rápidos y confiables, de la interfaz a la API.",
-        "lead": "Ingeniero full-stack senior con más de 9 años construyendo frontends en React y TypeScript y backends en Node.js, NestJS, Python y .NET. Ex-CTO de startup; hoy desarrollo apps en Next.js para Waste Management. Mi trabajo aumentó un 53% la retención de una PWA y redujo un 45% el código de UI duplicado."
+        "lead": "Ingeniero full-stack senior con más de 9 años construyendo frontends en React y TypeScript y backends en Node.js, NestJS, Python y .NET. Ex-CTO de startup; hoy soy autor principal de la plataforma de clientes de una empresa Fortune 500 en Next.js. Mi trabajo aumentó un 53% la retención de una PWA y redujo un 45% el código de UI duplicado."
     },
     "cta": {
         "email": "Escríbeme",

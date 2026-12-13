@@ -53,13 +53,13 @@
                 ]
             },
             {
-                "title": "Waste Management web platform",
-                "description": "AMALGA / Codal: enterprise React and Next.js apps in a pnpm/Turborepo monorepo with shared UI packages, Sanity CMS and location-based features.",
+                "title": "Fortune 500 customer platform",
+                "description": "AMALGA / Codal: primary author of the content app and CMS in a Next.js 16 and Sanity rebuild. Design system, purchase flows, a US/Canada facility finder and a national map, with 243 merged pull requests and 402 test files.",
                 "tags": [
                     "Next.js",
                     "TypeScript",
-                    "Turborepo",
-                    "Sanity"
+                    "Sanity",
+                    "MapLibre"
                 ]
             },
             {
@@ -341,7 +341,7 @@
         "items": [
             {
                 "title": "Own features end to end",
-                "body": "From requirements to production, UI to API: six apps built from scratch at ArteDigital, A/B testing endpoints and SSO, and today features across a pnpm/Turborepo monorepo for Waste Management. React, TypeScript, Next.js, NestJS, FastAPI."
+                "body": "From requirements to production, UI to API: six apps built from scratch at ArteDigital, A/B testing endpoints and SSO, and today purchase flows, route handlers and caching on a Fortune 500 customer platform. React, TypeScript, Next.js, NestJS, FastAPI."
             },
             {
                 "title": "Launch new chains and products",
@@ -361,12 +361,13 @@
         {
             "year": "2025 – Present",
             "title": "Senior Full-Stack Developer",
-            "company": "AMALGA Group / Codal, for client Waste Management",
+            "company": "AMALGA Group / Codal, for a Fortune 500 waste and environmental services company",
             "type": "work",
             "bullets": [
-                "Build and maintain enterprise React and Next.js apps in TypeScript across a pnpm/Turborepo monorepo with shared UI packages and Sanity CMS.",
-                "Own feature implementation and troubleshooting; collaborate with international product, engineering and QA teams.",
-                "Ship design-system components and tokens plus location-based features that combine maps, APIs and facility data."
+                "Primary author of the content app and CMS on a Next.js 16, React 19 and Sanity rebuild of the client's customer site: 243 merged pull requests and 882 pull-request reviews in 2026.",
+                "Built the design system and CMS page builder, then the residential, commercial and roll-off purchase flows: scheduling rules, outages, pricing and cart payloads that the existing billing system accepts.",
+                "Shipped a US/Canada facility finder and a national service-location map (MapLibre, clustering, keyboard and screen-reader support), with server route handlers, shared caching and request dedupe.",
+                "Fixed accessibility across account forms, maps and purchase controls, localized for US and Canadian English, Spanish and French, and added 402 test files beside the feature code."
             ]
         },
         {
@@ -442,7 +443,7 @@
     "hero": {
         "status": "Open to senior full-stack and frontend roles, remote",
         "title": "I build fast, trustworthy web products, from interface to API.",
-        "lead": "Senior full-stack engineer with 9+ years shipping React and TypeScript front ends and Node.js, NestJS, Python and .NET back ends. Former startup CTO, now building Next.js apps for Waste Management. My work lifted a PWA's retention by 53% and cut duplicated UI code by 45%."
+        "lead": "Senior full-stack engineer with 9+ years shipping React and TypeScript front ends and Node.js, NestJS, Python and .NET back ends. Former startup CTO, now the primary author of a Fortune 500 customer platform in Next.js. My work lifted a PWA's retention by 53% and cut duplicated UI code by 45%."
     },
     "cta": {
         "email": "Email me",
