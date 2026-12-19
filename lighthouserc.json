@@ -15,6 +15,12 @@
         "chromeFlags": "--no-sandbox --headless=new",
         "skipAudits": [
           "errors-in-console"
+        ],
+        "blockedUrlPatterns": [
+          "*://*.publicnode.com/*",
+          "*://api.hyperliquid.xyz/*",
+          "*://mempool.space/*",
+          "*://*.solana.com/*"
         ]
       }
     },

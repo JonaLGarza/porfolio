@@ -32,7 +32,7 @@ function ChainHeights() {
               <td className="py-2 text-xs text-muted-foreground">{t(`web3lab.multichain.${info.heightLabel}`)}</td>
               <td className="py-2 text-right font-mono tabular-nums">
                 {isError ? (
-                  <span className="text-red-500">{t("web3lab.network.error")}</span>
+                  <span className="text-red-700 dark:text-red-400">{t("web3lab.network.error")}</span>
                 ) : isPending ? (
                   "…"
                 ) : (
@@ -73,7 +73,7 @@ function EvmWallet() {
           <Wallet className="size-4" />
           {status === "connecting" ? t("web3lab.wallet.connecting") : t("web3lab.multichain.connect")}
         </Button>
-        {error && <p className="text-xs text-red-500 mt-3">{error}</p>}
+        {error && <p className="text-xs text-red-700 dark:text-red-400 mt-3">{error}</p>}
       </div>
     );
   }
@@ -125,7 +125,7 @@ function EvmWallet() {
             </Button>
           ))}
         </div>
-        {error && <p className="text-xs text-red-500">{error}</p>}
+        {error && <p className="text-xs text-red-700 dark:text-red-400">{error}</p>}
 
         <div className="pt-2 border-t border-border">
           <Button variant="secondary" size="sm" onClick={onSign}>
@@ -136,13 +136,13 @@ function EvmWallet() {
               {result.verified ? (
                 <CheckCircle2 className="size-3 text-signal" />
               ) : (
-                <XCircle className="size-3 text-red-500" />
+                <XCircle className="size-3 text-red-700 dark:text-red-400" />
               )}
               {result.verified ? t("web3lab.multichain.verified") : t("web3lab.multichain.not_verified")}
               <span className="font-mono text-muted-foreground truncate">{result.signature.slice(0, 22)}…</span>
             </p>
           )}
-          {signError && <p className="mt-2 text-xs text-red-500">{signError}</p>}
+          {signError && <p className="mt-2 text-xs text-red-700 dark:text-red-400">{signError}</p>}
         </div>
       </div>
     </div>
@@ -174,7 +174,7 @@ function BitcoinWallet() {
           <Wallet className="size-4" />
           {status === "connecting" ? t("web3lab.wallet.connecting") : t("web3lab.bitcoin.connect")}
         </Button>
-        {error && <p className="text-xs text-red-500 mt-3">{error}</p>}
+        {error && <p className="text-xs text-red-700 dark:text-red-400 mt-3">{error}</p>}
       </div>
     );
   }
@@ -224,7 +224,7 @@ function BitcoinWallet() {
               BIP-322: {signature.slice(0, 48)}…
             </p>
           )}
-          {signError && <p className="mt-2 text-xs text-red-500">{signError}</p>}
+          {signError && <p className="mt-2 text-xs text-red-700 dark:text-red-400">{signError}</p>}
         </div>
       </div>
     </div>
