@@ -54,7 +54,7 @@ export default function MarketsPanel() {
         keyboardHint={t("web3lab.markets.chart_keys")}
         dimmed={candles.isPlaceholderData}
       />
-      {candles.isError && <p className="text-xs text-red-500 mt-2">{t("web3lab.network.error")}</p>}
+      {candles.isError && <p className="text-xs text-red-700 dark:text-red-400 mt-2">{t("web3lab.network.error")}</p>}
 
       <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label={t("web3lab.markets.title")}>
         <table className="w-full text-sm">

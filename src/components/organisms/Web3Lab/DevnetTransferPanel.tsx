@@ -79,7 +79,7 @@ export default function DevnetTransferPanel({ phantom }: { phantom: ReturnType<t
         <Droplets className="size-4" />
         {airdrop.isPending ? t("web3lab.devnet.airdropping") : t("web3lab.devnet.airdrop")}
       </Button>
-      {airdrop.isError && <p className="text-xs text-red-500 mt-2">{t("web3lab.devnet.airdrop_error")}</p>}
+      {airdrop.isError && <p className="text-xs text-red-700 dark:text-red-400 mt-2">{t("web3lab.devnet.airdrop_error")}</p>}
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3 mt-5" noValidate>
         <Input
@@ -130,7 +130,7 @@ export default function DevnetTransferPanel({ phantom }: { phantom: ReturnType<t
           <ExternalLink className="size-3" /> {t("web3lab.devnet.view_tx")}
         </a>
       )}
-      {transfer.isError && <p className="mt-3 text-xs text-red-500 break-words">{transfer.error.message}</p>}
+      {transfer.isError && <p className="mt-3 text-xs text-red-700 dark:text-red-400 break-words">{transfer.error.message}</p>}
     </div>
   );
 }
