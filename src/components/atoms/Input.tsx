@@ -21,7 +21,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           aria-invalid={!!error || undefined}
           {...props}
         />
-        {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+        {error && <p className="text-xs text-red-700 dark:text-red-400 mt-1">{error}</p>}
       </div>
     );
   }

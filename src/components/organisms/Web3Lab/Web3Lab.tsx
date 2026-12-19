@@ -100,7 +100,7 @@ function WalletPanel({ phantom }: { phantom: ReturnType<typeof usePhantom> }) {
           <Wallet className="size-4" />
           {status === "connecting" ? t("web3lab.wallet.connecting") : t("web3lab.wallet.connect")}
         </Button>
-        {error && <p className="text-xs text-red-500 mt-3">{error}</p>}
+        {error && <p className="text-xs text-red-700 dark:text-red-400 mt-3">{error}</p>}
       </div>
     );
   }
@@ -151,7 +151,7 @@ function WalletPanel({ phantom }: { phantom: ReturnType<typeof usePhantom> }) {
                   >
                     {shortenAddress(s.signature, 6)}
                   </a>
-                  <span className={s.err ? "text-red-500" : "text-signal"}>
+                  <span className={s.err ? "text-red-700 dark:text-red-400" : "text-signal"}>
                     {s.err ? "failed" : "ok"}
                   </span>
                 </li>
@@ -176,7 +176,7 @@ function WalletPanel({ phantom }: { phantom: ReturnType<typeof usePhantom> }) {
               {t("web3lab.wallet.signature")}: {toHex(sign.data).slice(0, 48)}…
             </p>
           )}
-          {sign.isError && <p className="mt-2 text-xs text-red-500">{sign.error.message}</p>}
+          {sign.isError && <p className="mt-2 text-xs text-red-700 dark:text-red-400">{sign.error.message}</p>}
         </div>
       </div>
     </div>
