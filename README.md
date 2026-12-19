@@ -230,6 +230,10 @@ Former startup CTO · Solidity since 2017 · English C2 · Saltillo, MX (remote)
 
 This is a personal showcase, but you're welcome to open PRs, issues, or just leave a ⭐ if you like it!
 
+## 📄 License
+
+Released under the [MIT License](LICENSE).
+
 ---
 
 🛠 Built with love, caffeine, and Tailwind magic.
