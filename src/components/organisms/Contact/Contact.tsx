@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Check, Copy, Download, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Check, Copy, Download, Mail, Phone } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "../../atoms/BrandIcons";
 import { useTranslation } from "react-i18next";
 import { SITE } from "../../../seo/site";
 
@@ -18,8 +19,8 @@ export default function Contact() {
   };
 
   const others = [
-    { href: "https://www.linkedin.com/in/jonathanlgarza", label: "LinkedIn", detail: "in/jonathanlgarza", Icon: Linkedin, external: true },
-    { href: "https://github.com/JonaLGarza", label: "GitHub", detail: "JonaLGarza", Icon: Github, external: true },
+    { href: "https://www.linkedin.com/in/jonathanlgarza", label: "LinkedIn", detail: "in/jonathanlgarza", Icon: LinkedinIcon, external: true },
+    { href: "https://github.com/JonaLGarza", label: "GitHub", detail: "JonaLGarza", Icon: GithubIcon, external: true },
     { href: "tel:+528442467668", label: t("contact.phone"), detail: "+52 844 246 7668", Icon: Phone },
     { href: "/porfolio/jonathanlopezresumee.pdf", label: t("cta.resume_short"), detail: t("contact.resume_detail"), Icon: Download, download: true },
   ];
