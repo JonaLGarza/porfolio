@@ -1,0 +1,48 @@
+{
+  "components": {
+    "components-organisms-errorboundary": {
+      "id": "components-organisms-errorboundary",
+      "path": "./src/components/organisms/ErrorBoundary/ErrorBoundary.stories.tsx",
+      "name": "ErrorBoundary",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ErrorBoundary",
+        "exportName": "ErrorBoundary",
+        "filePath": "src/components/organisms/ErrorBoundary/ErrorBoundary.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/organisms/ErrorBoundary/ErrorBoundary.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "components-organisms-projects-project": {
+      "id": "components-organisms-projects-project",
+      "name": "Projects",
+      "path": "./src/components/organisms/Projects/Project.stories.tsx",
+      "import": "import { MemoryRouter } from 'react-router-dom';\nimport Projects from './Projects';",
+      "stories": {
+        "components-organisms-projects-project--default": {
+          "id": "components-organisms-projects-project--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Projects />;",
+          "template": [
+            "const Default = () => <Projects",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "components-organisms-timelinesection": {
+      "id": "components-organisms-timelinesection",
+      "name": "TimelineSection",
+      "path": "./src/components/organisms/TimelineSection/TimelineSection.stories.tsx",
+      "import": "import TimelineSection from './TimelineSection';",
+      "stories": {
+        "components-organisms-timelinesection--default": {
+          "id": "components-organisms-timelinesection--default",
+          "name": "Default",
+          "snippet": "const Default = () => <TimelineSection />;",
+          "template": [
+            "const Default = () => <TimelineSection",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

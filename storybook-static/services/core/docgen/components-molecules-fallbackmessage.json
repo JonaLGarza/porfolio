@@ -1,0 +1,86 @@
+{
+  "components": {
+    "components-molecules-fallbackmessage": {
+      "id": "components-molecules-fallbackmessage",
+      "path": "./src/components/molecules/FallBackMessage/FallBackMessage.stories.tsx",
+      "name": "FallbackMessage",
+      "description": "Shown when a route throws. Plain links keep it working even if the router itself failed.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FallbackMessage",
+        "exportName": "default",
+        "filePath": "src/components/molecules/FallBackMessage/FallBackMessage.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"Something went wrong\""
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/molecules/FallBackMessage/FallBackMessage.tsx"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "\"This page hit an unexpected error. Reload it, or go back to the home page.\""
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/molecules/FallBackMessage/FallBackMessage.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Something went wrong\""
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"This page hit an unexpected error. Reload it, or go back to the home page.\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "components": {
+    "components-molecules-filter": {
+      "id": "components-molecules-filter",
+      "name": "ProjectFilter",
+      "path": "./src/components/molecules/Filter/Filter.stories.tsx",
+      "import": "import ProjectFilter from './Filter';",
+      "stories": {
+        "components-molecules-filter--default": {
+          "id": "components-molecules-filter--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Wrapper />;",
+          "template": [
+            "const Default = () => <Wrapper",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

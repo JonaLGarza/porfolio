@@ -1,0 +1,97 @@
+{
+  "components": {
+    "components-atoms-input": {
+      "id": "components-atoms-input",
+      "path": "./src/components/atoms/Input.stories.tsx",
+      "name": "Input",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Input",
+        "exportName": "default",
+        "filePath": "src/components/atoms/Input.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/atoms/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/atoms/Input.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/atoms/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/atoms/Input.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 311
+          }
+        ]
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

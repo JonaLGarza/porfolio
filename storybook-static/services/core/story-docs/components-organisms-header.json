@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-organisms-header": {
+      "id": "components-organisms-header",
+      "name": "Header",
+      "path": "./src/components/organisms/Header/Header.stories.tsx",
+      "import": "import Header from './Header';\nimport { MemoryRouter } from 'react-router-dom';",
+      "stories": {
+        "components-organisms-header--default": {
+          "id": "components-organisms-header--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Wrapper />;",
+          "template": [
+            "const Default = () => <Wrapper />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,17 @@
+{
+  "components": {
+    "components-organisms-timelinesection": {
+      "id": "components-organisms-timelinesection",
+      "path": "./src/components/organisms/TimelineSection/TimelineSection.stories.tsx",
+      "name": "TimelineSection",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TimelineSection",
+        "exportName": "default",
+        "filePath": "src/components/organisms/TimelineSection/TimelineSection.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

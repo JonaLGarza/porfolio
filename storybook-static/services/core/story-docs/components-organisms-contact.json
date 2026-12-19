@@ -1,0 +1,30 @@
+{
+  "components": {
+    "components-organisms-contact": {
+      "id": "components-organisms-contact",
+      "name": "Contact",
+      "path": "./src/components/organisms/Contact/Contact.stories.tsx",
+      "import": "import Contact from './Contact';",
+      "stories": {
+        "components-organisms-contact--default": {
+          "id": "components-organisms-contact--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Contact />;",
+          "template": [
+            "const Default = () => <Contact",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

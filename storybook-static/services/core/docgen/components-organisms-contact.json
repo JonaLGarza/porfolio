@@ -1,0 +1,17 @@
+{
+  "components": {
+    "components-organisms-contact": {
+      "id": "components-organisms-contact",
+      "path": "./src/components/organisms/Contact/Contact.stories.tsx",
+      "name": "Contact",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Contact",
+        "exportName": "default",
+        "filePath": "src/components/organisms/Contact/Contact.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

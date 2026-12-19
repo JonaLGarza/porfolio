@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./jsx-runtime-tLXMZmm6.js";import{n,t as r}from"./Input-C2ZzN0Ba.js";var i,a;function o(){return(o=e((()=>{n(),i=t(),a=({query:e,onQueryChange:t,placeholder:n})=>i.jsx(r,{type:`search`,"aria-label":n,placeholder:n,value:e,onChange:e=>t(e.target.value),className:`h-11 w-full text-base`})})))()}export{o as n,a as t};
