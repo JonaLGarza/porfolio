@@ -23,6 +23,8 @@ This project showcases UI craftsmanship, robust code organization, and progressi
 
 ## 🪙 Web3 Lab (`/porfolio/lab`)
 
+Also available as its own repository and site: [JonaLGarza/phantom-lab](https://github.com/JonaLGarza/phantom-lab) · [jonalgarza.github.io/phantom-lab](https://jonalgarza.github.io/phantom-lab/).
+
 Four small, real integrations with the **Phantom** wallet:
 
 1. **Solana mainnet**: injected-provider lifecycle (`usePhantom`: eager trusted reconnect, connect/disconnect, account changes), SOL balance, recent signatures, message signing, and live network stats polled with React Query.

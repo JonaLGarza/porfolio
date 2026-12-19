@@ -240,6 +240,7 @@
         "loading": "Cargando…",
         "stack": "Hecho con React, TypeScript, @tanstack/react-query, @solana/web3.js, ethers.js, zod y las APIs de Hyperliquid y Esplora, con pruebas en Vitest + Testing Library.",
         "view_source": "Ver código",
+        "standalone": "Abrir como app independiente",
         "network": {
             "title": "Solana mainnet",
             "slot": "Slot",

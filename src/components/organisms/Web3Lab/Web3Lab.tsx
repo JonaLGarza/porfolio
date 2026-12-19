@@ -223,11 +223,20 @@ export default function Web3Lab() {
         {t("web3lab.stack")}{" "}
         <a
           className="underline underline-offset-4 hover:text-foreground"
-          href="https://github.com/JonaLGarza/porfolio/tree/main/src/components/organisms/Web3Lab"
+          href="https://github.com/JonaLGarza/phantom-lab"
           target="_blank"
           rel="noopener noreferrer"
         >
           {t("web3lab.view_source")}
+        </a>
+        {" · "}
+        <a
+          className="underline underline-offset-4 hover:text-foreground"
+          href="https://jonalgarza.github.io/phantom-lab/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("web3lab.standalone")}
         </a>
       </p>
     </>
