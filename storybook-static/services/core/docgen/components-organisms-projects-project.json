@@ -1,0 +1,17 @@
+{
+  "components": {
+    "components-organisms-projects-project": {
+      "id": "components-organisms-projects-project",
+      "path": "./src/components/organisms/Projects/Project.stories.tsx",
+      "name": "Projects",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Projects",
+        "exportName": "default",
+        "filePath": "src/components/organisms/Projects/Projects.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

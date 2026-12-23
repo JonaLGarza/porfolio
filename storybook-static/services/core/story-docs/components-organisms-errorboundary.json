@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-organisms-errorboundary": {
+      "id": "components-organisms-errorboundary",
+      "name": "ErrorBoundary",
+      "path": "./src/components/organisms/ErrorBoundary/ErrorBoundary.stories.tsx",
+      "import": "import { ErrorBoundary, ErrorThrowingComponent } from './ErrorBoundary';\nimport { MemoryRouter } from 'react-router-dom';",
+      "stories": {
+        "components-organisms-errorboundary--default": {
+          "id": "components-organisms-errorboundary--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <MemoryRouter>\n    <ErrorBoundary>\n      <ErrorThrowingComponent />\n    </ErrorBoundary>\n  </MemoryRouter>\n);",
+          "template": [
+            "const Default = () => (\n  <MemoryRouter>\n    <ErrorBoundary>\n      <ErrorThrowingComponent />\n    </ErrorBoundary>\n  </MemoryRouter>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

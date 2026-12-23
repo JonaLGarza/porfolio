@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-organisms-mobilemenu": {
+      "id": "components-organisms-mobilemenu",
+      "path": "./src/components/organisms/MobileMenu/MobileMenu.stories.tsx",
+      "name": "MobileMenu",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MobileMenu",
+        "exportName": "default",
+        "filePath": "src/components/organisms/MobileMenu/MobileMenu.tsx",
+        "props": {
+          "menuOpen": {
+            "name": "menuOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MobileMenuProps",
+              "fileName": "src/components/organisms/MobileMenu/MobileMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/organisms/MobileMenu/MobileMenu.tsx"
+              }
+            ]
+          },
+          "menuRef": {
+            "name": "menuRef",
+            "required": true,
+            "type": {
+              "name": "RefObject<HTMLDivElement | null>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MobileMenuProps",
+              "fileName": "src/components/organisms/MobileMenu/MobileMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/organisms/MobileMenu/MobileMenu.tsx"
+              }
+            ]
+          },
+          "closeMenu": {
+            "name": "closeMenu",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "MobileMenuProps",
+              "fileName": "src/components/organisms/MobileMenu/MobileMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/organisms/MobileMenu/MobileMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "menuOpen": {
+          "name": "menuOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "menuRef": {
+          "name": "menuRef",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "RefObject<HTMLDivElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLDivElement | null>"
+            }
+          }
+        },
+        "closeMenu": {
+          "name": "closeMenu",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "components": {
+    "components-ui-button": {
+      "id": "components-ui-button",
+      "name": "Button",
+      "path": "./src/components/ui/button.stories.tsx",
+      "import": "import { Button } from './button';",
+      "stories": {
+        "components-ui-button--default": {
+          "id": "components-ui-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button>Click me</Button>;",
+          "template": [
+            "const Default = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Click me"
+            },
+            "</Button>;"
+          ]
+        },
+        "components-ui-button--outline": {
+          "id": "components-ui-button--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <Button variant=\"outline\">Outline button</Button>;",
+          "template": [
+            "const Outline = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"outline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Outline button"
+            },
+            "</Button>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

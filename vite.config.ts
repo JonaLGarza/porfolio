@@ -9,14 +9,16 @@ export default defineConfig(({ isSsrBuild }) => ({
   // The SSR bundle is only used at build time to prerender pages; bundle deps into it.
   ssr: { noExternal: true },
   build: isSsrBuild
-    ? { rollupOptions: { input: { "entry-server": "src/entry-server.tsx", site: "src/seo/site.ts" } } }
+    ? { rolldownOptions: { input: { "entry-server": "src/entry-server.tsx", site: "src/seo/site.ts" } } }
     : {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         // Rarely-changing vendors get their own long-cached chunk.
-        manualChunks: {
-          "react-vendor": ["react", "react-dom", "react-dom/client", "react-router-dom"],
-          i18n: ["i18next", "react-i18next"],
+        codeSplitting: {
+          groups: [
+            { name: "react-vendor", test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/ },
+            { name: "i18n", test: /[\\/]node_modules[\\/](i18next|react-i18next)[\\/]/ },
+          ],
         },
       },
     },

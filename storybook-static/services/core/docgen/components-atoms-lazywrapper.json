@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-atoms-lazywrapper": {
+      "id": "components-atoms-lazywrapper",
+      "path": "./src/components/atoms/LazyWrapper/LazyWrapper.stories.tsx",
+      "name": "LazyWrapper",
+      "description": "Reserves the viewport while a route chunk loads, so the footer never jumps (CLS).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LazyWrapper",
+        "exportName": "LazyWrapper",
+        "filePath": "src/components/atoms/LazyWrapper/LazyWrapper.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-organisms-header": {
+      "id": "components-organisms-header",
+      "path": "./src/components/organisms/Header/Header.stories.tsx",
+      "name": "Header",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Header",
+        "exportName": "default",
+        "filePath": "src/components/organisms/Header/Header.tsx",
+        "props": {
+          "menuOpen": {
+            "name": "menuOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/organisms/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/organisms/Header/Header.tsx"
+              }
+            ]
+          },
+          "toggleMenu": {
+            "name": "toggleMenu",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/organisms/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/organisms/Header/Header.tsx"
+              }
+            ]
+          },
+          "closeMenu": {
+            "name": "closeMenu",
+            "required": true,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HeaderProps",
+              "fileName": "src/components/organisms/Header/Header.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/organisms/Header/Header.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "menuOpen": {
+          "name": "menuOpen",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "toggleMenu": {
+          "name": "toggleMenu",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "closeMenu": {
+          "name": "closeMenu",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

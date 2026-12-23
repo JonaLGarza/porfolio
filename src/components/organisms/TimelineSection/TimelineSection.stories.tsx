@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import TimelineSection from "./TimelineSection";
 
 const meta: Meta<typeof TimelineSection> = {

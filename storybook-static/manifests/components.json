@@ -1,0 +1,121 @@
+{
+  "v": 1,
+  "components": {
+    "components-atoms-input": {
+      "id": "components-atoms-input",
+      "name": "Input",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-atoms-input.json#/components/components-atoms-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-atoms-input.json#/components/components-atoms-input"
+      }
+    },
+    "components-atoms-lazywrapper": {
+      "id": "components-atoms-lazywrapper",
+      "name": "LazyWrapper",
+      "description": "Reserves the viewport while a route chunk loads, so the footer never jumps (CLS).",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-atoms-lazywrapper.json#/components/components-atoms-lazywrapper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-atoms-lazywrapper.json#/components/components-atoms-lazywrapper"
+      }
+    },
+    "components-molecules-fallbackmessage": {
+      "id": "components-molecules-fallbackmessage",
+      "name": "FallbackMessage",
+      "description": "Shown when a route throws. Plain links keep it working even if the router itself failed.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-molecules-fallbackmessage.json#/components/components-molecules-fallbackmessage"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-molecules-fallbackmessage.json#/components/components-molecules-fallbackmessage"
+      }
+    },
+    "components-molecules-filter": {
+      "id": "components-molecules-filter",
+      "name": "ProjectFilter",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-molecules-filter.json#/components/components-molecules-filter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-molecules-filter.json#/components/components-molecules-filter"
+      }
+    },
+    "components-organisms-contact": {
+      "id": "components-organisms-contact",
+      "name": "Contact",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-organisms-contact.json#/components/components-organisms-contact"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-organisms-contact.json#/components/components-organisms-contact"
+      }
+    },
+    "components-organisms-errorboundary": {
+      "id": "components-organisms-errorboundary",
+      "name": "ErrorBoundary",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-organisms-errorboundary.json#/components/components-organisms-errorboundary"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-organisms-errorboundary.json#/components/components-organisms-errorboundary"
+      }
+    },
+    "components-organisms-header": {
+      "id": "components-organisms-header",
+      "name": "Header",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-organisms-header.json#/components/components-organisms-header"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-organisms-header.json#/components/components-organisms-header"
+      }
+    },
+    "components-organisms-mobilemenu": {
+      "id": "components-organisms-mobilemenu",
+      "name": "MobileMenu",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-organisms-mobilemenu.json#/components/components-organisms-mobilemenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-organisms-mobilemenu.json#/components/components-organisms-mobilemenu"
+      }
+    },
+    "components-organisms-projects-project": {
+      "id": "components-organisms-projects-project",
+      "name": "Projects",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-organisms-projects-project.json#/components/components-organisms-projects-project"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-organisms-projects-project.json#/components/components-organisms-projects-project"
+      }
+    },
+    "components-organisms-timelinesection": {
+      "id": "components-organisms-timelinesection",
+      "name": "TimelineSection",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-organisms-timelinesection.json#/components/components-organisms-timelinesection"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-organisms-timelinesection.json#/components/components-organisms-timelinesection"
+      }
+    },
+    "components-ui-button": {
+      "id": "components-ui-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-ui-button.json#/components/components-ui-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-ui-button.json#/components/components-ui-button"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

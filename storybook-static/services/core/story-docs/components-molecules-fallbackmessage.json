@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-molecules-fallbackmessage": {
+      "id": "components-molecules-fallbackmessage",
+      "name": "FallbackMessage",
+      "path": "./src/components/molecules/FallBackMessage/FallBackMessage.stories.tsx",
+      "import": "import FallbackMessage from './FallBackMessage';\nimport { MemoryRouter } from 'react-router-dom';",
+      "stories": {
+        "components-molecules-fallbackmessage--default": {
+          "id": "components-molecules-fallbackmessage--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <FallbackMessage\n    title=\"Something Broke\"\n    message=\"We’re working on it. Try refreshing or come back later.\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <FallbackMessage\n    title=\"Something Broke\"\n    message=\"We’re working on it. Try refreshing or come back later.\"\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

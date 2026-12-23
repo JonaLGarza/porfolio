@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-organisms-mobilemenu": {
+      "id": "components-organisms-mobilemenu",
+      "name": "MobileMenu",
+      "path": "./src/components/organisms/MobileMenu/MobileMenu.stories.tsx",
+      "import": "import { MemoryRouter } from 'react-router-dom';\nimport MobileMenu from './MobileMenu';",
+      "stories": {
+        "components-organisms-mobilemenu--default": {
+          "id": "components-organisms-mobilemenu--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Wrapper />;",
+          "template": [
+            "const Default = () => <Wrapper />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

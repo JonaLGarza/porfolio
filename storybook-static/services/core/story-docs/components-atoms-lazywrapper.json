@@ -1,0 +1,21 @@
+{
+  "components": {
+    "components-atoms-lazywrapper": {
+      "id": "components-atoms-lazywrapper",
+      "name": "LazyWrapper",
+      "path": "./src/components/atoms/LazyWrapper/LazyWrapper.stories.tsx",
+      "import": "import { LazyWrapper } from './LazyWrapper';\nimport { RouterProvider } from 'react-router-dom';",
+      "stories": {
+        "components-atoms-lazywrapper--default": {
+          "id": "components-atoms-lazywrapper--default",
+          "name": "Default",
+          "snippet": "const Default = () => <RouterProvider router={router} />;",
+          "template": [
+            "const Default = () => <RouterProvider router={router} />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

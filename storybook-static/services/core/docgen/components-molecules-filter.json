@@ -1,0 +1,116 @@
+{
+  "components": {
+    "components-molecules-filter": {
+      "id": "components-molecules-filter",
+      "path": "./src/components/molecules/Filter/Filter.stories.tsx",
+      "name": "ProjectFilter",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Filter",
+        "exportName": "default",
+        "filePath": "src/components/molecules/Filter/Filter.tsx",
+        "props": {
+          "query": {
+            "name": "query",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProjectFilterProps",
+              "fileName": "src/components/molecules/Filter/Filter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProjectFilterProps",
+                "fileName": "src/components/molecules/Filter/Filter.tsx"
+              }
+            ]
+          },
+          "onQueryChange": {
+            "name": "onQueryChange",
+            "required": true,
+            "type": {
+              "name": "(query: string) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProjectFilterProps",
+              "fileName": "src/components/molecules/Filter/Filter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProjectFilterProps",
+                "fileName": "src/components/molecules/Filter/Filter.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProjectFilterProps",
+              "fileName": "src/components/molecules/Filter/Filter.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProjectFilterProps",
+                "fileName": "src/components/molecules/Filter/Filter.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "query": {
+          "name": "query",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onQueryChange": {
+          "name": "onQueryChange",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(query: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(query: string) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
