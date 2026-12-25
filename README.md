@@ -14,7 +14,6 @@ This project showcases UI craftsmanship, robust code organization, and progressi
 - 🧱 **Atomic Design System** (Atoms → Molecules → Organisms)
 - 🧪 **Storybook with Chromatic CI** for visual regression testing
 - 💥 **Custom Error Boundary** with animated fallback and GitHub issue linking
-- 🎨 **Framer Motion** for elegant transitions and interactions
 - 💅 **TailwindCSS** for fast, composable styling
 - 🔁 **React Router v6+** with lazy-loaded routes & Suspense fallback
 - ⚙️ Strict ESLint/Prettier rules using Airbnb base and CVA for variant support
@@ -84,7 +83,6 @@ Covers the chain registry and address validation (including the official BIP-173
 | **Vitest + RTL**      | Unit and component tests                                         |
 | **Zod**               | Form validation with TypeScript inference                        |
 | **React Hook Form**   | Lightweight form library with great performance                  |
-| **Framer Motion**     | Animations & transitions                                         |
 | **Lucide-react**      | Icon library for modern interfaces                               |
 | **Storybook**         | UI component explorer with design system docs                    |
 | **Chromatic**         | CI for Storybook, visual testing, and UI snapshots               |
@@ -204,8 +202,8 @@ export default defineConfig({
 ## 🧪 Future Plans
 
 - [x] Vitest + React Testing Library
-- [ ] Playwright for E2E tests
-- [ ] 3D experience using Three.js
+- [x] Playwright for E2E tests
+- [x] 3D experience using Three.js: [jg-charcuteria-3d](https://github.com/JonaLGarza/jg-charcuteria-3d)
 - [x] Internationalization (i18n, EN/ES)
 - [x] Multi-chain support (ethers.js)
 - [x] Bitcoin, BNB Chain and HyperEVM
