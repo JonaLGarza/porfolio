@@ -10,11 +10,14 @@ interface IProjects {
   description: string;
   link?: string;
   tags: string[];
+  image?: string;
+  imageAlt?: string;
 }
 
 const SITE_PREFIX = "https://jonalgarza.github.io";
 
 function ProjectTitle({ title, link }: { title: string; link?: string }) {
+  const { t } = useTranslation();
   const { lp } = useLocale();
   if (!link) return <>{title}</>;
   if (link.startsWith(SITE_PREFIX + "/porfolio/") && !link.includes("#")) {
@@ -28,7 +31,7 @@ function ProjectTitle({ title, link }: { title: string; link?: string }) {
     <a href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-1 underline-offset-4 hover:underline">
       {title}
       <ArrowUpRight className="mt-1 size-4 shrink-0" aria-hidden />
-      <span className="sr-only"> (opens in a new tab)</span>
+      <span className="sr-only"> ({t("projects.new_tab")})</span>
     </a>
   );
 }
@@ -59,7 +62,11 @@ export default function ProjectsSection() {
       ) : (
         <ul className="mt-8 grid border-t border-border md:grid-cols-2 md:gap-x-12">
           {filtered.map((p) => (
-            <li key={p.title} className="border-b border-border py-7">
+            <li key={p.title} className={`border-b border-border py-7 ${p.image ? "grid gap-6 md:col-span-2 md:grid-cols-2 md:items-center md:gap-12" : ""}`}>
+              {p.image && (
+                <img src={p.image} alt={p.imageAlt ?? ""} width={960} height={720} decoding="async" className="aspect-[16/10] w-full rounded-xl object-cover" />
+              )}
+              <div>
               <h2 className="text-xl font-semibold leading-snug">
                 <ProjectTitle title={p.title} link={p.link} />
               </h2>
@@ -68,6 +75,7 @@ export default function ProjectsSection() {
                 <span className="sr-only">{t("projects_section.stack")}: </span>
                 {p.tags.join(", ")}
               </p>
+              </div>
             </li>
           ))}
         </ul>

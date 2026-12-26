@@ -17,6 +17,21 @@
         "search_placeholder": "Search projects or technologies",
         "items": [
             {
+                "title": "JG Charcutería 3D",
+                "description": "Interactive 3D board for my charcuterie business. Ingredients fall into place as you scroll, then visitors build, turn and share their own. All 14 ingredients are modelled in code, and layout tests cover every combination that fits.",
+                "tags": [
+                    "React",
+                    "TypeScript",
+                    "Three.js",
+                    "React Three Fiber",
+                    "CSS animation",
+                    "Playwright"
+                ],
+                "link": "https://jonalgarza.github.io/jg-charcuteria-3d/",
+                "image": "/porfolio/jg-charcuteria-3d.webp",
+                "imageAlt": "Cheeses, cured meats, grapes, figs and olives floating above a wooden board"
+            },
+            {
                 "title": "Phantom Web3 Lab",
                 "description": "Phantom integration across 7 networks behind one ChainAdapter interface — Solana, Bitcoin (hand-written bech32/bech32m validation), Ethereum, Base, Polygon, BNB Chain and HyperEVM — plus live Hyperliquid perp markets with a custom SVG chart, and real SOL transfers on devnet with optimistic UI. Tested with Vitest.",
                 "tags": [
@@ -32,12 +47,11 @@
                 "link": "https://jonalgarza.github.io/porfolio/lab"
             },
             {
-                "title": "Bundle diet: −74% app code per deploy",
-                "description": "Cut this site's changing app chunk from 179.6 KB to 47.2 KB gzip: LazyMotion defers framer-motion's engine, React and i18n move to long-cached vendor chunks, and Web3 libraries load only on the routes that use them.",
+                "title": "Bundle diet: −79% app code per deploy",
+                "description": "Cut this site's changing app chunk from 179.6 KB to 38.4 KB gzip: framer-motion is gone, React and i18n move to long-cached vendor chunks, and Web3 libraries load only on the routes that use them.",
                 "tags": [
                     "Vite",
                     "Performance",
-                    "framer-motion",
                     "Code splitting"
                 ],
                 "link": "https://github.com/JonaLGarza/porfolio#-performance"
@@ -119,7 +133,8 @@
                 ]
             }
         ],
-        "intro": "Web3, design systems, enterprise React and performance work. Search by name or technology.",
+        "intro": "3D, Web3, design systems, enterprise React and performance work. Search by name or technology.",
+        "new_tab": "opens in a new tab",
         "results": "{{count}} projects",
         "empty": "No projects match “{{query}}”. Try a technology like React or Solidity."
     },
@@ -136,6 +151,8 @@
                     "Redux Toolkit",
                     "Zustand",
                     "Tailwind CSS",
+                    "Three.js",
+                    "CSS animation",
                     "Storybook",
                     "WCAG"
                 ]
@@ -199,6 +216,20 @@
     "projects_section": {
         "heading": "Selected work",
         "items": [
+            {
+                "title": "JG Charcutería 3D",
+                "description": "Interactive 3D board for my charcuterie business. Ingredients fall into place as you scroll, then visitors build, turn and share their own. All 14 ingredients are modelled in code, and layout tests cover every combination that fits.",
+                "badges": [
+                    "React",
+                    "TypeScript",
+                    "Three.js",
+                    "React Three Fiber"
+                ],
+                "link": "https://jonalgarza.github.io/jg-charcuteria-3d/",
+                "linkLabel": "Open the 3D board",
+                "image": "/porfolio/jg-charcuteria-3d.webp",
+                "imageAlt": "Cheeses, cured meats, grapes, figs and olives floating above a wooden board"
+            },
             {
                 "title": "Phantom Web3 Lab",
                 "description": "Live Phantom integration: 7 networks behind one adapter interface, Hyperliquid perp markets, and devnet SOL transfers with optimistic UI.",

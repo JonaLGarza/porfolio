@@ -17,6 +17,21 @@
         "search_placeholder": "Buscar proyectos o tecnologías",
         "items": [
             {
+                "title": "JG Charcutería 3D",
+                "description": "Tabla 3D interactiva para mi negocio de charcutería. Los ingredientes caen en su lugar al hacer scroll y luego cada visitante arma, gira y comparte la suya. Los 14 ingredientes están modelados con código, y las pruebas de acomodo cubren todas las combinaciones que caben.",
+                "tags": [
+                    "React",
+                    "TypeScript",
+                    "Three.js",
+                    "React Three Fiber",
+                    "Animación CSS",
+                    "Playwright"
+                ],
+                "link": "https://jonalgarza.github.io/jg-charcuteria-3d/",
+                "image": "/porfolio/jg-charcuteria-3d.webp",
+                "imageAlt": "Quesos, carnes frías, uvas, higos y aceitunas flotando sobre una tabla de madera"
+            },
+            {
                 "title": "Phantom Web3 Lab",
                 "description": "Integración con Phantom en 7 redes detrás de una sola interfaz ChainAdapter (Solana, Bitcoin con validación bech32/bech32m escrita a mano, Ethereum, Base, Polygon, BNB Chain y HyperEVM), mercados de perpetuos de Hyperliquid en vivo con una gráfica SVG propia y transferencias reales de SOL en devnet con UI optimista. Probado con Vitest.",
                 "tags": [
@@ -32,12 +47,11 @@
                 "link": "https://jonalgarza.github.io/porfolio/lab"
             },
             {
-                "title": "Dieta del bundle: −74% de código por deploy",
-                "description": "Reduje el chunk de la app que cambia en cada deploy de 179.6 KB a 47.2 KB gzip: LazyMotion difiere el motor de framer-motion, React e i18n pasan a chunks de vendor con caché larga, y las librerías Web3 solo cargan en las rutas que las usan.",
+                "title": "Dieta del bundle: −79% de código por deploy",
+                "description": "Reduje el chunk de la app que cambia en cada deploy de 179.6 KB a 38.4 KB gzip: quité framer-motion, React e i18n pasan a chunks de vendor con caché larga, y las librerías Web3 solo cargan en las rutas que las usan.",
                 "tags": [
                     "Vite",
                     "Performance",
-                    "framer-motion",
                     "Code splitting"
                 ],
                 "link": "https://github.com/JonaLGarza/porfolio#-performance"
@@ -119,7 +133,8 @@
                 ]
             }
         ],
-        "intro": "Web3, sistemas de diseño, React empresarial y trabajo de rendimiento. Busca por nombre o tecnología.",
+        "intro": "3D, Web3, sistemas de diseño, React empresarial y trabajo de rendimiento. Busca por nombre o tecnología.",
+        "new_tab": "se abre en una pestaña nueva",
         "results": "{{count}} proyectos",
         "empty": "Ningún proyecto coincide con “{{query}}”. Prueba con una tecnología como React o Solidity."
     },
@@ -136,6 +151,8 @@
                     "Redux Toolkit",
                     "Zustand",
                     "Tailwind CSS",
+                    "Three.js",
+                    "Animación CSS",
                     "Storybook",
                     "WCAG"
                 ]
@@ -199,6 +216,20 @@
     "projects_section": {
         "heading": "Trabajo destacado",
         "items": [
+            {
+                "title": "JG Charcutería 3D",
+                "description": "Tabla 3D interactiva para mi negocio de charcutería. Los ingredientes caen en su lugar al hacer scroll y luego cada visitante arma, gira y comparte la suya. Los 14 ingredientes están modelados con código, y las pruebas de acomodo cubren todas las combinaciones que caben.",
+                "badges": [
+                    "React",
+                    "TypeScript",
+                    "Three.js",
+                    "React Three Fiber"
+                ],
+                "link": "https://jonalgarza.github.io/jg-charcuteria-3d/",
+                "linkLabel": "Abrir la tabla 3D",
+                "image": "/porfolio/jg-charcuteria-3d.webp",
+                "imageAlt": "Quesos, carnes frías, uvas, higos y aceitunas flotando sobre una tabla de madera"
+            },
             {
                 "title": "Phantom Web3 Lab",
                 "description": "Integración en vivo con Phantom: 7 redes detrás de una interfaz de adaptadores, mercados de perpetuos de Hyperliquid y transferencias de SOL en devnet con UI optimista.",
