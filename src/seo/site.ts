@@ -15,6 +15,14 @@ export const SITE = {
   sameAs: ["https://github.com/JonaLGarza", "https://www.linkedin.com/in/jonathanlgarza"],
 } as const;
 
+/** Name and date as printed on the certificate; the URL is Sanity's public page for it. */
+export const CERTIFICATION = {
+  name: "Sanity certified content operator",
+  issuer: "Sanity",
+  issued: "2025-10-21",
+  url: "https://www.sanity.io/learn/certification/sanity-certified-content-operator/share/gJqFzSigB",
+} as const;
+
 import type { Lang } from "../lib/locale";
 
 interface Copy {
@@ -105,6 +113,14 @@ export const personJsonLd = () => ({
   alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Tecnológica de Coahuila" },
   knowsLanguage: ["es", "en"],
   description: "Senior full-stack engineer specialized in React, TypeScript, Node.js and Web3.",
-  knowsAbout: ["React", "TypeScript", "Next.js", "React Query", "Node.js", "NestJS", "Python", "FastAPI", "Solana", "Web3", "Design systems"],
+  knowsAbout: ["React", "TypeScript", "Next.js", "Sanity CMS", "React Query", "Node.js", "NestJS", "Python", "FastAPI", "Solana", "Web3", "Design systems"],
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: CERTIFICATION.name,
+    credentialCategory: "certification",
+    url: CERTIFICATION.url,
+    dateCreated: CERTIFICATION.issued,
+    recognizedBy: { "@type": "Organization", name: CERTIFICATION.issuer, url: "https://www.sanity.io" },
+  },
   sameAs: SITE.sameAs,
 });

@@ -148,6 +148,7 @@
                     "TypeScript",
                     "React Query",
                     "Next.js",
+                    "Sanity CMS",
                     "Redux Toolkit",
                     "Zustand",
                     "Tailwind CSS",
@@ -367,6 +368,13 @@
                 "ordinals": "Ordinals"
             }
         }
+    },
+    "certification": {
+        "heading": "Certificación",
+        "issued": "Emitida el 21 de octubre de 2025",
+        "description": "Certificación oficial de Sanity sobre contenido estructurado y flujos editoriales para autores en Sanity Studio, aplicaciones personalizadas y automatizaciones.",
+        "verify": "Verificar el certificado",
+        "imageAlt": "Certificado Sanity certified content operator emitido a Jonathan Arturo López de la Garza el 21 de octubre de 2025"
     },
     "fit": {
         "heading": "Lo que aporto",
