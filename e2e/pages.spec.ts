@@ -53,3 +53,14 @@ test("sitemap lists every page with language alternates", async ({ request }) =>
   expect(xml.match(/hreflang="x-default"/g)).toHaveLength(PAGES.length);
   expect(await (await request.get("robots.txt")).text()).toContain("Sitemap: https://jonalgarza.github.io/porfolio/sitemap.xml");
 });
+
+for (const path of ["", "es/"]) {
+  test(`/${path} shows the Sanity certification with a link to verify it`, async ({ page }) => {
+    await page.goto(path);
+    const section = page.locator('section[aria-labelledby="cert-title"]');
+    await expect(section.getByRole("heading", { level: 3 })).toHaveText("Sanity certified content operator");
+    await expect(section.getByRole("link")).toHaveAttribute("href", /sanity\.io\/learn\/certification\/.+\/share\/gJqFzSigB$/);
+    await section.scrollIntoViewIfNeeded();
+    await expect.poll(() => section.getByRole("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(960);
+  });
+}

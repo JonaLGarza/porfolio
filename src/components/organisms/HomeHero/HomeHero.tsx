@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { Download, Mail } from "lucide-react";
+import { BadgeCheck, Download, Mail } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "../../../hooks/useLocale";
-import { SITE } from "../../../seo/site";
+import { CERTIFICATION, SITE } from "../../../seo/site";
 import LiveChains from "./LiveChains";
 
 export default function HomeHero() {
@@ -34,6 +34,18 @@ export default function HomeHero() {
           {t("hero.title")}
         </h1>
         <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-muted-foreground">{t("hero.lead")}</p>
+        <p className="mt-5">
+          <a
+            href={CERTIFICATION.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 font-medium text-primary underline-offset-4 hover:underline"
+          >
+            <BadgeCheck className="size-5 shrink-0" aria-hidden />
+            <span lang="en">{CERTIFICATION.name}</span>
+            <span className="sr-only"> ({t("projects.new_tab")})</span>
+          </a>
+        </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <a
