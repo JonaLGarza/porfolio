@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import ProjectFilter from "../../molecules/Filter/Filter";
+import { Button } from "../../ui/button";
 import { useLocale } from "../../../hooks/useLocale";
 
 interface IProjects {
@@ -12,6 +13,7 @@ interface IProjects {
   tags: string[];
   image?: string;
   imageAlt?: string;
+  resources?: { label: string; href: string }[];
 }
 
 const SITE_PREFIX = "https://jonalgarza.github.io";
@@ -75,6 +77,19 @@ export default function ProjectsSection() {
                 <span className="sr-only">{t("projects_section.stack")}: </span>
                 {p.tags.join(", ")}
               </p>
+              {p.resources && (
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {p.resources.map(({ label, href }) => (
+                    <Button key={href} asChild variant={href === p.link ? "default" : "outline"}>
+                      <a href={href} target="_blank" rel="noopener noreferrer">
+                        {label}
+                        <ArrowUpRight aria-hidden />
+                        <span className="sr-only"> ({t("projects.new_tab")})</span>
+                      </a>
+                    </Button>
+                  ))}
+                </div>
+              )}
               </div>
             </li>
           ))}

@@ -1,5 +1,19 @@
 import { expect, test } from "./fixtures";
 
+test("Meridian exposes the demo, source and ACF screenshot in both languages", async ({ page }) => {
+  for (const [path, demo, source, editor] of [
+    ["projects/", "Live demo", "Source code", "ACF editor screenshot"],
+    ["es/projects/", "Ver demo", "Código fuente", "Captura del editor ACF"],
+  ] as const) {
+    await page.goto(path);
+    const card = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: /Meridian University/ }) });
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole("link", { name: demo })).toHaveAttribute("href", "https://jonalgarza.github.io/meridian/");
+    await expect(card.getByRole("link", { name: source })).toHaveAttribute("href", "https://github.com/JonaLGarza/meridian");
+    await expect(card.getByRole("link", { name: editor })).toHaveAttribute("href", "https://github.com/JonaLGarza/meridian/blob/main/docs/editor.png");
+  }
+});
+
 test("language switch keeps the page and updates the URL, content and lang", async ({ page, isMobile }) => {
   await page.goto("projects/");
   if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
