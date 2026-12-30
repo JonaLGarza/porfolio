@@ -32,6 +32,22 @@
                 "imageAlt": "Cheeses, cured meats, grapes, figs and olives floating above a wooden board"
             },
             {
+                "title": "NoroStack",
+                "description": "Bilingual site and lead-capture system I designed and built end to end: 92 static Next.js pages, a Cloudflare Workers API that validates, rate-limits and deduplicates each lead before storing it in D1, and a cost estimator. Tested in Chromium, Firefox and WebKit, with mobile Lighthouse scores of 97 to 99 for performance and 100 for accessibility.",
+                "tags": [
+                    "Next.js",
+                    "TypeScript",
+                    "Cloudflare Workers",
+                    "D1",
+                    "Tailwind CSS",
+                    "Zod",
+                    "Playwright"
+                ],
+                "link": "https://norostack.com/en/",
+                "image": "/porfolio/norostack-en.webp",
+                "imageAlt": "NoroStack home page with the headline “Custom software and AI, built with engineering rigor.”"
+            },
+            {
                 "title": "Phantom Web3 Lab",
                 "description": "Phantom integration across 7 networks behind one ChainAdapter interface — Solana, Bitcoin (hand-written bech32/bech32m validation), Ethereum, Base, Polygon, BNB Chain and HyperEVM — plus live Hyperliquid perp markets with a custom SVG chart, and real SOL transfers on devnet with optimistic UI. Tested with Vitest.",
                 "tags": [
@@ -230,6 +246,20 @@
                 "linkLabel": "Open the 3D board",
                 "image": "/porfolio/jg-charcuteria-3d.webp",
                 "imageAlt": "Cheeses, cured meats, grapes, figs and olives floating above a wooden board"
+            },
+            {
+                "title": "NoroStack",
+                "description": "Bilingual site and lead system I designed and built end to end: 92 static Next.js pages and a Cloudflare Workers API backed by D1. Mobile Lighthouse scores of 97 to 99 for performance and 100 for accessibility.",
+                "badges": [
+                    "Next.js",
+                    "TypeScript",
+                    "Cloudflare Workers",
+                    "D1"
+                ],
+                "link": "https://norostack.com/en/",
+                "linkLabel": "Visit norostack.com",
+                "image": "/porfolio/norostack-en.webp",
+                "imageAlt": "NoroStack home page with the headline “Custom software and AI, built with engineering rigor.”"
             },
             {
                 "title": "Phantom Web3 Lab",

@@ -32,6 +32,22 @@
                 "imageAlt": "Quesos, carnes frías, uvas, higos y aceitunas flotando sobre una tabla de madera"
             },
             {
+                "title": "NoroStack",
+                "description": "Sitio bilingüe y sistema de captación de leads que diseñé y construí de punta a punta: 92 páginas estáticas en Next.js, una API en Cloudflare Workers que valida, limita y deduplica cada lead antes de guardarlo en D1, y un estimador de costos. Pruebas en Chromium, Firefox y WebKit, y Lighthouse móvil de 97 a 99 en rendimiento y 100 en accesibilidad.",
+                "tags": [
+                    "Next.js",
+                    "TypeScript",
+                    "Cloudflare Workers",
+                    "D1",
+                    "Tailwind CSS",
+                    "Zod",
+                    "Playwright"
+                ],
+                "link": "https://norostack.com/es/",
+                "image": "/porfolio/norostack-es.webp",
+                "imageAlt": "Página de inicio de NoroStack con el titular «Software a medida e inteligencia artificial, construidos con rigor de ingeniería»"
+            },
+            {
                 "title": "Phantom Web3 Lab",
                 "description": "Integración con Phantom en 7 redes detrás de una sola interfaz ChainAdapter (Solana, Bitcoin con validación bech32/bech32m escrita a mano, Ethereum, Base, Polygon, BNB Chain y HyperEVM), mercados de perpetuos de Hyperliquid en vivo con una gráfica SVG propia y transferencias reales de SOL en devnet con UI optimista. Probado con Vitest.",
                 "tags": [
@@ -230,6 +246,20 @@
                 "linkLabel": "Abrir la tabla 3D",
                 "image": "/porfolio/jg-charcuteria-3d.webp",
                 "imageAlt": "Quesos, carnes frías, uvas, higos y aceitunas flotando sobre una tabla de madera"
+            },
+            {
+                "title": "NoroStack",
+                "description": "Sitio bilingüe y sistema de leads que diseñé y construí de punta a punta: 92 páginas estáticas en Next.js y una API en Cloudflare Workers con D1. Lighthouse móvil de 97 a 99 en rendimiento y 100 en accesibilidad.",
+                "badges": [
+                    "Next.js",
+                    "TypeScript",
+                    "Cloudflare Workers",
+                    "D1"
+                ],
+                "link": "https://norostack.com/es/",
+                "linkLabel": "Visitar norostack.com",
+                "image": "/porfolio/norostack-es.webp",
+                "imageAlt": "Página de inicio de NoroStack con el titular «Software a medida e inteligencia artificial, construidos con rigor de ingeniería»"
             },
             {
                 "title": "Phantom Web3 Lab",
