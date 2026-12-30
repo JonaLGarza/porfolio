@@ -17,6 +17,23 @@
         "search_placeholder": "Buscar proyectos o tecnologías",
         "items": [
             {
+                "title": "Meridian University",
+                "description": "Desarrollé un tema de WordPress para una universidad ficticia. El equipo de admisiones puede editar los programas y las preguntas frecuentes con ACF. En la demo estática puedes comparar seis programas y descargar una guía personalizada.",
+                "tags": [
+                    "WordPress",
+                    "PHP",
+                    "ACF",
+                    "Sass",
+                    "JavaScript",
+                    "Playwright",
+                    "axe",
+                    "Lighthouse"
+                ],
+                "link": "https://jonalgarza.github.io/meridian/",
+                "image": "/porfolio/meridian.webp",
+                "imageAlt": "Portada de admisiones de Meridian University con una estudiante y el título «Find your direction»."
+            },
+            {
                 "title": "JG Charcutería 3D",
                 "description": "Tabla 3D interactiva para mi negocio de charcutería. Los ingredientes caen en su lugar al hacer scroll y luego cada visitante arma, gira y comparte la suya. Los 14 ingredientes están modelados con código, y las pruebas de acomodo cubren todas las combinaciones que caben.",
                 "tags": [
@@ -233,6 +250,21 @@
     "projects_section": {
         "heading": "Trabajo destacado",
         "items": [
+            {
+                "title": "Meridian University",
+                "description": "Desarrollé un tema de WordPress para una universidad ficticia. El equipo de admisiones puede editar los programas y las preguntas frecuentes con ACF. En la demo estática puedes comparar seis programas y descargar una guía personalizada.",
+                "badges": [
+                    "WordPress",
+                    "PHP",
+                    "ACF",
+                    "Sass",
+                    "JavaScript"
+                ],
+                "link": "https://jonalgarza.github.io/meridian/",
+                "linkLabel": "Explorar la demo de admisiones",
+                "image": "/porfolio/meridian.webp",
+                "imageAlt": "Portada de admisiones de Meridian University con una estudiante y el título «Find your direction»."
+            },
             {
                 "title": "JG Charcutería 3D",
                 "description": "Tabla 3D interactiva para mi negocio de charcutería. Los ingredientes caen en su lugar al hacer scroll y luego cada visitante arma, gira y comparte la suya. Los 14 ingredientes están modelados con código, y las pruebas de acomodo cubren todas las combinaciones que caben.",
