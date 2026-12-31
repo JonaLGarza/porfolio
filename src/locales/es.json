@@ -30,6 +30,11 @@
                     "Lighthouse"
                 ],
                 "link": "https://jonalgarza.github.io/meridian/",
+                "resources": [
+                    { "label": "Ver demo", "href": "https://jonalgarza.github.io/meridian/" },
+                    { "label": "Código fuente", "href": "https://github.com/JonaLGarza/meridian" },
+                    { "label": "Captura del editor ACF", "href": "https://github.com/JonaLGarza/meridian/blob/main/docs/editor.png" }
+                ],
                 "image": "/porfolio/meridian.webp",
                 "imageAlt": "Portada de admisiones de Meridian University con una estudiante y el título «Find your direction»."
             },
